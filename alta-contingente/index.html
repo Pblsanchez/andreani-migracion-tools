@@ -500,7 +500,7 @@ section{scroll-margin-top:72px}
 <footer class="ft">
   <div class="in">
     <span>Andreani · Portal de soluciones · Alta automática de contratos DMS</span>
-    <span>Versión 2.5 · <time datetime="2026-11-30">30/11/2026</time></span>
+    <span>Versión 2.6 · <time datetime="2026-11-30">30/11/2026</time></span>
   </div>
 </footer>
 
@@ -546,7 +546,14 @@ section{scroll-margin-top:72px}
       m: [["yo", "Te paso el alta de Farmacia Ejemplo S.A." + XLS("351000010")],
           ["bot ok", "🤖 Hola Carla, recibimos el pedido de Farmacia Ejemplo S.A. (351000010) y ya lo enviamos a configurar. Hoy al final de la tarde o a más tardar mañana vas a poder pedir la validación en A.com. Como es un cliente de Cruz del Sur, lo cargamos con el solicitante y la razón social de la cuenta de Cruz del Sur, y Farmacia Ejemplo S.A. en la Descripción del contrato. Para la próxima, cargalo así en el Excel."],
           ["sys", "11:00 · Corte: el archivo pasa a configuración DMS"],
-          ["bot ok", "🤖 Hola Carla, el contrato 351000010 de Farmacia Ejemplo S.A. ya está dado de alta en DMS. Ya podés pedir la validación en A.com."]] }
+          ["bot ok", "🤖 Hola Carla, el contrato 351000010 de Farmacia Ejemplo S.A. ya está dado de alta en DMS. Ya podés pedir la validación en A.com."]] },
+    { t: "Lo mandé por mail", d: "No pasa por el chat: lo sumamos nosotros.", c: "Pedro Sosa", i: "PS",
+      r: "Lo pasamos a mano al circuito y te respondemos siempre por Teams, nunca por mail. Por el chat es más rápido.",
+      m: [["sys", "📧 El pedido llega por mail, con el Excel adjunto"],
+          ["sys", "El equipo de alta de contratos lo suma al circuito"],
+          ["bot ok", "🤖 Hola Pedro, recibimos el pedido de Comercial Ejemplo S.R.L. (351000012) y ya lo enviamos a configurar. Hoy al final de la tarde o a más tardar mañana vas a poder pedir la validación en A.com."],
+          ["sys", "14:00 · Corte: el archivo pasa a configuración DMS"],
+          ["bot ok", "🤖 Hola Pedro, el contrato 351000012 de Comercial Ejemplo S.R.L. ya está dado de alta en DMS. Ya podés pedir la validación en A.com."]] }
   ];
 
   function burbuja(c, html) {
@@ -629,6 +636,6 @@ section{scroll-margin-top:72px}
   io.observe(et);
 })();
 </script>
-<script src="alta-faq.js?v=2.4"></script>
+<script src="alta-faq.js?v=2.6"></script>
 </body>
 </html>
