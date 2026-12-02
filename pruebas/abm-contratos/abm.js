@@ -1,4 +1,4 @@
-/* ABM Contratos DMS · prototipo de propuesta v0.9 (T-007, D-063 a D-100). Datos ficticios. Deshabilitar/habilitar: abm-estado.js · formulario Mobile Entrega, póliza y contactos: abm-servicio.js · domicilios cargados: abm-domicilios.js · vigencia hasta: abm-vigencia.js */
+/* ABM Contratos DMS · prototipo de propuesta v0.10 (T-007, D-063 a D-100, D-173). Datos ficticios. Tipo de entrega y copiar configuración: abm-entrega.js · Deshabilitar/habilitar: abm-estado.js · formulario Mobile Entrega, póliza y contactos: abm-servicio.js · domicilios cargados: abm-domicilios.js · vigencia hasta: abm-vigencia.js */
 (function (g) {
   "use strict";
   var D = g.ABM_DATOS, P = g.ABM_SERVICIO;
@@ -48,7 +48,7 @@
   function nuevoBorrador() {
     var cond = {};
     D.CONDICIONES.forEach(function (c) { cond[c.id] = c.tipo ? "" : false; });
-    return { nro: "", niveles: { logistica: "", continente: "", sla: "" }, form: "", ciclo: "", cond: cond,
+    return { nro: "", entrega: "", niveles: { logistica: "", continente: "", sla: "" }, form: "", ciclo: "", cond: cond,
       agrupador: "", poliza: "", contactos: [],
       domicilios: [], estado: "", vigencia: "", hasta: "" };
   }
@@ -83,6 +83,7 @@
       }
       if (g.ABM_VIG) f = f.concat(g.ABM_VIG.faltantes(b, hoyISO()));
     }
+    if (g.ABM_ENT) f = f.concat(g.ABM_ENT.faltantes(paso, b));
     return f;
   }
   function advertencias(b) {
@@ -93,11 +94,12 @@
     if (b.cond.remito === "Sin remito" && req.indexOf("fotoRemito") >= 0) a.push({ tipo: "warning", txt: "El contrato es «Sin remito», pero el " + pn + " pide foto del remito. Si el remito viaja, indicá cómo.", btn: "Pasar a remito digital", fix: { cond: "remito", val: "Digital" } });
     if (req.indexOf("insumo") >= 0 && oc && !oc.frio && (alt = P.cercano(b.form, null, "insumo"))) a.push({ tipo: "caution", txt: "El " + pn + " retira insumo (conservadora retornable), pero el tipo de carga «" + oc.nombre + "» no es de frío. Elegí un tipo de carga de frío o un formulario sin insumo.", btn: "Usar Formulario " + alt.cod + " (sin insumo)", fix: { form: alt.cod } });
     if (ol && ol.cod === "7" && !b.cond.cambio) a.push({ tipo: "caution", txt: "El tipo de operación es «Cambio». Activá la condición «Cambio».", btn: "Activar cambio", fix: { cond: "cambio", val: true } });
-    return a;
+    return g.ABM_ENT ? g.ABM_ENT.advertencias(b).concat(a) : a;
   }
   function aplicarFix(b, fx) {
     if (fx.cond) { b.cond[fx.cond] = fx.val; if (!fx.val) D.CONDICIONES.forEach(function (x) { if (x.depende === fx.cond) b.cond[x.id] = x.tipo ? "" : false; }); }
     if (fx.form) b.form = fx.form;
+    if (fx.ciclo) b.ciclo = fx.ciclo;
   }
   /* D-084: sin tipo de carga de frío no existen las opciones de frío; devuelve true si había alguna activa */
   function limpiarFrio(b) {
@@ -114,6 +116,7 @@
     function add(sec, k, v) { f.push({ sec: sec, k: k, v: v }); }
     add("sap", "N° de contrato", b.nro); add("sap", "Descripción", s.desc); add("sap", "Razón social", s.razon); add("sap", "Solicitante", s.solicitante);
     add("sap", "Canal", C ? C.canal(b.nro) : "—");
+    if (g.ABM_ENT) add("sap", "Tipo de entrega", g.ABM_ENT.texto(b));
     add("sap", "Contrato agrupador de rendición", b.agrupador ? b.agrupador + " (hereda el domicilio de rendición)" : "Sin agrupador");
     D.NIVELES.forEach(function (n) { var o = opNivel(n.id, b.niveles[n.id]); add("servicio", n.nombre, o ? o.nombre + " (DMS " + n.dmsNombre + " " + o.cod + ")" : "—"); });
     add("servicio", "Cadena de frío", esFrio(b) ? "Sí (la da el tipo de carga)" : "No");
@@ -180,7 +183,7 @@
     if (!filas.length) h += '<tr><td colspan="8">No hay contratos con esos filtros.</td></tr>';
     filas.forEach(function (c) {
       var s = sap(c.nro) || {}; var cv = ciclo(c.ciclo);
-      h += "<tr><td>" + esc(s.razon) + "</td><td><span class=\"strong\">" + esc(c.nro) + "</span> " + C.chipCanal(c.nro) + (c.agrupador ? ' <span class="chip" title="Contrato agrupador de rendición: hereda la rendición de ' + esc(c.agrupador) + '">Agrupador ' + esc(c.agrupador) + "</span>" : "") + '<br><span class="caption">' + esc(s.desc) + "</span></td><td>" + esc(s.solicitante) + "</td>" +
+      h += "<tr><td>" + esc(s.razon) + "</td><td><span class=\"strong\">" + esc(c.nro) + "</span> " + C.chipCanal(c.nro) + (g.ABM_ENT ? g.ABM_ENT.chip(c) : "") + (c.agrupador ? ' <span class="chip" title="Contrato agrupador de rendición: hereda la rendición de ' + esc(c.agrupador) + '">Agrupador ' + esc(c.agrupador) + "</span>" : "") + '<br><span class="caption">' + esc(s.desc) + "</span></td><td>" + esc(s.solicitante) + "</td>" +
         '<td><div class="chips">' + D.NIVELES.map(function (n) { var o = opNivel(n.id, c.niveles[n.id]); return '<span class="chip" title="' + esc(n.nombre) + (o ? " · DMS " + n.dmsNombre + " " + o.cod : "") + '">' + esc(o ? o.nombre : "—") + "</span>"; }).join("") +
         (function () { var fm = P.proto(c.form); return fm ? '<span class="chip" title="' + esc(P.nombreProto(fm) + " · " + P.textoProto(fm.cod)) + '">Formulario ' + esc(fm.cod) + "</span>" : ""; })() + "</div></td>" +
         "<td>" + (cv ? esc(cv.nombre) + '<br><span class="caption">' + esc(cv.codigo) + "</span>" : "—") + "</td>" +
@@ -232,6 +235,7 @@
     }
     var s = sap(S.b.nro);
     if (s) h += '<h3>Datos del contrato en SAP</h3><p class="small">Solo lectura: si algo está mal, se corrige en SAP.</p>' + vFicha(s);
+    if (s && g.ABM_ENT) h += g.ABM_ENT.vPaso1(S.b, S.modo, S.contratos);
     if (s) h += vAgrupador();
     return h;
   }
@@ -254,9 +258,9 @@
         return '<option value="' + o.cod + '"' + (b.niveles[n.id] === o.cod ? " selected" : "") + ">" + esc(o.nombre) + " — DMS " + o.cod + ": " + esc(o.dms) + "</option>";
       }).join("") + '</select><span class="ayuda" id="niv-' + n.id + '-a">' + (sel ? esc(sel.ayuda) : "&nbsp;") + "</span></div>";
     }).join("") + '</div><p class="caption">Nombre comercial con el valor real de DMS al lado. Hoy DMS concatena los niveles como «Nombre contrato DMS»; proponemos mostrarlos en el listado.</p></div>';
-    h += '<div class="campo" style="gap:16px"><h3>Ciclo de vida</h3><fieldset class="opciones"><legend>Elegí el ciclo por nombre</legend>' + D.CICLOS.map(function (c) {
+    h += '<div class="campo" style="gap:16px"><h3>Ciclo de vida</h3><fieldset class="opciones"><legend>Elegí el ciclo por nombre</legend>' + (g.ABM_ENT ? g.ABM_ENT.ciclosVisibles(b) : D.CICLOS).map(function (c) {
       return '<label class="opcion grande"><input type="radio" name="ciclo" value="' + c.id + '"' + (b.ciclo === c.id ? " checked" : "") + '><span><span class="strong">' + esc(c.nombre) + (c.estandar ? ' <span class="chip">Estándar B2B · hoy en DMS</span>' : "") + '</span><span class="det">' + esc(c.codigo) + "</span></span></label>";
-    }).join("") + '</fieldset><p class="caption">La lista sale del maestro de ciclos con nombre (propuesta, fuera de este prototipo). Hoy todos los contratos usan un único ciclo y no se puede elegir.</p></div></div>';
+    }).join("") + '</fieldset>' + (g.ABM_ENT ? g.ABM_ENT.notaCiclos(b) : "") + '<p class="caption">La lista sale del maestro de ciclos con nombre (propuesta, fuera de este prototipo). Hoy todos los contratos usan un único ciclo y no se puede elegir.</p></div></div>';
     h += P.vProtocolo(b);
     advertencias(b).forEach(function (a, i) { h += alerta(a.tipo, esc(a.txt) + (a.btn ? ' <button class="btn btn-secondary btn-sm" style="margin-left:8px" data-acc="fix" data-i="' + i + '">' + esc(a.btn) + "</button>" : "")); });
     h += "<h3>Condiciones del servicio</h3><p class=\"small\">Las condiciones de hoy, agrupadas y explicadas. Debajo de cada una figura su nombre actual en DMS. Textos de ayuda de ejemplo, a validar con DMS.</p>";
@@ -380,11 +384,11 @@
   function iniciar(modo, nro) {
     S.modo = modo; S.vista = "wizard"; S.paso = 1; S.errores = false; S.busqSap = ""; S.msgDom = ""; g.ABM_DOMI.reset();
     S.nuevoDom = { calle: "", numero: "", localidad: "", provincia: "", cp: "" }; S.nuevoClases = [];
-    S.abiertos = { admision: true, frio: true, acciones: false, admin: false }; S.msgFrio = ""; if (P.reset) P.reset();
+    S.abiertos = { admision: true, frio: true, acciones: false, admin: false }; S.msgFrio = ""; if (P.reset) P.reset(); if (g.ABM_ENT) g.ABM_ENT.reset();
     if (modo === "alta") { S.b = nuevoBorrador(); S.orig = null; }
     else {
       var c = contrato(nro);
-      S.b = { nro: c.nro, niveles: clon(c.niveles), form: c.form || "", ciclo: c.ciclo, cond: clon(c.cond), agrupador: c.agrupador || "", poliza: c.poliza || "", contactos: clon(c.contactos || []), domicilios: clon(c.domicilios), estado: "", vigencia: "", hasta: c.hasta || "" };
+      S.b = { nro: c.nro, entrega: c.entrega || "", niveles: clon(c.niveles), form: c.form || "", ciclo: c.ciclo, cond: clon(c.cond), agrupador: c.agrupador || "", poliza: c.poliza || "", contactos: clon(c.contactos || []), domicilios: clon(c.domicilios), estado: "", vigencia: "", hasta: c.hasta || "" };
       S.orig = clon(S.b);
     }
     render("t-wiz"); window.scrollTo(0, 0);
@@ -402,12 +406,12 @@
     var detEstado = b.estado === "habilitado" ? "Habilitado desde " + fmtFecha(vig) : b.estado === "programado" ? "Vigente desde " + fmtFecha(vig) : "Deshabilitado";
     if (b.estado === "deshabilitado") b.hasta = ""; else if (b.hasta) detEstado += " · vence el " + fmtFecha(b.hasta);
     if (S.modo === "alta") {
-      S.contratos.unshift({ nro: b.nro, niveles: b.niveles, form: b.form, ciclo: b.ciclo, cond: b.cond, agrupador: b.agrupador, poliza: b.poliza, contactos: b.contactos, domicilios: b.domicilios, estado: b.estado, vigencia: vig, hasta: b.hasta || "",
+      S.contratos.unshift({ nro: b.nro, entrega: b.entrega, niveles: b.niveles, form: b.form, ciclo: b.ciclo, cond: b.cond, agrupador: b.agrupador, poliza: b.poliza, contactos: b.contactos, domicilios: b.domicilios, estado: b.estado, vigencia: vig, hasta: b.hasta || "",
         historial: [{ fecha: ahora(), usuario: "comercial.ejemplo", accion: "Alta", detalle: "Contrato creado · " + detEstado }] });
       toast("Contrato " + b.nro + " creado · " + detEstado);
     } else {
       var c = contrato(b.nro), dif = diferencias(S.orig, b), ks = Object.keys(dif);
-      c.niveles = b.niveles; c.form = b.form; c.ciclo = b.ciclo; c.cond = b.cond; c.agrupador = b.agrupador; c.poliza = b.poliza; c.contactos = b.contactos; c.domicilios = b.domicilios; c.estado = b.estado; c.vigencia = vig; c.hasta = b.hasta || "";
+      c.entrega = b.entrega; c.niveles = b.niveles; c.form = b.form; c.ciclo = b.ciclo; c.cond = b.cond; c.agrupador = b.agrupador; c.poliza = b.poliza; c.contactos = b.contactos; c.domicilios = b.domicilios; c.estado = b.estado; c.vigencia = vig; c.hasta = b.hasta || "";
       c.historial.push({ fecha: ahora(), usuario: "comercial.ejemplo", accion: "Modificación (versión " + (c.historial.length + 1) + ")",
         detalle: (ks.length ? ks.map(function (k) { return k.split("|")[1]; }).join(", ") : "Sin cambios de configuración") + " · " + detEstado });
       toast("Cambios guardados · " + detEstado);
@@ -447,7 +451,7 @@
     else if (a === "siguiente") siguiente();
     else if (a === "guardar") guardar();
     else if (a === "irPaso") irPaso(+t.getAttribute("data-paso"));
-    else if (a === "elegirSap") { S.b.nro = nro; S.b.domicilios = []; S.b.agrupador = ""; S.errores = false; render("busqSap"); }
+    else if (a === "elegirSap") { if (S.b.nro !== nro) { S.b = nuevoBorrador(); S.b.nro = nro; if (g.ABM_ENT) g.ABM_ENT.reset(); } S.errores = false; render("busqSap"); }
     else if (a === "agregarDom") agregarDom();
     else if (a === "fix") { var adv = advertencias(S.b)[+t.getAttribute("data-i")]; if (adv) { aplicarFix(S.b, adv.fix); toast("Listo: " + adv.btn.toLowerCase() + "."); render("t-wiz"); } }
     else if (a === "quitarDom") { var id = t.getAttribute("data-id"); S.b.domicilios = S.b.domicilios.filter(function (d) { return d.id !== id; }); S.msgDom = ""; g.ABM_DOMI.reset(); render(); }
@@ -466,6 +470,7 @@
   function posFin(id) { var el = document.getElementById(id); if (el && el.setSelectionRange) { var n = el.value.length; try { el.setSelectionRange(n, n); } catch (x) { } } }
   raiz.addEventListener("change", function (e) {
     var t = e.target, id = t.id || "";
+    if (g.ABM_ENT && g.ABM_ENT.onChange(t, S)) { render(t.name === "entrega" ? t.id : "copiar"); return; }
     if (id === "filtro") { S.filtro = t.value; render("filtro"); }
     else if (id === "agrupador") { C.aplicarAgrupador(S.b, t.value); render("agrupador"); }
     else if (id.indexOf("niv-") === 0) {

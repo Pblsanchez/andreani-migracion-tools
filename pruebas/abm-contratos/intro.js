@@ -1,4 +1,4 @@
-/* ABM Contratos DMS · intro animada de la propuesta (T-007 v0.6, D-072 a D-075; textos v0.8, parte 5). Sin datos de clientes. */
+/* ABM Contratos DMS · intro animada de la propuesta (T-007 v0.6, D-072 a D-075; textos v0.8, parte 5; v0.10 parte 1: tipo de entrega, D-173). Sin datos de clientes. */
 (function () {
   "use strict";
   var I = {
@@ -66,19 +66,20 @@
     { titulo: "Recorrido de la demo", html:
       '<div class="diapo-in"><span class="eyebrow anim">Lo que vamos a ver</span><h2 class="grande anim">Un recorrido guiado en 4 pasos</h2>' +
       '<ol class="recorrido"><li class="linea" aria-hidden="true"></li>' +
-      '<li><span class="paso" aria-hidden="true">◎</span><h3>Listado</h3><p>Solo los contratos de tu cartera, con canal, niveles, ciclo, vigencia y estado. Desde acá se editan, habilitan o deshabilitan.</p></li>' +
-      '<li><span class="paso">1</span><h3>Contrato SAP</h3><p>Aparecen solo los contratos de tu cartera que todavía no están en DMS; los datos de SAP no se editan.</p></li>' +
+      '<li><span class="paso" aria-hidden="true">◎</span><h3>Listado</h3><p>Solo los contratos de tu cartera, con canal, tipo de entrega, niveles, ciclo, vigencia y estado. Desde acá se editan, habilitan o deshabilitan.</p></li>' +
+      '<li><span class="paso">1</span><h3>Contrato SAP</h3><p>Aparecen solo los contratos de tu cartera que todavía no están en DMS; los datos de SAP no se editan. Elegís el tipo de entrega (domicilio o punto Andreani) y podés copiar la configuración de otro contrato del cliente.</p></li>' +
       '<li><span class="paso">2</span><h3>Servicio</h3><p>Niveles en lenguaje comercial, Formulario Mobile Entrega para elegir y comparar, ciclo por nombre y condiciones agrupadas, con devolución centralizada a una UO.</p></li>' +
       '<li><span class="paso">3</span><h3>Domicilios</h3><p>Cada domicilio se carga una vez y se le asignan sus clases; la rendición puede venir del contrato agrupador.</p></li>' +
       '<li><span class="paso">4</span><h3>Resumen y guardado</h3><p>Se ve qué cambió, desde cuándo rige y, si tiene, hasta cuándo.</p></li></ol></div>' },
     { titulo: "Después de la demo", html:
-      '<div class="diapo-in"><span class="eyebrow anim">Fuera de este prototipo · a resolver juntos</span><h2 class="grande anim">Lo que necesitamos</h2><div class="tarjetas seis">' +
+      '<div class="diapo-in"><span class="eyebrow anim">Fuera de este prototipo · a resolver juntos</span><h2 class="grande anim">Lo que necesitamos</h2><div class="tarjetas siete">' +
       tarjeta(I.sap, "Integración DMS – SAP", "Que DMS tome de SAP los contratos ya dados de alta (número, cliente, solicitante y razón social). Es lo que hace posible que los datos de SAP no se tipeen.", "", true) +
       tarjeta(I.persona, "Cartera de cada comercial", "Que DMS sepa qué clientes atiende cada comercial, para que cada uno vea y configure solo sus contratos.", "", true) +
       tarjeta(I.ciclo, "Ciclos de vida con nombre", "Que cada ciclo tenga un nombre que se entienda y que el contrato solo tenga que elegirlo. Hoy los ciclos no tienen nombre y todos los contratos usan el mismo.", "", true) +
       tarjeta(I.flecha, "Cómo se crean y migran los ciclos a DMS", "Un ciclo en DMS no es un dato: son muchas reglas por estado, motivo, intento y días de custodia, y aplica a entrega, reenvío, devolución, rendición y siniestro. Necesitamos una forma de crearlos y de traerlos desde Integra sin cargarlos regla por regla.", "", true) +
       tarjeta(I.motivo, "Sumar motivos nuevos", "Agregar un motivo no debería obligar a revisar ciclo por ciclo, ni dejar intentos sin definir.", "", true) +
       tarjeta(I.dato, "Clases de domicilio por confirmar", "Necesitamos que DMS confirme qué clases se usan, a qué «Tipo N» de hoy corresponde cada una y cuáles son obligatorias.", "", true) +
+      tarjeta(I.persona, "Entrega en un punto Andreani a un tercero", "Que un tercero (por ejemplo, un operador) pueda retirar en un punto Andreani envíos de varios destinatarios. Hoy se resuelve como una distribución, y la entrega en mostrador no sirve porque valida a un solo destinatario.", "", true) +
       '</div><div class="cta anim"><button class="btn btn-primary btn-lg" data-intro="demo">Ver la demo</button><span class="small">Datos ficticios · no se conecta con DMS ni con SAP.</span></div></div>' }
   ];
 
