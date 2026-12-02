@@ -1,6 +1,7 @@
 /* Alta automática de contratos DMS · preguntas frecuentes agregadas en v2.4 (T-026, 25/11/2026).
    v2.7 (30/11/2026): el mail no es canal del proceso; si llega por mail, pedimos reenviarlo por Teams (D-164).
    v2.8 (02/12/2026): el modelo se comparte solo por link y te lo mandamos también si falta el Excel o llega un modelo viejo (T-029, D-167, D-168).
+   v2.9 (02/12/2026): revisión cada 20 minutos, cinco cortes y pedidos urgentes (T-020, D-169 a D-172).
    Van aparte porque index.html está cerca del límite de tamaño. */
 (function () {
   var faq = document.querySelector("#preguntas .faq");
@@ -15,7 +16,9 @@
     [4, "¿Lo puedo mandar por mail?",
       "No. El pedido va siempre por el chat de Teams: así entra solo al circuito. Si nos llega por mail, te escribimos por Teams para que lo reenvíes por ahí."],
     [6, "¿Puedo preguntar cómo va mi pedido?",
-      "Sí. Escribí en el mismo chat «¿cómo va?» o «¿ya lo puedo validar?» y en la próxima revisión (cada hora, en horario hábil) te contestamos con el estado de tu pedido. Si tenés más de uno abierto, te contamos de todos."]
+      "Sí. Escribí en el mismo chat «¿cómo va?» o «¿ya lo puedo validar?» y en la próxima revisión (cada 20 minutos, en horario hábil) te contestamos con el estado de tu pedido. Si tenés más de uno abierto, te contamos de todos."],
+    [7, "¿Y si es urgente?",
+      "Decilo en el mensaje, con el Excel o justo después («es urgente», «lo necesito para hoy»). Si falta más de media hora para el próximo corte, lo pasamos a configuración sin esperarlo; si el corte está cerca, sale primero en ese corte. El plazo para validar en A.com no cambia: lo urgente sale antes, pero igual se configura. Usalo cuando de verdad lo es: si todo es urgente, nada lo es. Si el pedido ya está en configuración, avisamos al equipo que es urgente."]
   ];
   nuevas.forEach(function (n) {
     var d = document.createElement("details");
