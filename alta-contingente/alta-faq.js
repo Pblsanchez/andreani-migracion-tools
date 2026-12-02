@@ -1,15 +1,20 @@
 /* Alta automática de contratos DMS · preguntas frecuentes agregadas en v2.4 (T-026, 25/11/2026).
    v2.7 (30/11/2026): el mail no es canal del proceso; si llega por mail, pedimos reenviarlo por Teams (D-164).
+   v2.8 (02/12/2026): el modelo se comparte solo por link y te lo mandamos también si falta el Excel o llega un modelo viejo (T-029, D-167, D-168).
    Van aparte porque index.html está cerca del límite de tamaño. */
 (function () {
   var faq = document.querySelector("#preguntas .faq");
   if (!faq) return;
   var nuevas = [
     [1, "¿Dónde consigo el modelo del Excel?",
-      "Pedilo en el mismo chat (por ejemplo: «¿me pasás el modelo limpio?») y te mandamos el link al modelo vigente. Completá solo las celdas rosadas (las grises ya traen el valor habitual), elegí de las listas desplegables y mandá un contrato por Excel. Guardá una copia por cada contrato: no reutilices uno completado de otro cliente."],
-    [2, "¿Lo puedo mandar por mail?",
+      "Pedilo en el mismo chat (por ejemplo: «¿me pasás el modelo limpio?») y te mandamos el link al modelo vigente. Es de solo lectura: descargalo y guardá una copia por cada contrato. Completá solo las celdas rosadas (las grises ya traen el valor habitual), elegí de las listas desplegables y mandá un contrato por Excel. No reutilices uno completado de otro cliente. Si un compañero lo necesita, que lo pida en su chat: no lo reenvíes como adjunto, así todos usamos la misma versión."],
+    [2, "Tengo que dar de alta un contrato y no tengo el Excel",
+      "Escribinos en el chat qué contrato y qué cliente. Te mandamos el modelo y, apenas nos devolvés el Excel completo por el mismo chat, lo enviamos a configurar."],
+    [3, "¿Y si mando un Excel hecho con un modelo viejo?",
+      "Lo tomamos igual y sigue su curso. En la respuesta te pasamos el link al modelo actualizado, para que el próximo pedido salga con la versión vigente."],
+    [4, "¿Lo puedo mandar por mail?",
       "No. El pedido va siempre por el chat de Teams: así entra solo al circuito. Si nos llega por mail, te escribimos por Teams para que lo reenvíes por ahí."],
-    [4, "¿Puedo preguntar cómo va mi pedido?",
+    [6, "¿Puedo preguntar cómo va mi pedido?",
       "Sí. Escribí en el mismo chat «¿cómo va?» o «¿ya lo puedo validar?» y en la próxima revisión (cada hora, en horario hábil) te contestamos con el estado de tu pedido. Si tenés más de uno abierto, te contamos de todos."]
   ];
   nuevas.forEach(function (n) {
