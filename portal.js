@@ -1,4 +1,4 @@
-/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). «Cómo funciona» v2.9, cortes cada 2 horas y urgentes: T-020 (v2.20). */
+/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). «Cómo funciona» v2.9, cortes cada 2 horas y urgentes: T-020 (v2.20). ABM v0.10, tipo de entrega: T-007 (v2.21). */
 /*
  * Catálogo del portal (D-008, T-016). Para sumar una herramienta, agregar un objeto a HERRAMIENTAS.
  *   tipo: "uso" (en uso) | "proto" (prototipo / propuesta) | "archivo" (en pausa)
@@ -47,9 +47,9 @@ var HERRAMIENTAS = [
   {
     id: "abm", tipo: "proto", estado: "proto", icono: "abm", proceso: "contratos",
     nombre: "ABM Contratos DMS · propuesta",
-    descripcion: "Prototipo navegable de cómo nos gustaría dar de alta un contrato por pantalla en DMS: datos de SAP sin tipear, servicio en lenguaje comercial, domicilios una sola vez y vigencia al guardar.",
+    descripcion: "Prototipo navegable de cómo nos gustaría dar de alta un contrato por pantalla en DMS: datos de SAP sin tipear, tipo de entrega (domicilio o punto Andreani) con sus ciclos de vida, copiar la configuración de otro contrato del cliente, servicio en lenguaje comercial, domicilios una sola vez y vigencia al guardar.",
     para: "Dejar atrás el proceso contingente: dar de alta por pantalla los contratos B2B de hoy y los B2C cuando Integra migre a DMS. Datos de ejemplo, no guarda nada.",
-    version: "v0.9", actualizado: "2026-11-19",
+    version: "v0.10", actualizado: "2026-12-02",
     acciones: [
       { texto: "Ver la presentación", href: "./pruebas/abm-contratos/", estilo: "primary" },
       { texto: "Ir a la demo", href: "./pruebas/abm-contratos/#demo", estilo: "ghost" }
@@ -102,6 +102,7 @@ var PROCESOS = [
 ];
 
 var NOVEDADES = [
+  { fecha: "2026-12-02", titulo: "ABM Contratos DMS · v0.10", texto: "Vuelve el tipo de entrega: domicilio o retiro en un punto Andreani (sucursal, depósito, planta o punto HOP), en contratos separados porque pueden operar y cobrarse distinto. Cada tipo muestra solo sus ciclos de vida, se puede copiar la configuración de otro contrato del mismo cliente y «Lo que necesitamos» suma la entrega en un punto Andreani a un tercero." },
   { fecha: "2026-12-02", titulo: "Alta automática de contratos DMS · v2.9", texto: "Respuestas más rápidas: revisamos los pedidos cada 20 minutos y hay cinco cortes por día (9, 11, 13, 15 y 17 h). Si el pedido es urgente y falta más de media hora para el corte, sale a configuración sin esperarlo. Además, te avisamos antes cuando el contrato ya quedó cargado." },
   { fecha: "2026-12-02", titulo: "Alta automática de contratos DMS · v2.8", texto: "El modelo del Excel se comparte solo con su link de solo lectura, así todos usan la misma versión. Si falta el Excel o llega uno hecho con un modelo viejo, en la misma respuesta te pasamos el link al modelo vigente." },
   { fecha: "2026-11-30", titulo: "Alta automática de contratos DMS · v2.7", texto: "«Cómo funciona» renovada para el equipo comercial: un chat de ejemplo al entrar, el recorrido en cinco pasos, un simulador con seis casos (incluido el ejecutivo de Cruz del Sur) y preguntas frecuentes, como por qué el pedido va siempre por el chat de Teams y no por mail." },
