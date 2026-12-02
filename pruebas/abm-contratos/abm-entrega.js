@@ -102,6 +102,19 @@
     return false;
   }
 
+  /* Solo para capturas (ojos): ?esc=p1|p2|p4|edit|intro5 con #demo arma la escena sin clics */
+  if (typeof window !== "undefined") window.addEventListener("load", function () {
+    var m = /[?&]esc=(\w+)/.exec(location.search), U = g.ABM_UI; if (!m || !U) return;
+    var e = m[1], S = U.S;
+    if (e === "intro5") { if (g.ABM_INTRO) g.ABM_INTRO.verIntro(4); return; }
+    if (e === "edit") { U.iniciar("edicion", "4000100231"); return; }
+    if (e !== "p1" && e !== "p2" && e !== "p4") return;
+    U.iniciar("alta"); S.b.nro = "4000100504"; S.b.entrega = "sucursal"; onChange({ id: "copiar", value: "4000100502" }, S);
+    if (e === "p2") U.irPaso(2);
+    else if (e === "p4") { var a = advertencias(S.b)[0]; if (a && a.fix) S.b.ciclo = a.fix.ciclo; U.irPaso(4); }
+    else U.render();
+  });
+
   g.ABM_ENT = { ENTREGAS: ENTREGAS, CICLO_ENTREGA: CICLO_ENTREGA, compatible: compatible, ciclosPara: ciclosPara, ciclosVisibles: ciclosVisibles, notaCiclos: notaCiclos, texto: texto,
     faltantes: faltantes, advertencias: advertencias, origenes: origenes, copiar: copiar, vPaso1: vPaso1, chip: chip, onChange: onChange, reset: reset };
 })(typeof window !== "undefined" ? window : globalThis);
