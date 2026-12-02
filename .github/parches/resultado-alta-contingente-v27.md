@@ -1,4 +1,4 @@
 # Parche alta-contingente v2.7
 
 - Resultado: OK
-- aplicado: 137289b -> f03a038 (47791 bytes)
+- ya aplicado (SHA f03a0380d88e48f2c3d8fa58f7fa5e96e1e97639)
