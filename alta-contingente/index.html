@@ -173,7 +173,7 @@ section{scroll-margin-top:72px}
 .hito b{position:absolute;left:0;right:0;font-size:12px;line-height:16px;color:var(--c-gray-700);font-weight:500}
 .hito.rev-h b{top:78px}
 .hito.corte b{top:0;color:var(--c-red-700);font-size:14px;line-height:20px;font-weight:700}
-.hito.salud b{top:16px;color:var(--c-color-text-info-strong)}
+.hito.salud b{top:78px;color:var(--c-color-text-info-strong)}
 .hora{position:absolute;top:96px;transform:translateX(-50%);white-space:nowrap;font-size:12px;line-height:16px;color:var(--c-gray-600)}
 .leyenda{display:flex;flex-wrap:wrap;gap:var(--c-spacing-5);margin-top:var(--c-spacing-5);font-size:14px;line-height:20px}
 .leyenda span{display:inline-flex;align-items:center;gap:var(--c-spacing-2)}
@@ -305,8 +305,8 @@ section{scroll-margin-top:72px}
 
 <section class="nums" aria-label="En números">
   <ul>
-    <li class="rev"><b>1 hora</b><span>como máximo para que te respondamos, en horario hábil</span></li>
-    <li class="rev"><b>3 cortes</b><span>por día para configurar: 11, 14 y 17 h</span></li>
+    <li class="rev"><b>30 min</b><span>o menos para que te respondamos, en horario hábil</span></li>
+    <li class="rev"><b>5 cortes</b><span>por día para configurar: 9, 11, 13, 15 y 17 h</span></li>
     <li class="rev"><b>1 día hábil</b><span>después del corte, a más tardar, validás en A.com</span></li>
     <li class="rev"><b>0</b><span>herramientas nuevas: seguís usando Teams y el mismo Excel</span></li>
   </ul>
@@ -335,7 +335,7 @@ section{scroll-margin-top:72px}
       <div class="vs-col ahora rev">
         <h3>Ahora</h3>
         <ul>
-          <li><span><b>Revisamos los pedidos cada hora</b>y te respondemos en el mismo chat.</span></li>
+          <li><span><b>Revisamos los pedidos cada 20 minutos</b>y te respondemos en el mismo chat.</span></li>
           <li><span><b>Validamos contra el CRM</b>y corregimos solos lo que tiene una única respuesta.</span></li>
           <li><span><b>Sabés el plazo desde el primer mensaje:</b>cuándo vas a poder pedir la validación.</span></li>
           <li><span><b>Te avisamos cuando quedó cargado</b>o, si no se pudo, por qué y qué sigue.</span></li>
@@ -376,7 +376,7 @@ section{scroll-margin-top:72px}
       </li>
       <li class="etapa dms">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 2.9c-.6.2-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.8 1.7 1L11 21h4l.4-2.9c.6-.2 1.200-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></div>
-        <div><span class="tag">Configuración DMS</span><h3>Se configura</h3><p>Recibe los archivos listos en los cortes de las 11, 14 y 17 h.</p></div>
+        <div><span class="tag">Configuración DMS</span><h3>Se configura</h3><p>Recibe los archivos listos en los cortes de las 9, 11, 13, 15 y 17 h. Si es urgente, sin esperar el corte.</p></div>
       </li>
       <li class="etapa auto">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1z"/></svg></div>
@@ -416,16 +416,17 @@ section{scroll-margin-top:72px}
       <div class="eje" id="eje" aria-hidden="true"><div class="barra"></div></div>
       <ul class="eje-movil">
         <li><b>8:30</b> · Repaso del día y resultados de la carga</li>
-        <li><b>Cada hora, de 7:50 a 17:50</b> · Revisamos los pedidos nuevos y te respondemos</li>
-        <li><b>11, 14 y 17 h</b> · Cortes: los archivos listos pasan a configuración DMS</li>
+        <li><b>Cada 20 minutos, de 7:45 a 18:45</b> · Revisamos los pedidos nuevos y te respondemos</li>
+        <li><b>9, 11, 13, 15 y 17 h</b> · Cortes: los archivos listos pasan a configuración DMS</li>
+        <li><b>Urgente</b> · Si falta más de media hora para el corte, sale sin esperarlo</li>
       </ul>
       <div class="leyenda" aria-hidden="true">
-        <span><i style="background:#616a75"></i>Revisión de pedidos (cada hora)</span>
+        <span><i style="background:#616a75"></i>Revisión de pedidos (cada 20 min)</span>
         <span><i style="background:#d71920"></i>Corte para configurar</span>
         <span><i style="background:#4e63d7"></i>Repaso del día y resultados</span>
       </div>
       <div class="plazos">
-        <div class="plazo"><small>Mandás antes de las 17 h</small><b>Va al corte de hoy</b><p>«Hoy al final de la tarde o a más tardar mañana vas a poder pedir la validación en A.com.»</p></div>
+        <div class="plazo"><small>Mandás antes de las 17 h</small><b>Va al próximo corte de hoy</b><p>«Hoy al final de la tarde o a más tardar mañana vas a poder pedir la validación en A.com.»</p></div>
         <div class="plazo"><small>Mandás después de las 17 h</small><b>Va al primer corte del día hábil siguiente</b><p>El plazo se corre un día hábil y el mensaje te lo dice.</p></div>
         <div class="plazo"><small>Fin de semana o feriado</small><b>Lo tomamos el próximo día hábil</b><p>Si en el medio hay un feriado, el mensaje lo aclara.</p></div>
       </div>
@@ -500,7 +501,7 @@ section{scroll-margin-top:72px}
 <footer class="ft">
   <div class="in">
     <span>Andreani · Portal de soluciones · Alta automática de contratos DMS</span>
-    <span>Versión 2.8 · <time datetime="2026-12-02">02/12/2026</time></span>
+    <span>Versión 2.9 · <time datetime="2026-12-02">02/12/2026</time></span>
   </div>
 </footer>
 
@@ -512,7 +513,7 @@ section{scroll-margin-top:72px}
   var XLS = function (n) { return '<span class="adj">Alta de contrato DMS ' + n + '.xlsx</span>'; };
   var CASOS = [
     { t: "Todo en orden", d: "El Excel viene bien y el cliente está en la base.", c: "Ana García", i: "AG",
-      r: "Te respondemos en menos de una hora y te avisamos cuando quedó cargado.",
+      r: "Te respondemos en menos de media hora y te avisamos cuando quedó cargado.",
       m: [["yo", "Te paso el alta de Ejemplo S.A." + XLS("351000000")],
           ["bot ok", "🤖 Hola Ana, recibimos el pedido de Ejemplo S.A. (351000000) y ya lo enviamos a configurar. Hoy al final de la tarde o a más tardar mañana vas a poder pedir la validación en A.com."],
           ["sys", "11:00 · Corte: el archivo pasa a configuración DMS"],
@@ -612,8 +613,8 @@ section{scroll-margin-top:72px}
   var eje = document.getElementById("eje"), html = "";
   function pos(h) { return ((h - 7) / 11 * 100).toFixed(2) + "%"; }
   for (var h = 7; h <= 18; h++) html += '<span class="hora" style="left:' + pos(h) + '">' + h + " h</span>";
-  for (var r = 7; r <= 17; r++) html += '<span class="hito rev-h" style="left:' + pos(r + 50 / 60) + '"><i></i><b>' + r + ":50</b></span>";
-  [11, 14, 17].forEach(function (c) { html += '<span class="hito corte" style="left:' + pos(c) + '"><i></i><b>Corte ' + c + " h</b></span>"; });
+  for (var r = 7.75; r <= 18; r += 1 / 3) html += '<span class="hito rev-h" style="left:' + pos(r) + '"><i></i></span>';
+  [9, 11, 13, 15, 17].forEach(function (c) { html += '<span class="hito corte" style="left:' + pos(c) + '"><i></i><b>Corte ' + c + " h</b></span>"; });
   html += '<span class="hito salud" style="left:' + pos(8.5) + '"><i></i><b>8:30</b></span>';
   eje.insertAdjacentHTML("beforeend", html);
 
@@ -629,6 +630,6 @@ section{scroll-margin-top:72px}
   io.observe(et);
 })();
 </script>
-<script src="alta-faq.js?v=2.8"></script>
+<script src="alta-faq.js?v=2.9"></script>
 </body>
 </html>
