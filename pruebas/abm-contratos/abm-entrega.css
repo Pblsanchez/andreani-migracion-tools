@@ -1,0 +1,11 @@
+/* ABM Contratos DMS · tipo de entrega y copiar configuración (T-007 v0.10 parte 1, D-173) · DS Cartesian + D-045 */
+.ent-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--c-spacing-3); max-width: 880px; }
+.ent-opciones legend { grid-column: 1 / -1; }
+.chip-ent { background: var(--c-color-surface-neutral); color: var(--c-color-text-strong); }
+@media (max-width: 600px) { .ent-opciones { grid-template-columns: 1fr; } }
+/* Intro · «Lo que necesitamos» con 7 tarjetas: 4 + 3 */
+.tarjetas.siete { grid-template-columns: repeat(4, 1fr); }
+.tarjetas.siete .tarjeta { padding: var(--c-spacing-4); }
+.diapo.activa .tarjetas .tarjeta:nth-child(7) { animation-delay: 1.25s; }
+@media (max-width: 1023px) { .tarjetas.siete { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .tarjetas.siete { grid-template-columns: 1fr; } }
