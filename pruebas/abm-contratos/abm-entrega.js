@@ -73,7 +73,7 @@
     var h = '<h3>Tipo de entrega</h3><fieldset class="opciones ent-opciones" aria-describedby="ent-a"><legend>¿Vamos al domicilio del destinatario o retira en un punto Andreani? <span class="caption">(obligatorio)</span></legend>' +
       ENTREGAS.map(function (e) {
         return '<label class="opcion grande"><input type="radio" name="entrega" id="ent-' + e.id + '" value="' + e.id + '"' + (b.entrega === e.id ? " checked" : "") + '><span><span class="strong">' + esc(e.nombre) + '</span><span class="det">' + esc(e.ayuda) + "</span></span></label>";
-      }).join("") + '</fieldset><p class="ayuda" id="ent-a">Domicilio y sucursal van en contratos distintos: pueden operar distinto y tener tarifas distintas. Si el cliente usa las dos, se configura un contrato para cada una.</p>';
+      }).join("") + '</fieldset><p class="caption" id="ent-a">Domicilio y sucursal van en contratos distintos: pueden operar distinto y tener tarifas distintas. Si el cliente usa las dos, se configura un contrato para cada una.</p>';
     if (modo === "edicion") h += alerta("caution", "Cambiar el tipo de entrega de un contrato existente puede cambiar cómo se opera y cómo se cobra. Hacelo solo si se cargó mal; si el cliente suma la otra modalidad, va en un contrato nuevo.");
     if (modo === "alta") {
       var ops = origenes(b.nro, contratos);
@@ -106,7 +106,7 @@
   if (typeof window !== "undefined") window.addEventListener("load", function () {
     var m = /[?&]esc=(\w+)/.exec(location.search), U = g.ABM_UI; if (!m || !U) return;
     var e = m[1], S = U.S;
-    if (e === "intro5") { if (g.ABM_INTRO) g.ABM_INTRO.verIntro(4); return; }
+    if (e === "intro5") { var st = document.createElement("style"); st.textContent = ".intro *{animation:none!important;transition:none!important}.intro .tarjeta .ic svg .t{stroke-dashoffset:0!important}"; document.head.appendChild(st); if (g.ABM_INTRO) g.ABM_INTRO.verIntro(4); return; }
     if (e === "edit") { U.iniciar("edicion", "4000100231"); return; }
     if (e !== "p1" && e !== "p2" && e !== "p4") return;
     U.iniciar("alta"); S.b.nro = "4000100504"; S.b.entrega = "sucursal"; onChange({ id: "copiar", value: "4000100502" }, S);
