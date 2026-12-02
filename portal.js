@@ -1,4 +1,4 @@
-/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). */
+/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). */
 /*
  * Catálogo del portal (D-008, T-016). Para sumar una herramienta, agregar un objeto a HERRAMIENTAS.
  *   tipo: "uso" (en uso) | "proto" (prototipo / propuesta) | "archivo" (en pausa)
@@ -38,7 +38,7 @@ var HERRAMIENTAS = [
     nombre: "Alta automática de contratos DMS",
     descripcion: "Mandás el Excel por Teams y del resto nos ocupamos nosotros: validamos contra el CRM, corregimos lo que tiene una única respuesta, lo pasamos a configurar en los cortes de las 11, 14 y 17 h y te avisamos en el mismo chat cuando podés pedir la validación en A.com.",
     para: "Contarle al equipo comercial cómo funciona el alta de contratos en DMS: qué hace el comercial, qué pasa solo, en qué horarios y qué responde en cada situación, con un simulador de conversaciones. En producción desde el 24/11/2026. «La demanda» muestra cuántos pedidos de alta se procesaron a mano desde 2025 y cuántos se repitieron.",
-    version: "v2.7", actualizado: "2026-11-30",
+    version: "v2.8", actualizado: "2026-12-02",
     acciones: [
       { texto: "Cómo funciona", href: "./alta-contingente/", estilo: "primary" },
       { texto: "La demanda", href: "./alta-demanda/", estilo: "secondary" }
@@ -102,6 +102,7 @@ var PROCESOS = [
 ];
 
 var NOVEDADES = [
+  { fecha: "2026-12-02", titulo: "Alta automática de contratos DMS · v2.8", texto: "El modelo del Excel se comparte solo con su link de solo lectura, así todos usan la misma versión. Si falta el Excel o llega uno hecho con un modelo viejo, en la misma respuesta te pasamos el link al modelo vigente." },
   { fecha: "2026-11-30", titulo: "Alta automática de contratos DMS · v2.7", texto: "«Cómo funciona» renovada para el equipo comercial: un chat de ejemplo al entrar, el recorrido en cinco pasos, un simulador con seis casos (incluido el ejecutivo de Cruz del Sur) y preguntas frecuentes, como por qué el pedido va siempre por el chat de Teams y no por mail." },
   { fecha: "2026-11-24", titulo: "Alta de contratos DMS · la demanda que vinimos a resolver", texto: "Nueva página con los números del alta manual: 1.408 pedidos desde julio de 2025, unos 86 por mes y 1 de cada 8 contratos configurado más de una vez. Se puede comparar con la automatización, que se actualiza sola todos los días." },
   { fecha: "2026-11-24", titulo: "Contactos por equipo", texto: "Las consultas y los envíos ya no van a nombre de una persona: el relevamiento se manda al equipo de migración, las consultas del alta automática al equipo de alta de contratos DMS y las del portal al equipo de soluciones." },
