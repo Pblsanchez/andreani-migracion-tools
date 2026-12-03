@@ -1,0 +1,16 @@
+/* ABM Contratos DMS · modo Propuesta / Producción (T-007 v0.11) · DS Cartesian + D-045 (solo rojo de marca y grises) */
+.modo-sw { display: inline-flex; gap: 2px; padding: 2px; margin-left: var(--c-spacing-3, 12px); border: 1px solid var(--c-gray-300, #c9ccd1); border-radius: 999px; background: var(--c-color-surface, #fff); }
+.modo-sw button { border: 0; background: transparent; font: inherit; font-size: 13px; line-height: 18px; padding: 6px 14px; min-height: 32px; border-radius: 999px; cursor: pointer; color: var(--c-color-text-strong, #26282b); }
+.modo-sw button:hover { background: var(--c-color-surface-hover, #f3f4f6); }
+.modo-sw button[aria-pressed="true"] { background: var(--c-color-fill-primary, #d71920); color: var(--c-color-text-inverse, #fff); font-weight: 700; }
+.modo-sw button:focus-visible { outline: 2px solid var(--c-color-border-primary, #d71920); outline-offset: 2px; }
+
+/* Vista Propuesta: lo que solo explica la propuesta lleva borde punteado gris */
+.nota-prop:not(.nota-prop-in) { outline: 2px dashed var(--c-gray-400, #9a9ea5); outline-offset: 3px; border-radius: 4px; }
+.nota-prop-in { color: var(--c-gray-600, #5c6067); text-decoration: underline dashed var(--c-gray-400, #9a9ea5); text-underline-offset: 3px; }
+.modo-leyenda { display: flex; align-items: center; gap: var(--c-spacing-2, 8px); margin: 0 0 var(--c-spacing-3, 12px); font-size: 13px; line-height: 18px; color: var(--c-color-text-strong, #26282b); }
+.modo-leyenda .muestra { flex: none; width: 28px; height: 14px; outline: 2px dashed var(--c-gray-400, #9a9ea5); border-radius: 3px; }
+
+/* Vista Producción: esos textos no existen */
+body.modo-prod .nota-prop { display: none !important; }
+@media (max-width: 600px) { .modo-sw { margin-left: 0; } .modo-sw button { padding: 6px 10px; } }
