@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Centro de accesos</title>
+<meta name="description" content="Mis herramientas y sistemas de trabajo">
+<meta name="theme-color" content="#1d2023">
+<link rel="icon" href="icono.ico" sizes="16x16 32x32 48x48 256x256">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../portal.css?v=2.2">
+<link rel="stylesheet" href="accesos.css?v=0.2">
+</head>
+<body>
+<a class="skip-link" href="#acc-main">Saltar al contenido</a>
+
+<header class="header">
+  <div class="header-in">
+    <a class="logo" href="../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
+    <span class="ruta"><strong>Centro de accesos</strong></span>
+    <nav aria-label="Otras páginas"><a href="../seguimiento/">Seguimiento</a><a href="../">Portal de soluciones</a></nav>
+  </div>
+</header>
+
+<section class="hero hero--acc" aria-labelledby="acc-titulo">
+  <div class="hero-in">
+    <div class="acc-tit">
+      <img src="icono.svg" alt="" width="64" height="64">
+      <div><span class="eyebrow">Personal · uso diario</span><h1 id="acc-titulo">Centro de accesos</h1></div>
+    </div>
+    <p class="hero-bajada">Mis herramientas y sistemas de trabajo</p>
+    <p class="acc-meta" id="acc-meta"></p>
+  </div>
+</section>
+
+<main id="acc-main" class="acc-main" tabindex="-1">
+ <p id="acc-estado" class="acc-aviso" role="status">Preparando tus accesos…<noscript> Esta página necesita JavaScript.</noscript></p>
+  <section id="acc-clave" class="acc-clave" aria-labelledby="acc-clave-tit" hidden>
+    <h2 id="acc-clave-tit">Conectá tu clave de GitHub</h2>
+    <p>Los accesos son privados: se leen con la misma clave del Seguimiento de actividades. Si ya la conectaste en este navegador, entra sola. Se pide una vez por navegador.</p>
+    <form id="acc-form" class="acc-form">
+      <label for="acc-token">Clave de GitHub</label>
+      <div class="acc-form-fila"><input id="acc-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><button class="btn btn-primary" type="submit">Conectar</button></div>
+    </form>
+    <p id="acc-clave-error" class="acc-error" role="alert" hidden></p>
+  </section>
+  <div id="acc-cuerpo" class="acc-cuerpo" hidden></div>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>Andreani · Centro de accesos · v0.2</span>
+    <span>Los accesos se leen en tu navegador con tu clave de GitHub y no se guardan acá.</span>
+  </div>
+</footer>
+
+<script src="../seguimiento/seguimiento-gh.js?v=1.5"></script>
+<script src="accesos.js?v=0.2"></script>
+</body>
+</html>
