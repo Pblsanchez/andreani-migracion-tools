@@ -1,20 +1,68 @@
-# T-032 E5: escribe los iconos binarios del Centro de accesos (idempotente, con SHA esperado).
-import base64, hashlib, os
+# T-032 E5: dibuja los iconos del Centro de accesos en Python puro (sin PIL) y los escribe en accesos/.
+# Diseno = accesos/icono.svg: cuadrado rojo #d71920 (rx 112/512) con grilla blanca 2x2 (136/512, rx 28/512).
+# Idempotente: si el archivo ya tiene el mismo contenido, no lo toca.
+import os, struct, zlib
+
+ROJO = (0xd7, 0x19, 0x20)
+
+def sdf_rr(px, py, x0, y0, x1, y1, r):
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    hx, hy = (x1 - x0) / 2 - r, (y1 - y0) / 2 - r
+    qx, qy = abs(px - cx) - hx, abs(py - cy) - hy
+    ox, oy = max(qx, 0.0), max(qy, 0.0)
+    return (ox * ox + oy * oy) ** 0.5 + min(max(qx, qy), 0.0) - r
+
+def cob(d):
+    return min(1.0, max(0.0, 0.5 - d))
+
+def dibujar(n):
+    k = n / 512.0
+    cuad = [(x * k, y * k, (x + 136) * k, (y + 136) * k) for y in (104, 272) for x in (104, 272)]
+    filas = []
+    for j in range(n):
+        fila = bytearray([0])
+        py = j + 0.5
+        for i in range(n):
+            px = i + 0.5
+            a = cob(sdf_rr(px, py, 0, 0, n, n, 112 * k))
+            w = 0.0
+            for (x0, y0, x1, y1) in cuad:
+                if x0 - 1 <= px <= x1 + 1 and y0 - 1 <= py <= y1 + 1:
+                    w = max(w, cob(sdf_rr(px, py, x0, y0, x1, y1, 28 * k)))
+            r = ROJO[0] + (255 - ROJO[0]) * w
+            g = ROJO[1] + (255 - ROJO[1]) * w
+            b = ROJO[2] + (255 - ROJO[2]) * w
+            fila += bytes([int(r + .5), int(g + .5), int(b + .5), int(a * 255 + .5)])
+        filas.append(bytes(fila))
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    ihdr = struct.pack(">IIBBBBB", n, n, 8, 6, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(b"".join(filas), 9)) + chunk(b"IEND", b"")
+
+def ico(pngs):
+    cab = struct.pack("<HHH", 0, 1, len(pngs))
+    off = 6 + 16 * len(pngs)
+    ent, datos = b"", b""
+    for n, b in pngs:
+        ent += struct.pack("<BBBBHHII", n % 256, n % 256, 0, 0, 1, 32, len(b), off + len(datos))
+        datos += b
+    return cab + ent + datos
+
+p = {n: dibujar(n) for n in (16, 32, 48, 192, 256, 512)}
 ARCH = {
-  'accesos/icono-192.png': ('fcc12a3a301b52d80f50255127f493d80865c350', 'iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAASFBMVEXXFyPYGB/XGB/XGB9/AAC/AD/XGSD+/v4AAADWFRzZKC777u/UCxPlGiL/AADZGCC4AADcNTzfR03iW2DslZjyubz2y83aGR43yp+FAAAAGHRSTlMXYJTMAgT+/wD+/////gGwA////////ydR77O5AAAD10lEQVR42u2d3XbqIBCFB2IxtElQq/L+b3oA/xJNWlmmDbtnz0UvqrPcHzMIhlmM1JPWva3CX/FKu8qaXzdbOa28BAmrt25apUzKj05eucqYtjWLWPzcyil/UZMDEB1EucW0DyickmmEUYBVeLPXBai/MugQhm71LMAm/DsMvinIQhgkCXsCIMRKwugbWxKADYK0jOWRjAy/Kmv0b1FQI0GQB/3iChv9XhRCHm2+BAghKnT4b0G4S6MBQHhJFzr81yDoJHMcoEvpU7jFNOrGAZJ+WzqAvSOQvv6qfP2RoOoTyG3+Ioz/JQa3mXwB6DY1iP5EUG+6O4BN+P4B0R8J9HU9kMsEUK0BslZdpoGcJ4A3YObP0+AMUFctlv62qnsAMYEsFoC9JJGcvkENoJ2+SxNA3AHBWfgmOgOEHbSBtLS3TgCuRdQfl7MIABuAUwgkrcGY+tN6LGETalEjYMO2VARvDeivBSJ4i/BwORbcKXyaxsAZdM4h0EXguhSIVMgpVIl4iwxgvSgDbUp0i6y/1fgAuXPYfmc/6j4yi7M8msa+f2e2aX7IfXw7lAFgm93++PGdHfe7xv6A+xRAxvBvD+vn7LBtZnef3Ew8r/9z/bx9NjO7vw6QJeBRwovurwPY7TrPtnZG9xkAmkOmgkMzo/vrAM1unWu7Zjb3OQD22Qr2zWzuMwDYY7aCo53N/XUA+/6RreDj3c7kPgvAOt/6AC+5MwIEIAABCEAAAhCAAAQgAAEIQAACEIAABCAAAQjAp9N8Or1EBOBPaPDPyOBPKeHPifFP6uFrJfCrVfDrhcqs2DJ5pd/l1cyZ7Nr1wqoWDXTxPQEIQAACEOD3AbAXMvCtBPpmjuX3y/6gYfn9wj/qWX6/8IMtlt8v/HCXBxw84CAAAQhAAAIQgAAEIAABCEAAAhCAAAQgAAEIQAAC8Ok0XARYfs/y+//+nJjl9yy//7v1QvAXpsJfWQt/aTDvnV4aAP7qcvjL4+Gv74dvoIDfwgK9iQh8G5c/0EgHvJURfDMp/HZe8A3V8FvawTcVxG/rCN9YE7+1KX5zWfj2vvgNlvFbXMM3Gcdv854IAGIQx7+nvw9wIih/CzfQPwCIL4RdUcFBsHEHNNA/BAgzuVam4CC0RtXdQP8dQNpbu0KDYFP6bO4E3wPENxQahDj8D/ofAWKIRJvCohBG32i5T59xgEQprqwotMbJyPBPANSrAOpDFAphCDq0D6mxqp8FSHlUi3IFMAQFTkk9lj1fAZwdvHKVWYwifm7llK+n5X8BEJzeYszEK+2qBWa0rZxWPupbvXXTKv8Bn7y9sjFACcgAAAAASUVORK5CYII='),
-  'accesos/icono-512.png': ('13c1a116c784625220b263d2c2f250cb2b589877', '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'),
-  'accesos/icono.ico': ('e95b573712689adb7a93ec900cc268e536a2d912', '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'),
+    "accesos/icono-192.png": p[192],
+    "accesos/icono-512.png": p[512],
+    "accesos/icono.ico": ico([(16, p[16]), (32, p[32]), (48, p[48]), (256, p[256])]),
 }
-def sha(b): return hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()
 res = []
-for p, (esp, b64) in ARCH.items():
-    b = base64.b64decode(b64)
-    assert sha(b) == esp, p
-    ya = os.path.exists(p) and open(p, 'rb').read() == b
+for ruta, b in ARCH.items():
+    assert b[:8] == b"\x89PNG\r\n\x1a\n" or ruta.endswith(".ico"), ruta
+    assert 300 < len(b) < 200000, (ruta, len(b))
+    ya = os.path.exists(ruta) and open(ruta, "rb").read() == b
     if not ya:
-        os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(b)
-    assert sha(open(p, 'rb').read()) == esp, p
-    res.append('- %s: %s (%s)' % (p, 'sin cambios' if ya else 'escrito', esp[:7]))
-os.makedirs('.github/parches', exist_ok=True)
-open('.github/parches/resultado-accesos-iconos.md', 'w').write('# accesos-iconos\n' + '\n'.join(res) + '\n')
-print('\n'.join(res))
+        os.makedirs(os.path.dirname(ruta), exist_ok=True)
+        open(ruta, "wb").write(b)
+    res.append("- %s: %s (%d bytes)" % (ruta, "sin cambios" if ya else "escrito", len(b)))
+os.makedirs(".github/parches", exist_ok=True)
+open(".github/parches/resultado-accesos-iconos.md", "w").write("# accesos-iconos\n" + "\n".join(res) + "\n")
+print("\n".join(res))
