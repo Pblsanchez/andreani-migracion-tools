@@ -1,4 +1,5 @@
-# Centro de accesos (T-032, E5): crea el acceso directo en el Escritorio y en el menu Inicio.
+# Centro de accesos (T-032, E5) v2: crea el acceso directo en el Escritorio y en el menu Inicio.
+# Abre en Google Chrome; si Chrome no esta instalado, usa Microsoft Edge.
 # PowerShell 5.1, sin permisos de administrador. Se puede correr las veces que haga falta:
 # si el acceso ya existe, lo actualiza sin duplicarlo.
 $ErrorActionPreference = 'Stop'
@@ -14,12 +15,12 @@ $ico = Join-Path $dir 'icono.ico'
 (New-Object Net.WebClient).DownloadFile($url + 'icono.ico', $ico)
 Write-Host ('Icono guardado en ' + $ico)
 
-# Ubicacion de Microsoft Edge
-function Get-EdgePath {
+# Ubicacion del navegador (exe = chrome.exe o msedge.exe; carpeta = subcarpeta dentro de Program Files / LocalAppData)
+function Find-Browser([string]$exe, [string]$carpeta) {
   $claves = @(
-    'HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe',
-    'HKLM:\Software\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe',
-    'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe'
+    ('HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\' + $exe),
+    ('HKLM:\Software\Microsoft\Windows\CurrentVersion\App Paths\' + $exe),
+    ('HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths\' + $exe)
   )
   foreach ($k in $claves) {
     if (Test-Path $k) {
@@ -27,15 +28,24 @@ function Get-EdgePath {
       if ($v -and (Test-Path $v)) { return $v }
     }
   }
-  $rutas = @(
-    (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'),
-    (Join-Path $env:ProgramFiles 'Microsoft\Edge\Application\msedge.exe'),
-    (Join-Path $env:LOCALAPPDATA 'Microsoft\Edge\Application\msedge.exe')
-  )
-  foreach ($r in $rutas) { if (Test-Path $r) { return $r } }
-  throw 'No se encontro Microsoft Edge (msedge.exe).'
+  $bases = @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)
+  foreach ($b in $bases) {
+    if ($b) {
+      $r = Join-Path $b (Join-Path $carpeta $exe)
+      if (Test-Path $r) { return $r }
+    }
+  }
+  return $null
 }
-$edge = Get-EdgePath
+$nav = Find-Browser 'chrome.exe' 'Google\Chrome\Application'
+$navNombre = 'Google Chrome'
+if (-not $nav) {
+  $nav = Find-Browser 'msedge.exe' 'Microsoft\Edge\Application'
+  $navNombre = 'Microsoft Edge'
+  if ($nav) { Write-Host 'No se encontro Google Chrome: el acceso va a abrir Microsoft Edge.' }
+}
+if (-not $nav) { throw 'No se encontro Google Chrome ni Microsoft Edge.' }
+Write-Host ('Navegador: ' + $navNombre + ' (' + $nav + ')')
 
 # 2 y 3. Acceso en el Escritorio (aunque este en OneDrive) y en el menu Inicio
 $shell = New-Object -ComObject WScript.Shell
@@ -46,12 +56,13 @@ foreach ($d in $destinos) {
   # 4. Si ya existe, se sobrescribe el mismo archivo: no se duplica
   if (Test-Path $lnk) { $estado = 'actualizado' } else { $estado = 'creado' }
   $s = $shell.CreateShortcut($lnk)
-  $s.TargetPath = $edge
+  $s.TargetPath = $nav
   $s.Arguments = $url
-  $s.WorkingDirectory = Split-Path -Parent $edge
+  $s.WorkingDirectory = Split-Path -Parent $nav
   $s.IconLocation = $ico + ',0'
   $s.Description = 'Centro de accesos - Mis herramientas y sistemas de trabajo'
   $s.Save()
   Write-Host ('Acceso ' + $estado + ': ' + $lnk)
 }
 Write-Host 'Listo. Para anclarlo: menu Inicio > clic derecho en "Centro de accesos" > Anclar a la barra de tareas.'
+Write-Host 'Si ya lo tenias anclado con Edge: desanclalo y volve a anclarlo para que tome Chrome.'
