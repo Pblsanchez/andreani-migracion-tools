@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guía · Centro de accesos</title>
+<link rel="icon" href="icono.ico" sizes="16x16 32x32 48x48 256x256">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../portal.css?v=2.2">
+<link rel="stylesheet" href="accesos.css?v=0.2">
+<link rel="stylesheet" href="guia.css?v=0.3">
+</head>
+<body>
+<a class="skip-link" href="#g-main">Saltar al contenido</a>
+<header class="header">
+  <div class="header-in">
+    <a class="logo" href="../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
+    <span class="ruta"><a href="./">Centro de accesos</a> / <strong>Guía</strong></span>
+  </div>
+</header>
+<section class="hero hero--acc" aria-labelledby="g-titulo">
+  <div class="hero-in">
+    <div class="acc-tit">
+      <img src="icono.svg" alt="" width="64" height="64">
+      <div><span class="eyebrow">Centro de accesos · guía</span><h1 id="g-titulo">Tenerlo siempre a mano</h1></div>
+    </div>
+    <p class="hero-bajada">Cómo abrirlo al iniciar el navegador, con el botón de inicio o desde la barra de tareas, y los atajos de la página.</p>
+    <div class="hero-cta"><a class="btn btn-secondary btn-claro" href="./">Abrir el Centro de accesos</a></div>
+  </div>
+</section>
+<main id="g-main" class="g-main" tabindex="-1">
+  <section class="g-sec" aria-labelledby="g-dir">
+    <h2 id="g-dir">La dirección</h2>
+    <p class="g-url"><code id="g-url">https://pblsanchez.github.io/andreani-migracion-tools/accesos/</code> <button type="button" class="btn btn-secondary g-copiar" data-copiar="g-url">Copiar</button></p>
+    <p>La primera vez en cada navegador pide la clave de GitHub (la misma del Seguimiento). Después entra sola.</p>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-chrome">
+    <h2 id="g-chrome">Google Chrome</h2>
+    <h3>Que se abra al iniciar Chrome</h3>
+    <ol>
+      <li>Menú <b>⋮</b> (arriba a la derecha) → <b>Configuración</b> → <b>Al iniciar</b>.</li>
+      <li>Elegí <b>Abrir una página específica o un conjunto de páginas</b> → <b>Agregar una página nueva</b>.</li>
+      <li>Pegá la dirección y tocá <b>Agregar</b>.</li>
+    </ol>
+    <h3>Que el botón de inicio (la casita) lleve acá</h3>
+    <ol>
+      <li><b>Configuración</b> → <b>Aspecto</b> → activá <b>Mostrar botón de página principal</b>.</li>
+      <li>Elegí la opción de dirección personalizada y pegá la dirección.</li>
+    </ol>
+    <h3>Como aplicación, con ventana e ícono propios</h3>
+    <ol>
+      <li>Con el Centro de accesos abierto: menú <b>⋮</b> → <b>Transmitir, guardar y compartir</b> → <b>Instalar página como aplicación</b>.</li>
+      <li>Queda en el menú Inicio con el ícono rojo; desde ahí, clic derecho → <b>Anclar a la barra de tareas</b>.</li>
+    </ol>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-edge">
+    <h2 id="g-edge">Microsoft Edge (opcional)</h2>
+    <ol>
+      <li>Menú <b>…</b> → <b>Configuración</b> → <b>Inicio, página principal y nuevas pestañas</b>.</li>
+      <li>En <b>Cuando se inicia Edge</b>, elegí <b>Abrir estas páginas</b> → <b>Agregar una nueva página</b> y pegá la dirección.</li>
+      <li>En <b>Botón Inicio</b>, activalo y pegá la misma dirección.</li>
+    </ol>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-win">
+    <h2 id="g-win">Acceso directo en el Escritorio y en el menú Inicio</h2>
+    <p>Abrí PowerShell (no hace falta ser administrador), pegá esta línea y Enter. Crea «Centro de accesos» con el ícono propio; abre en Chrome (o en Edge si no hay Chrome). Si lo corrés de nuevo, actualiza el acceso sin duplicarlo.</p>
+    <pre class="g-ps"><code id="g-ps">[Net.ServicePointManager]::SecurityProtocol='Tls12'; iex ((New-Object Net.WebClient).DownloadString('https://pblsanchez.github.io/andreani-migracion-tools/accesos/crear-acceso.ps1'))</code></pre>
+    <p><button type="button" class="btn btn-secondary g-copiar" data-copiar="g-ps">Copiar la línea</button></p>
+    <p>Para anclarlo: menú Inicio → clic derecho en «Centro de accesos» → <b>Anclar a la barra de tareas</b>. Windows no deja hacerlo por script.</p>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-atajos">
+    <h2 id="g-atajos">Atajos de la página</h2>
+    <table class="g-tabla">
+      <thead><tr><th scope="col">Qué</th><th scope="col">Cómo</th></tr></thead>
+      <tbody>
+        <tr><td>Buscar un acceso</td><td><kbd>Ctrl</kbd> + <kbd>K</kbd> y escribí (por ejemplo «powe» o «dms»). <kbd>Enter</kbd> abre el primero; <kbd>Esc</kbd> limpia.</td></tr>
+        <tr><td>Abrir «Todos los días»</td><td>Teclas <kbd>1</kbd> a <kbd>8</kbd>, en el orden de la fila (el número aparece en cada tarjeta).</td></tr>
+        <tr><td>Fijar un acceso arriba</td><td>Pasá el mouse por la tarjeta y tocá el pin. Otra vez para desfijar.</td></tr>
+        <tr><td>Más usados</td><td>Se arma solo con tus clics en ese navegador (desde 3 clics). No se comparte entre Chrome y Edge.</td></tr>
+        <tr><td>Qlik y apps de escritorio</td><td>«Copiar ruta» copia la carpeta para pegar en el Explorador; las tarjetas punteadas se abren desde el menú Inicio.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-cambios">
+    <h2 id="g-cambios">Sumar o cambiar accesos</h2>
+    <p>La lista vive en la memoria privada del agente. Pedíselo al agente («sumá X al Centro de accesos») y aparece la próxima vez que abras la página.</p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <span>Andreani · Centro de accesos · Guía v0.3</span>
+    <span>Esta guía no tiene datos privados.</span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll(".g-copiar").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var t = document.getElementById(b.getAttribute("data-copiar")).textContent, txt = b.textContent;
+    var ok = function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = txt; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { prompt("Copiá:", t); }); else prompt("Copiá:", t);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* Centro de accesos (T-032) · guía v0.3 */
+main.g-main { max-width: 880px; gap: var(--c-spacing-6); }
+.g-sec { background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-5); display: grid; gap: var(--c-spacing-3); }
+.g-sec h2 { font-size: 24px; line-height: 28px; font-weight: 500; }
+.g-sec h3 { font-size: 17px; line-height: 22px; font-weight: 500; margin-top: var(--c-spacing-2); }
+.g-sec ol { margin: 0; padding-left: var(--c-spacing-5); display: grid; gap: var(--c-spacing-1); }
+.g-sec b { color: var(--c-color-text-strong); font-weight: 500; }
+.g-url { display: flex; flex-wrap: wrap; gap: var(--c-spacing-3); align-items: center; }
+.g-url code, .g-ps { font: 14px/20px Consolas, "Cascadia Mono", monospace; color: var(--c-color-text-strong); background: var(--c-color-surface-hover); border: 1px solid var(--c-color-surface-neutral); border-radius: var(--c-border-radius-small); padding: var(--c-spacing-2) var(--c-spacing-3); overflow-wrap: anywhere; }
+.g-ps { margin: 0; white-space: pre-wrap; }
+.btn.g-copiar { min-height: 36px; padding: 0 var(--c-spacing-4); font-size: 14px; }
+.g-tabla { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.g-tabla th, .g-tabla td { text-align: left; vertical-align: top; padding: var(--c-spacing-2) var(--c-spacing-3); border-bottom: 1px solid var(--c-color-surface-neutral); }
+.g-tabla th { color: var(--c-color-text-strong); font-weight: 500; background: var(--c-color-surface-hover); }
+.g-tabla td:first-child { color: var(--c-color-text-strong); font-weight: 500; white-space: nowrap; }
+.g-tabla kbd { font: 12px/18px var(--c-font-family-body); border: 1px solid var(--c-color-border-subtle); border-radius: 6px; padding: 0 5px; background: var(--c-color-surface); color: var(--c-color-text-strong); }
+@media (max-width: 599px) { .g-tabla td:first-child { white-space: normal; } }

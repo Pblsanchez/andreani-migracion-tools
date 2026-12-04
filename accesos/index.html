@@ -13,6 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="../portal.css?v=2.2">
 <link rel="stylesheet" href="accesos.css?v=0.2">
+<link rel="stylesheet" href="accesos-e3.css?v=0.3">
 </head>
 <body>
 <a class="skip-link" href="#acc-main">Saltar al contenido</a>
@@ -21,7 +22,7 @@
   <div class="header-in">
     <a class="logo" href="../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
     <span class="ruta"><strong>Centro de accesos</strong></span>
-    <nav aria-label="Otras páginas"><a href="../seguimiento/">Seguimiento</a><a href="../">Portal de soluciones</a></nav>
+    <nav aria-label="Otras páginas"><a href="guia.html">Guía</a><a href="../seguimiento/">Seguimiento</a><a href="../">Portal de soluciones</a></nav>
   </div>
 </header>
 
@@ -47,17 +48,27 @@
     </form>
     <p id="acc-clave-error" class="acc-error" role="alert" hidden></p>
   </section>
+  <div id="acc-barra" class="acc-barra" role="search" hidden>
+    <div class="buscar">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3a7 7 0 015.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1110 3zm0 2a5 5 0 100 10 5 5 0 000-10z" fill="currentColor"/></svg>
+      <label class="sr" for="acc-q">Buscar un acceso</label>
+      <input id="acc-q" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar un acceso">
+      <kbd>Ctrl K</kbd>
+    </div>
+    <p class="acc-ayuda">Enter abre el primero · teclas <kbd>1</kbd> a <kbd>8</kbd> abren «Todos los días» · el pin fija un acceso arriba</p>
+  </div>
   <div id="acc-cuerpo" class="acc-cuerpo" hidden></div>
+  <div id="acc-anuncio" class="sr" aria-live="polite"></div>
 </main>
 
 <footer class="footer">
   <div class="footer-in">
-    <span>Andreani · Centro de accesos · v0.2</span>
+    <span>Andreani · Centro de accesos · v0.3 · <a href="guia.html">Guía</a></span>
     <span>Los accesos se leen en tu navegador con tu clave de GitHub y no se guardan acá.</span>
   </div>
 </footer>
 
 <script src="../seguimiento/seguimiento-gh.js?v=1.5"></script>
-<script src="accesos.js?v=0.2"></script>
+<script src="accesos.js?v=0.3"></script>
 </body>
 </html>
