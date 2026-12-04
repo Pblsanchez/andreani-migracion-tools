@@ -1,4 +1,4 @@
-/* Centro de accesos (T-032) · v0.3 · E3: búsqueda, fijados, más usados y atajos. Va después de accesos.css. */
+/* Centro de accesos (T-032) · v0.3.1 · E3: búsqueda, fijados, más usados y atajos. Va después de accesos.css. */
 .acc-barra { display: flex; flex-wrap: wrap; gap: var(--c-spacing-3); align-items: center; }
 .acc-barra .buscar { max-width: 560px; flex: 1 1 320px; }
 .acc-barra .buscar input::-webkit-search-cancel-button { display: none; }
@@ -19,10 +19,14 @@
 .acc-diario .acc-item { position: relative; }
 .acc-num { position: absolute; right: 12px; bottom: 8px; font: 500 11px/16px var(--c-font-family-body); min-width: 18px; text-align: center; border: 1px solid var(--c-color-border-subtle); border-radius: 4px; padding: 0 4px; color: var(--c-color-text); background: var(--c-color-surface-hover); }
 
+/* v0.3.1: la tarjeta de ruta pone «Copiar ruta» debajo del texto para no apretar el título */
+.acc-card .acc-ruta { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--c-spacing-3); row-gap: var(--c-spacing-2); align-items: center; }
+.acc-card .acc-ruta .acc-copiar { grid-column: 2; justify-self: start; }
+
 .acc-fij .acc-item { border-left: var(--c-border-width-strong) solid var(--c-color-border-primary); }
 .acc-sec h2 { flex-wrap: wrap; }
 
 @media (max-width: 599px) {
-  .acc-ayuda, .acc-num { display: none; }
+  .acc-ayuda, .acc-num, .acc-diario .acc-nota { display: none; }
   .acc-nota { display: block; margin: 2px 0 0; flex-basis: 100%; }
 }
