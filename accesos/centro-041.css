@@ -1,6 +1,0 @@
-/* Centro de accesos v0.4.1 (T-033): va después de centro.css. Se funde en centro.css al pasar la página real (E3). */
-/* En la puerta de ruta el pin va a la derecha (no hay flecha) y no pisa «Copiar ruta» */
-.acc-puerta.acc-es-ruta { padding-right: 44px; }
-.acc-puertas .acc-es-ruta ~ .acc-pin { right: 6px; }
-/* En el celular el pin de las tarjetas va a la esquina, más chico */
-@media (max-width: 760px) { .acc-tiles .acc-pin { top: 2px; left: 2px; width: 24px; height: 24px; } .acc-tiles .acc-pin svg { width: 12px; height: 12px; } }
