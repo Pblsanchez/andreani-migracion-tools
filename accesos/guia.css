@@ -1,4 +1,4 @@
-/* Centro de accesos (T-032) · guía v0.3 */
+/* Centro de accesos (T-032, T-033) · guía v0.4 · ya no depende de accesos.css */
 main.g-main { max-width: 880px; gap: var(--c-spacing-6); }
 .g-sec { background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-5); display: grid; gap: var(--c-spacing-3); }
 .g-sec h2 { font-size: 24px; line-height: 28px; font-weight: 500; }
@@ -15,3 +15,10 @@ main.g-main { max-width: 880px; gap: var(--c-spacing-6); }
 .g-tabla td:first-child { color: var(--c-color-text-strong); font-weight: 500; white-space: nowrap; }
 .g-tabla kbd { font: 12px/18px var(--c-font-family-body); border: 1px solid var(--c-color-border-subtle); border-radius: 6px; padding: 0 5px; background: var(--c-color-surface); color: var(--c-color-text-strong); }
 @media (max-width: 599px) { .g-tabla td:first-child { white-space: normal; } }
+.hero--acc .hero-in { padding: var(--c-spacing-6) var(--c-spacing-5) var(--c-spacing-5); gap: var(--c-spacing-3); }
+.acc-tit { display: flex; align-items: center; gap: var(--c-spacing-4); }
+.acc-tit img { width: 64px; height: 64px; flex: none; }
+.acc-tit .eyebrow { display: block; margin-bottom: var(--c-spacing-1); }
+.hero--acc h1 { font-size: 44px; line-height: 48px; }
+.g-sec { scroll-margin-top: var(--c-spacing-5); }
+@media (max-width: 599px) { .hero--acc h1 { font-size: 32px; line-height: 36px; } .acc-tit img { width: 48px; height: 48px; } }
