@@ -3,6 +3,7 @@
    3 columnas (A mano · Todos los días + Grupos · Sistemas), buscador en ventana (Ctrl K o /), «Lo de siempre a esta hora».
    Lee accesos/accesos.json de la memoria privada con la clave del Seguimiento (SEG_GH). Sin dependencias ni CDN.
    Estado local en UNA sola clave chica: andreani.accesos.v1 = {"f":[fijados],"c":{id:clics},"h":{id:[mañana,mediodía,tarde]}} (D-182). */
+/* v0.4.2 (T-035): los accesos web abren en una pestana nueva (target _blank + noopener; las apps de escritorio siguen en la misma pestana). */
 (function (g) {
   "use strict";
   var RUTA = "/contents/accesos/accesos.json?ref=main";
@@ -35,6 +36,9 @@
     if (u.host === PROPIO) return ICONO_PROPIO;
     return u.origin + "/favicon.ico";
   }
+  function esWeb(url) { return /^https?:/i.test(String(url || "")); }
+  /* Atributos de un link: los web van a una pestana nueva (el Centro queda abierto) */
+  function attrsLink(url, o) { o = o || {}; o.href = url; if (esWeb(url)) { o.target = "_blank"; o.rel = "noopener noreferrer"; } return o; }
   function host(url) { try { return new URL(url).host.replace(/^www\./, ""); } catch (e) { return ""; } }
   function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function fecha(s) { var p = String(s || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : String(s || ""); }
@@ -143,7 +147,7 @@
 
   var LIB = { iniciales: iniciales, rutaWindows: rutaWindows, icono: icono, host: host, norm: norm, fecha: fecha, franja: franja, saludo: saludo,
     jornada: jornada, estadoLeer: estadoLeer, estadoLimpiar: estadoLimpiar, estadoGuardar: estadoGuardar, sumar: sumar, armar: armar,
-    buscar: buscar, agrupar: agrupar, LS: LS };
+    buscar: buscar, agrupar: agrupar, esWeb: esWeb, attrsLink: attrsLink, LS: LS };
   if (typeof module !== "undefined" && module.exports) { module.exports = LIB; return; }
   g.ACC_LIB = LIB;
   var doc = g.document;
@@ -173,7 +177,8 @@
     if (a.tipo === "ruta") { contar(a); copiar(rutaWindows(a.url), boton); return; }
     if (!a.url || a.tipo === "recordatorio") { anunciar(a.nombre + ": abrilo desde el menú Inicio"); return; }
     contar(a);
-    g.location.href = a.url;
+    if (esWeb(a.url)) g.open(a.url, "_blank", "noopener");
+    else g.location.href = a.url;
   }
   function ic(a, clase) {
     var s = el("span", { "class": "acc-ic" + (clase ? " " + clase : ""), "aria-hidden": "true" }, [iniciales(a.nombre)]);
@@ -215,7 +220,7 @@
       n = el("div", { "class": cls + " acc-rec", title: "Abrir desde el menú Inicio" }, partes);
       if (forma !== "tile") n.appendChild(el("span", { "class": "acc-meta" }, ["desde Inicio"]));
     } else {
-      n = el("a", { "class": cls, href: a.url }, partes);
+      n = el("a", attrsLink(a.url, { "class": cls }), partes);
       n.addEventListener("click", function () { contar(a); });
       n.addEventListener("auxclick", function (ev) { if (ev.button === 1) contar(a); });
     }
@@ -250,7 +255,7 @@
     var siempre;
     if (m.siempre.length) {
       siempre = el("div", { "class": "acc-siempre" }, [el("span", { "class": "acc-siempre-t" }, ["Lo de siempre " + FRANJAS[fr]])].concat(m.siempre.map(function (a) {
-        var c = el("a", { "class": "acc-chip", href: a.url }, [a.nombre]);
+        var c = el("a", attrsLink(a.url, { "class": "acc-chip" }), [a.nombre]);
         c.addEventListener("click", function () { contar(a); });
         return c;
       })));
@@ -343,7 +348,7 @@
     var a = r.a;
     if (a.tipo === "ruta") { abrir(a); cerrarDlg(); return; }
     if (a.tipo === "recordatorio" || !a.url) { anunciar(a.nombre + ": abrilo desde el menú Inicio"); return; }
-    abrir(a);
+    abrir(a); if (esWeb(a.url)) cerrarDlg();
   }
 
   /* ---------- carga ---------- */
