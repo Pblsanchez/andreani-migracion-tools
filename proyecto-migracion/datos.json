@@ -4,14 +4,14 @@
     "nombre": "Migración Integra → DMS",
     "bajada": "Seguimiento de los frentes del proyecto: qué se logró, qué está en curso, qué sigue y quién lo tiene.",
     "actualizado": "2026-12-10",
-    "estado_general": "De los 7 frentes de la migración, 2 están finalizados y 5 en curso. Hay 3 próximos pasos vencidos (espejo de FC, eventos y relevamiento) para revisar en la próxima reunión.",
+    "estado_general": "De los 7 frentes de la migración, 2 están finalizados y 5 en curso. Los próximos pasos que estaban vencidos se replanificaron para la semana del 21/12: equivalencias de eventos, espejo de FC del piloto y estrategia del relevamiento comercial.",
     "fuentes": "Presentación de seguimiento del 09/12 (Jesica Sosa) y tareas del Planner «Proyecto Migración DMS» (exportado el 10/12)."
   },
   "personas": {
     "JS": "Jesica Sosa",
     "PS": "Pablo Sánchez",
     "PM": "Pablo Marenco",
-    "EB": "EB (a confirmar)",
+    "EB": "Esteban Bocco",
     "LB": "Luis Brites",
     "PL": "Pedro Lafonte",
     "GC": "Gustavo Cepeda",
@@ -31,7 +31,7 @@
       "involucrados": ["JS", "PS", "PM", "PL"],
       "actualizado": "2026-12-09",
       "pasos": [
-        { "id": "piloto-espejo", "que": "Revisar el espejo de FC en ambos sistemas con el lote de contratos del piloto", "quien": ["JS", "PS", "PM"], "vence": "2026-12-09", "estado": "abierto" },
+        { "id": "piloto-espejo", "que": "Revisar el espejo de FC en ambos sistemas con el lote de contratos del piloto", "quien": ["JS", "PS", "PM"], "vence": "2026-12-22", "estado": "abierto" },
         { "id": "piloto-apertura", "que": "Aperturar contratos piloto de prueba (razón social, tipo de entrega, facturación 0): confirmar si sigue vigente", "quien": ["GC", "SA"], "vence": "", "estado": "a-confirmar" }
       ]
     },
@@ -80,7 +80,7 @@
       "involucrados": ["LB", "SB", "JS", "PS", "PM"],
       "actualizado": "2026-12-09",
       "pasos": [
-        { "id": "eventos-desc", "que": "Aclarar las descripciones de eventos poco claras", "quien": ["LB"], "vence": "2026-12-09", "estado": "abierto" }
+        { "id": "eventos-desc", "que": "Aclarar las descripciones de eventos poco claras", "quien": ["LB"], "vence": "2026-12-21", "estado": "abierto" }
       ]
     },
     {
@@ -107,7 +107,7 @@
       "actualizado": "2026-12-09",
       "enlace": { "texto": "Ver el relevamiento", "url": "https://pblsanchez.github.io/relevamiento-migracion-dms/" },
       "pasos": [
-        { "id": "relev-estrategia", "que": "Definir la estrategia de presentación a la Dirección Comercial", "quien": ["JS", "PS", "PM", "EB"], "vence": "2026-11-28", "estado": "abierto" }
+        { "id": "relev-estrategia", "que": "Definir la estrategia de presentación a la Dirección Comercial", "quien": ["JS", "PS", "PM", "EB"], "vence": "2026-12-23", "estado": "abierto" }
       ]
     },
     {
@@ -148,9 +148,12 @@
     {
       "fecha": "2026-12-10",
       "titulo": "Tablero del proyecto en línea",
-      "fuente": "Planner exportado y presentación del 09/12",
+      "fuente": "Planner exportado, presentación del 09/12 y replanificación del equipo",
       "cambios": [
-        { "frente": "piloto", "texto": "«Aperturar contratos piloto de prueba» queda a confirmar: no aparece en la presentación." }
+        { "frente": "piloto", "texto": "«Aperturar contratos piloto de prueba» queda a confirmar: no aparece en la presentación." },
+        { "frente": "eventos", "texto": "Replanificado: aclarar las descripciones de eventos vence el 21/12 (antes 09/12)." },
+        { "frente": "piloto", "texto": "Replanificado: revisar el espejo de FC del piloto vence el 22/12 (antes 09/12)." },
+        { "frente": "relevamiento", "texto": "Replanificado: la estrategia de presentación a la Dirección Comercial vence el 23/12 (antes 28/11)." }
       ]
     },
     {

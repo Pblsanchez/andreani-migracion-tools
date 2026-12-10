@@ -1,4 +1,4 @@
-/* Tablero del proyecto Migración Integra → DMS v0.1.1 (T-036). Lee datos.json (mismo directorio) y arma
+/* Tablero del proyecto Migración Integra → DMS v0.2 (T-036). Lee datos.json (mismo directorio) y arma
    Resumen · Frentes (con filtros) · Próximos pasos · Historial. Sin dependencias. Todo el texto se inserta con textContent.
    Para actualizar el tablero alcanza con editar datos.json (lo hace el agente a partir de cada reunión). */
 (function (g) {
@@ -49,7 +49,28 @@
       return true;
     });
   }
-  var LIB = { fecha: fecha, dias: dias, estadoPaso: estadoPaso, pasos: pasos, contar: contar, responsables: responsables, filtrar: filtrar, iso: iso };
+  /* El paso más urgente de un frente (o null si no tiene pasos abiertos). Lo «a confirmar» va último: no es un compromiso. */
+  var ORDEN_PROX = { "vencido": 0, "pronto": 1, "abierto": 2, "sin-fecha": 3, "a-confirmar": 4, "hecho": 5 };
+  function proximoPaso(f, hoy) {
+    var r = (f.pasos || []).map(function (p) { return { p: p, e: estadoPaso(p, hoy) }; }).filter(function (x) { return x.e !== "hecho"; });
+    r.sort(function (a, b) { return (ORDEN_PROX[a.e] - ORDEN_PROX[b.e]) || String(a.p.vence || "9").localeCompare(String(b.p.vence || "9")); });
+    return r[0] || null;
+  }
+  /* Columnas del resumen: En curso · Finalizados · Otros de migración (solo si hay) · Estandarización en paralelo.
+     Dentro de cada columna, primero lo más urgente (por el próximo paso). */
+  function columnas(d, hoy) {
+    var fs = d.frentes || [];
+    var urg = function (f) { var x = proximoPaso(f, hoy); return x ? ORDEN_PROX[x.e] * 1e9 + Number(String(x.p.vence || "99999999").replace(/-/g, "")) : 9e9; };
+    var ord = function (l) { return l.slice().sort(function (a, b) { return urg(a) - urg(b); }); };
+    var mig = fs.filter(function (f) { return f.tipo !== "estandarizacion"; });
+    return [
+      { clase: "en-curso", titulo: "En curso", frentes: ord(mig.filter(function (f) { return f.estado === "en-curso"; })) },
+      { clase: "finalizado", titulo: "Finalizados", frentes: mig.filter(function (f) { return f.estado === "finalizado"; }) },
+      { clase: "otros", titulo: "En pausa, bloqueados o a confirmar", opcional: true, frentes: ord(mig.filter(function (f) { return f.estado !== "en-curso" && f.estado !== "finalizado"; })) },
+      { clase: "paralelo", titulo: "Estandarización en paralelo", nota: "No condiciona la migración", frentes: ord(fs.filter(function (f) { return f.tipo === "estandarizacion"; })) }
+    ];
+  }
+  var LIB = { fecha: fecha, dias: dias, estadoPaso: estadoPaso, pasos: pasos, contar: contar, responsables: responsables, filtrar: filtrar, iso: iso, proximoPaso: proximoPaso, columnas: columnas };
   if (typeof module !== "undefined" && module.exports) { module.exports = LIB; return; }
   var doc = g.document; if (!doc) return;
 
@@ -76,13 +97,20 @@
     [[c.total, "frentes de migración"], [c.finalizado, "finalizados"], [c["en-curso"], "en curso"], [c.paralelo, "iniciativas en paralelo"]].forEach(function (x) {
       meta.appendChild(el("span", null, [el("strong", null, [String(x[0])]), x[1]]));
     });
-    var ct = $("pm-contadores"); ct.textContent = "";
-    [["finalizado", c.finalizado, "Finalizados"], ["en-curso", c["en-curso"], "En curso"], ["vencido", c.vencidos, "Próximos pasos vencidos"], ["otros", c.paralelo, "Estandarización en paralelo"]].forEach(function (x) {
-      ct.appendChild(el("div", { "class": "pm-cont " + x[0] }, [el("strong", null, [String(x[1])]), el("span", null, [x[2]])]));
-    });
-    var mp = $("pm-mapa"); mp.textContent = "";
-    D.frentes.forEach(function (f) {
-      mp.appendChild(el("a", { "class": "pm-mini" + (f.tipo === "estandarizacion" ? " par" : ""), href: "#f-" + f.id }, [el("b", null, [f.nombre]), chipEstado(f.estado, ESTADOS[f.estado] || f.estado)]));
+    /* Tablero por columnas: cada contador encabeza los frentes de su grupo (D-193) */
+    var box = $("pm-columnas"); box.textContent = "";
+    columnas(D, HOY).forEach(function (col) {
+      if (!col.frentes.length && col.opcional) return;
+      var lista = el("ul", { "class": "pm-col-lista", "aria-label": col.titulo }, col.frentes.map(function (f) {
+        var prox = proximoPaso(f, HOY), pie = null;
+        if (prox) pie = el("span", { "class": "pm-mini-pie" }, [chipEstado(prox.e, PASO[prox.e]), el("small", null, [prox.p.vence ? "Próximo paso: " + fecha(prox.p.vence) : "Próximo paso sin fecha"])]);
+        else pie = el("span", { "class": "pm-mini-pie" }, [el("small", null, [f.estado === "finalizado" ? "Cerrado el " + fecha(f.actualizado) : "Sin próximos pasos definidos"])]);
+        return el("li", null, [el("a", { "class": "pm-mini", href: "#f-" + f.id }, [el("b", null, [f.nombre]), pie])]);
+      }));
+      box.appendChild(el("section", { "class": "pm-col " + col.clase, "aria-label": col.titulo }, [
+        el("div", { "class": "pm-col-cab" }, [el("strong", null, [String(col.frentes.length)]), el("span", null, [col.titulo]), col.nota ? el("small", null, [col.nota]) : null]),
+        col.frentes.length ? lista : el("p", { "class": "pm-col-vacia" }, ["Ninguno por ahora."])
+      ]));
     });
   }
 
