@@ -37,7 +37,7 @@
     },
     {
       "id": "adicionales",
-      "nombre": "Adicionales de FC",
+      "nombre": "Adicionales de Facturación",
       "tipo": "migracion",
       "estado": "finalizado",
       "resumen": "Listado de adicionales compartido y equivalencias entre DMS e Integra trabajadas. Se verificó si los adicionales de FC B2C están detallados en la FC B2B.",
