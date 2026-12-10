@@ -48,10 +48,10 @@
     },
     {
       "id": "reportes",
-      "nombre": "Reportes de FC",
+      "nombre": "Reportes de ACyO + Cobranzas",
       "tipo": "migracion",
       "estado": "en-curso",
-      "resumen": "Se identificaron los reportes que se usan para facturar. Se informó la migración de Crystal a Power BI para los soportes de FC.",
+      "resumen": "Se identificaron los reportes que se usan para tareas de facturación y cobranzas. Se informó la migración de Crystal a Power BI para los soportes de FC.",
       "acuerdo": "Horizonte informado para Power BI: fines de 2026.",
       "involucrados": ["JS", "PS", "PM", "GC", "JF"],
       "actualizado": "2026-12-09",
