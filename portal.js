@@ -1,4 +1,4 @@
-/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). «Cómo funciona» v2.9, cortes cada 2 horas y urgentes: T-020 (v2.20). ABM v0.10, tipo de entrega: T-007 (v2.21). ABM v0.11, modo Propuesta / Producción: T-007 (v2.22). */
+/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). «Cómo funciona» v2.9, cortes cada 2 horas y urgentes: T-020 (v2.20). ABM v0.10, tipo de entrega: T-007 (v2.21). ABM v0.11, modo Propuesta / Producción: T-007 (v2.22). Centro de accesos en el catálogo, Seguimiento v1.8 con Mapa y Relevamiento v0.5: T-034 (v2.23). */
 /*
  * Catálogo del portal (D-008, T-016). Para sumar una herramienta, agregar un objeto a HERRAMIENTAS.
  *   tipo: "uso" (en uso) | "proto" (prototipo / propuesta) | "archivo" (en pausa)
@@ -23,9 +23,9 @@ var HERRAMIENTAS = [
   {
     id: "relevamiento", tipo: "uso", estado: "beta", icono: "relevamiento", proceso: "migracion",
     nombre: "Relevamiento comercial · migración a DMS",
-    descripcion: "Cada ejecutivo elige su cartera (dirección, gerente comercial, gerente de cuenta y ejecutivo) y responde, contrato por contrato y con opciones cerradas, qué se migra a DMS y cómo: ciclo de vida, condición de entrega, etiqueta e integración. Al terminar lo manda por Teams en un clic.",
+    descripcion: "Cada ejecutivo elige su cartera (dirección, gerente comercial, gerente de cuenta y ejecutivo) y responde, contrato por contrato y con opciones cerradas, qué se migra a DMS y cómo: si se migra (también inactivo, con la configuración de Integra), si pasa al ciclo de vida sugerido, condición de entrega, SLA, etiqueta e integraciones de alta y de novedades. Al terminar lo manda por Teams en un clic.",
     para: "Tener la información de cada cliente B2C antes de migrarlo, confirmada por su dueño de cuenta. La primera vez se entra con el link que mandamos por Teams; después también desde acá. «Publicar carteras» es solo para quien administra el relevamiento: arma las carteras y genera el link para el equipo.",
-    version: "v0.3", actualizado: "2026-11-22",
+    version: "v0.5", actualizado: "2026-12-09",
     acciones: [
       { texto: "Abrir", href: "https://pblsanchez.github.io/relevamiento-migracion-dms/", estilo: "primary", externo: true },
       { texto: "Ver el ejemplo", href: "https://pblsanchez.github.io/relevamiento-migracion-dms/?demo", estilo: "ghost", externo: true },
@@ -68,12 +68,24 @@ var HERRAMIENTAS = [
   {
     id: "seguimiento", tipo: "uso", estado: "beta", icono: "seguimiento", proceso: "transversal",
     nombre: "Seguimiento de actividades",
-    descripcion: "En qué estamos, qué terminamos, qué está frenado y qué espera aprobación, en una sola pantalla: los números clave arriba, filtros por estado y proceso, tarjetas para lo que espera un OK, la tabla de tareas (las cerradas, ocultas de entrada) y la actividad como línea de tiempo. Lee el índice de tareas cada vez que entrás.",
+    descripcion: "En qué estamos, qué terminamos, qué está frenado y qué espera aprobación, en una sola pantalla: los números clave arriba, filtros por estado y proceso, tarjetas para lo que espera un OK, la tabla de tareas (las cerradas, ocultas de entrada) y la actividad como línea de tiempo. Lee el índice de tareas cada vez que entrás. Desde ahí también se abren el Mapa de soluciones y el Centro de accesos.",
     para: "Ver cómo vienen todas las tareas sin tener que preguntar. Se entra con la misma clave de GitHub de la Matriz; sin clave no muestra nada.",
-    version: "v1.7", actualizado: "2026-11-23",
+    version: "v1.8", actualizado: "2026-12-10",
     acciones: [
       { texto: "Abrir", href: "./seguimiento/", estilo: "primary" },
+      { texto: "Mapa de soluciones", href: "./seguimiento/mapa.html", estilo: "secondary" },
       { texto: "Guía de uso", href: "./seguimiento/guia.html", estilo: "ghost" }
+    ]
+  },
+  {
+    id: "accesos", tipo: "uso", estado: "beta", icono: "accesos", proceso: "transversal",
+    nombre: "Centro de accesos",
+    descripcion: "Página de inicio con los accesos de trabajo en un solo lugar: lo de todos los días, los grupos de herramientas y carpetas, los sistemas (DMS y CRM) y lo que tenés a mano. Buscador con Ctrl K, fijados, atajos del 1 al 8 y «Lo de siempre a esta hora».",
+    para: "Arrancar el día sin buscar links: se puede poner como página de inicio del navegador o abrir con un acceso directo. Los accesos son privados: se entra con la misma clave de GitHub del Seguimiento; sin clave no muestra nada.",
+    version: "v0.4.1", actualizado: "2026-12-08",
+    acciones: [
+      { texto: "Abrir", href: "./accesos/", estilo: "primary" },
+      { texto: "Guía de uso", href: "./accesos/guia.html", estilo: "ghost" }
     ]
   },
   {
@@ -102,6 +114,10 @@ var PROCESOS = [
 ];
 
 var NOVEDADES = [
+  { fecha: "2026-12-10", titulo: "Portal · Centro de accesos", texto: "El Centro de accesos entra al catálogo: la página de inicio con los accesos de trabajo, el buscador (Ctrl K) y «Lo de siempre a esta hora». Se entra con la misma clave de GitHub del Seguimiento." },
+  { fecha: "2026-12-10", titulo: "Seguimiento de actividades · v1.8", texto: "Nuevo botón «Mapa de soluciones», en el Seguimiento y en su tarjeta: muestra cómo se conectan las herramientas, las automatizaciones y los equipos, con recorridos para seguir cada proceso." },
+  { fecha: "2026-12-09", titulo: "Relevamiento comercial · v0.5", texto: "Siete pasos: contratos a migrar (con la opción de migrar inactivo, que toma la configuración de Integra), ciclo de vida actual contra el sugerido, condición de entrega, SLA, etiqueta, integraciones de alta y de novedades, y revisión. El tablero de avance cuenta los inactivos aparte." },
+  { fecha: "2026-12-08", titulo: "Centro de accesos · v0.4", texto: "Nueva estructura: saludo con la jornada del día, columnas «Todos los días», «Grupos», «Sistemas» y «A mano», y el buscador en una ventana que se abre con Ctrl K." },
   { fecha: "2026-12-03", titulo: "ABM Contratos DMS · v0.11", texto: "La demo se puede ver de dos formas: «Propuesta», que marca con borde punteado lo que solo explica la propuesta (por ejemplo, cómo se llama cada dato hoy en DMS), y «Producción», que muestra el ABM como quedaría para quien lo usa." },
   { fecha: "2026-12-02", titulo: "ABM Contratos DMS · v0.10", texto: "Vuelve el tipo de entrega: domicilio o retiro en un punto Andreani (sucursal, depósito, planta o punto HOP), en contratos separados porque pueden operar y cobrarse distinto. Cada tipo muestra solo sus ciclos de vida, se puede copiar la configuración de otro contrato del mismo cliente y «Lo que necesitamos» suma la entrega en un punto Andreani a un tercero." },
   { fecha: "2026-12-02", titulo: "Alta automática de contratos DMS · v2.9", texto: "Respuestas más rápidas: revisamos los pedidos cada 20 minutos y hay cinco cortes por día (9, 11, 13, 15 y 17 h). Si el pedido es urgente y falta más de media hora para el corte, sale a configuración sin esperarlo. Además, te avisamos antes cuando el contrato ya quedó cargado." },
@@ -137,6 +153,7 @@ var ICONOS = {
   automatizacion: '<path fill="currentColor" d="M7 2v11h3v9l7-12h-4l4-8H7Z"/>',
   relevamiento: '<path fill="currentColor" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1Zm1 2v2h4V4h-4ZM6 6v14h12V6h-2v2H8V6H6Zm4.6 10.4-2.3-2.3 1.4-1.4.9.9 3.7-3.7 1.4 1.4-5.1 5.1Z"/>',
   configurador: '<path fill="currentColor" d="M3 17v4h4l11-11-4-4L3 17Zm17.7-10.3a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0L15.6 5l4 4 1.1-1.3Z"/>',
+  accesos: '<path fill="currentColor" d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/>',
   externo: '<path fill="currentColor" d="M14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3h-7ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>',
   beta: '<path fill="currentColor" d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z"/>',
   ok: '<path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/>',
