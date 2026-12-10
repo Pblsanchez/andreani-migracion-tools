@@ -1,4 +1,4 @@
-/* Tablero del proyecto Migración Integra → DMS v0.1 (T-036). Lee datos.json (mismo directorio) y arma
+/* Tablero del proyecto Migración Integra → DMS v0.1.1 (T-036). Lee datos.json (mismo directorio) y arma
    Resumen · Frentes (con filtros) · Próximos pasos · Historial. Sin dependencias. Todo el texto se inserta con textContent.
    Para actualizar el tablero alcanza con editar datos.json (lo hace el agente a partir de cada reunión). */
 (function (g) {
@@ -185,7 +185,9 @@
     resumen(); filtros(); frentes(); tablaPasos(); historial(); personas();
     ["pm-resumen", "pm-frentes", "pm-pasos", "pm-historial", "pm-personas"].forEach(function (id) { $(id).hidden = false; });
     $("pm-estado").hidden = true;
-    if (g.location.hash) { var t = doc.querySelector(g.location.hash); if (t && t.scrollIntoView) t.scrollIntoView(); }
+    if (g.location.hash && /^#[\w-]+$/.test(g.location.hash)) {
+      setTimeout(function () { var t = doc.querySelector(g.location.hash); if (t && t.scrollIntoView) t.scrollIntoView(); }, 300);
+    }
   }
   function error(t) { var e = $("pm-estado"); e.textContent = "No se pudo cargar el tablero: " + t; e.className = "pm-aviso pm-error"; e.hidden = false; }
 

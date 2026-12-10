@@ -31,6 +31,7 @@
 .pm-mini:hover { border-color: var(--c-color-border-strong); }
 .pm-mini b { font-family: var(--c-font-family-headline); font-weight: 500; }
 .pm-mini.par { border-style: dashed; }
+.pm-mini .pm-est, .pm-pasos .pm-est { justify-self: start; align-self: start; }
 
 /* Filtros */
 .pm-filtros { display: flex; flex-wrap: wrap; gap: var(--c-spacing-3) var(--c-spacing-5); align-items: center; margin-bottom: var(--c-spacing-5); }
@@ -72,7 +73,9 @@
 
 /* Historial */
 .pm-timeline { padding-left: var(--c-spacing-5); }
-.pm-timeline ul { margin: var(--c-spacing-1) 0 0; padding-left: var(--c-spacing-4); font-size: 14px; line-height: 20px; }
+.pm-timeline ul { margin: var(--c-spacing-1) 0 0; padding-left: var(--c-spacing-4); font-size: 14px; line-height: 20px; list-style: disc; display: grid; gap: 2px; }
+.pm-timeline ul li { display: list-item; }
+.pm-timeline ul li::before { content: none; }
 .pm-timeline ul a { font-weight: 500; }
 .pm-timeline .pm-fuente { font-size: 12px; line-height: 16px; color: var(--c-color-text); }
 
