@@ -1,1 +1,91 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proyecto Migración Integra → DMS · Tablero de seguimiento</title>
+<meta name="description" content="Frentes, acuerdos, próximos pasos y responsables del proyecto Migración Integra → DMS">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../portal.css?v=2.2">
+<link rel="stylesheet" href="proyecto.css?v=0.1">
+</head>
+<body>
+<a class="skip-link" href="#pm-main">Saltar al contenido</a>
+
+<header class="header">
+  <div class="header-in">
+    <a class="logo" href="../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
+    <span class="ruta"><a href="../">Portal de soluciones</a> / <strong>Proyecto Migración Integra → DMS</strong></span>
+    <nav aria-label="Secciones">
+      <a href="#pm-resumen">Resumen</a><a href="#pm-frentes">Frentes</a><a href="#pm-pasos">Próximos pasos</a><a href="#pm-historial">Historial</a>
+    </nav>
+    <button type="button" class="btn btn-secondary pm-imprimir" id="pm-imprimir">Imprimir o PDF</button>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="pm-titulo">
+  <svg class="hero-deco" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+    <circle cx="300" cy="300" r="280"/><circle cx="300" cy="300" r="210"/><circle cx="300" cy="300" r="140"/>
+    <circle class="r" cx="300" cy="300" r="175"/>
+    <g class="g"><circle class="p" cx="300" cy="20" r="7"/><circle class="p" cx="510" cy="300" r="5"/><circle class="p" cx="160" cy="300" r="4"/></g>
+  </svg>
+  <div class="hero-in">
+    <span class="eyebrow anim">Proyecto DMS · Tablero de seguimiento</span>
+    <h1 id="pm-titulo" class="anim">Migración Integra → DMS, <em>en qué estamos.</em></h1>
+    <p class="hero-bajada anim" id="pm-bajada">Frentes, acuerdos, próximos pasos y responsables del proyecto.</p>
+    <div class="hero-meta anim" id="pm-meta" aria-label="Resumen del proyecto"></div>
+  </div>
+</section>
+
+<main id="pm-main" tabindex="-1">
+  <p id="pm-estado" class="pm-aviso" role="status">Cargando el tablero…<noscript> Esta página necesita JavaScript.</noscript></p>
+
+  <section id="pm-resumen" aria-labelledby="pm-resumen-t" hidden>
+    <div class="sec-head"><span class="eyebrow">01 · Resumen</span><h2 id="pm-resumen-t">Estado general</h2></div>
+    <p class="pm-general" id="pm-general"></p>
+    <div class="pm-contadores" id="pm-contadores"></div>
+    <div class="pm-mapa" id="pm-mapa" aria-label="Frentes por estado"></div>
+  </section>
+
+  <section id="pm-frentes" aria-labelledby="pm-frentes-t" hidden>
+    <div class="sec-head"><span class="eyebrow">02 · Frentes</span><h2 id="pm-frentes-t">Iniciativas del proyecto</h2>
+      <p>Cada frente con su estado, lo acordado y lo que sigue. Las iniciativas de estandarización corren en paralelo y no condicionan la migración.</p></div>
+    <div class="pm-filtros" role="group" aria-label="Filtros de frentes">
+      <div class="chips" id="pm-f-estado" role="group" aria-label="Estado"></div>
+      <div class="chips" id="pm-f-tipo" role="group" aria-label="Tipo"></div>
+      <label class="pm-sel"><span>Responsable</span><select id="pm-f-quien"></select></label>
+    </div>
+    <div id="pm-lista-frentes"></div>
+  </section>
+
+  <section id="pm-pasos" aria-labelledby="pm-pasos-t" hidden>
+    <div class="sec-head"><span class="eyebrow">03 · Próximos pasos</span><h2 id="pm-pasos-t">Quién debe qué, y para cuándo</h2>
+      <p>Ordenados por fecha: primero lo vencido, después lo que vence pronto y al final lo que no tiene fecha.</p></div>
+    <div class="pm-tabla-caja"><table class="pm-tabla" id="pm-tabla-pasos">
+      <thead><tr><th scope="col">Estado</th><th scope="col">Próximo paso</th><th scope="col">Frente</th><th scope="col">Responsables</th><th scope="col">Vence</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section id="pm-historial" aria-labelledby="pm-historial-t" hidden>
+    <div class="sec-head"><span class="eyebrow">04 · Historial</span><h2 id="pm-historial-t">Qué cambió en cada reunión</h2></div>
+    <ol class="timeline pm-timeline" id="pm-timeline"></ol>
+  </section>
+
+  <section id="pm-personas" aria-labelledby="pm-personas-t" hidden>
+    <div class="sec-head"><span class="eyebrow">Referencias</span><h2 id="pm-personas-t">Quién es quién</h2></div>
+    <ul class="pm-personas" id="pm-lista-personas"></ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>Andreani · Proyecto Migración Integra → DMS · Tablero v0.1 · <span id="pm-actualizado"></span></span>
+    <span id="pm-fuentes"></span>
+  </div>
+</footer>
+
+<script src="proyecto.js?v=0.1"></script>
+</body>
+</html>

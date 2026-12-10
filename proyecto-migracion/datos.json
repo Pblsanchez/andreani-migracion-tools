@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "proyecto": {
+    "nombre": "Migración Integra → DMS",
+    "bajada": "Seguimiento de los frentes del proyecto: qué se logró, qué está en curso, qué sigue y quién lo tiene.",
+    "actualizado": "2026-12-10",
+    "estado_general": "De los 7 frentes de la migración, 2 están finalizados y 5 en curso. Hay 3 próximos pasos vencidos (espejo de FC, eventos y relevamiento) para revisar en la próxima reunión.",
+    "fuentes": "Presentación de seguimiento del 09/12 (Jesica Sosa) y tareas del Planner «Proyecto Migración DMS» (exportado el 10/12)."
+  },
+  "personas": {
+    "JS": "Jesica Sosa",
+    "PS": "Pablo Sánchez",
+    "PM": "Pablo Marenco",
+    "EB": "EB (a confirmar)",
+    "LB": "Luis Brites",
+    "PL": "Pedro Lafonte",
+    "GC": "Gustavo Cepeda",
+    "JF": "Jonathan Faragure",
+    "FDM": "Francisco De Marco",
+    "SA": "Silvina Anaratone",
+    "SB": "Sergio Becerra"
+  },
+  "frentes": [
+    {
+      "id": "piloto",
+      "nombre": "Cliente piloto",
+      "tipo": "migracion",
+      "estado": "en-curso",
+      "resumen": "Cliente piloto definido: e-commerce de 500 a 1.000 envíos, con todos los servicios. Sus contratos ya se compartieron con Pedro Lafonte.",
+      "acuerdo": "Usar el piloto para revisar el espejo de facturación (LDP) en Integra y DMS.",
+      "involucrados": ["JS", "PS", "PM", "PL"],
+      "actualizado": "2026-12-09",
+      "pasos": [
+        { "id": "piloto-espejo", "que": "Revisar el espejo de FC en ambos sistemas con el lote de contratos del piloto", "quien": ["JS", "PS", "PM"], "vence": "2026-12-09", "estado": "abierto" },
+        { "id": "piloto-apertura", "que": "Aperturar contratos piloto de prueba (razón social, tipo de entrega, facturación 0): confirmar si sigue vigente", "quien": ["GC", "SA"], "vence": "", "estado": "a-confirmar" }
+      ]
+    },
+    {
+      "id": "adicionales",
+      "nombre": "Adicionales de FC",
+      "tipo": "migracion",
+      "estado": "finalizado",
+      "resumen": "Listado de adicionales compartido y equivalencias entre DMS e Integra trabajadas. Se verificó si los adicionales de FC B2C están detallados en la FC B2B.",
+      "acuerdo": "Reunión con ACyO, Jonathan Faragure y Gustavo Cepeda. La unificación de conceptos sigue como iniciativa de estandarización en paralelo.",
+      "involucrados": ["JS", "PS", "PM", "GC", "JF", "LB", "PL"],
+      "actualizado": "2026-12-04",
+      "pasos": []
+    },
+    {
+      "id": "reportes",
+      "nombre": "Reportes de FC",
+      "tipo": "migracion",
+      "estado": "en-curso",
+      "resumen": "Se identificaron los reportes que se usan para facturar. Se informó la migración de Crystal a Power BI para los soportes de FC.",
+      "acuerdo": "Horizonte informado para Power BI: fines de 2026.",
+      "involucrados": ["JS", "PS", "PM", "GC", "JF"],
+      "actualizado": "2026-12-09",
+      "pasos": [
+        { "id": "reportes-pbi", "que": "Monitorear el avance de la migración de Crystal a Power BI", "quien": ["JS", "PS", "PM"], "vence": "2026-12-31", "estado": "abierto" }
+      ]
+    },
+    {
+      "id": "ciclos",
+      "nombre": "Ciclos de vida",
+      "tipo": "migracion",
+      "estado": "finalizado",
+      "resumen": "Se migran todos los ciclos de vida de Integra a DMS.",
+      "acuerdo": "Revisado el 19/11 con Sergio Becerra y Huerta: replicar todos los ciclos. La racionalización sigue como estandarización en paralelo.",
+      "involucrados": ["JS", "PS", "PM", "SB"],
+      "actualizado": "2026-12-09",
+      "pasos": []
+    },
+    {
+      "id": "eventos",
+      "nombre": "Eventos y notificaciones",
+      "tipo": "migracion",
+      "estado": "en-curso",
+      "resumen": "Equivalencias de eventos identificadas entre Integra y DMS para poder enviar notificaciones.",
+      "acuerdo": "Luis Brites releva los eventos con y sin equivalencia y coordina con Sergio Becerra.",
+      "involucrados": ["LB", "SB", "JS", "PS", "PM"],
+      "actualizado": "2026-12-09",
+      "pasos": [
+        { "id": "eventos-desc", "que": "Aclarar las descripciones de eventos poco claras", "quien": ["LB"], "vence": "2026-12-09", "estado": "abierto" }
+      ]
+    },
+    {
+      "id": "mobile",
+      "nombre": "Formulario Mobile",
+      "tipo": "migracion",
+      "estado": "en-curso",
+      "resumen": "Se validó migrar por contratos en DMS. Existen múltiples formularios Mobile.",
+      "acuerdo": "Con Francisco De Marco: la estandarización de formularios va como proyecto paralelo.",
+      "involucrados": ["FDM", "JS", "PS"],
+      "actualizado": "2026-12-09",
+      "pasos": [
+        { "id": "mobile-conceptos", "que": "Compartir los conceptos adicionales existentes y necesarios para Integra", "quien": ["FDM"], "vence": "", "estado": "abierto" }
+      ]
+    },
+    {
+      "id": "relevamiento",
+      "nombre": "Relevamiento comercial",
+      "tipo": "migracion",
+      "estado": "en-curso",
+      "resumen": "Formato avanzado: contratos a migrar, ciclos de vida, condición de entrega, integración, novedades, notificaciones, etiqueta y formulario Mobile.",
+      "acuerdo": "Falta definir la estrategia de presentación a la Dirección Comercial.",
+      "involucrados": ["JS", "PS", "PM", "EB"],
+      "actualizado": "2026-12-09",
+      "enlace": { "texto": "Ver el relevamiento", "url": "https://pblsanchez.github.io/relevamiento-migracion-dms/" },
+      "pasos": [
+        { "id": "relev-estrategia", "que": "Definir la estrategia de presentación a la Dirección Comercial", "quien": ["JS", "PS", "PM", "EB"], "vence": "2026-11-28", "estado": "abierto" }
+      ]
+    },
+    {
+      "id": "est-ciclos",
+      "nombre": "Estandarización de ciclos de vida",
+      "tipo": "estandarizacion",
+      "estado": "pendiente",
+      "resumen": "Analizar los ciclos según cliente y servicio, alinearlos con modelos estándar y reducir configuraciones particulares.",
+      "acuerdo": "No condiciona la migración.",
+      "involucrados": [],
+      "actualizado": "2026-12-09",
+      "pasos": []
+    },
+    {
+      "id": "est-adicionales",
+      "nombre": "Estandarización de adicionales de facturación",
+      "tipo": "estandarizacion",
+      "estado": "pendiente",
+      "resumen": "Revisar y unificar conceptos facturables y criterios de aplicación, para que contratación y facturación sean consistentes.",
+      "acuerdo": "No condiciona la migración.",
+      "involucrados": [],
+      "actualizado": "2026-12-09",
+      "pasos": []
+    },
+    {
+      "id": "est-mobile",
+      "nombre": "Estandarización del formulario Mobile",
+      "tipo": "estandarizacion",
+      "estado": "pendiente",
+      "resumen": "Estandarizar la configuración según conceptos facturables y modalidades de entrega, con el equipo de Francisco De Marco.",
+      "acuerdo": "No condiciona la migración.",
+      "involucrados": ["FDM"],
+      "actualizado": "2026-12-09",
+      "pasos": []
+    }
+  ],
+  "reuniones": [
+    {
+      "fecha": "2026-12-10",
+      "titulo": "Tablero del proyecto en línea",
+      "fuente": "Planner exportado y presentación del 09/12",
+      "cambios": [
+        { "frente": "piloto", "texto": "«Aperturar contratos piloto de prueba» queda a confirmar: no aparece en la presentación." }
+      ]
+    },
+    {
+      "fecha": "2026-12-09",
+      "titulo": "Seguimiento del proyecto con los interesados",
+      "fuente": "Presentación de Jesica Sosa",
+      "cambios": [
+        { "frente": "ciclos", "texto": "Pasa a Finalizado: se migran todos los ciclos de vida." },
+        { "frente": "piloto", "texto": "Contratos del piloto compartidos con Pedro Lafonte." },
+        { "frente": "reportes", "texto": "Se informa la migración de Crystal a Power BI, horizonte fines de 2026." },
+        { "frente": "mobile", "texto": "Se valida migrar por contratos; la estandarización va en paralelo." },
+        { "frente": "eventos", "texto": "Equivalencias identificadas; quedan descripciones por aclarar." },
+        { "frente": "relevamiento", "texto": "Formato avanzado; falta la estrategia de presentación." }
+      ]
+    },
+    {
+      "fecha": "2026-12-04",
+      "titulo": "Avances de facturación",
+      "fuente": "Planner",
+      "cambios": [
+        { "frente": "adicionales", "texto": "Completado: adicionales de FC B2C revisados contra la FC B2B." },
+        { "frente": "reportes", "texto": "Completado: relevamiento de los reportes que se usan para facturar." }
+      ]
+    },
+    {
+      "fecha": "2026-11-20",
+      "titulo": "Cliente piloto",
+      "fuente": "Planner",
+      "cambios": [
+        { "frente": "piloto", "texto": "Cliente piloto identificado (500 a 1.000 envíos, todos los servicios)." }
+      ]
+    },
+    {
+      "fecha": "2026-11-19",
+      "titulo": "Arranque del plan",
+      "fuente": "Planner",
+      "cambios": [
+        { "frente": "ciclos", "texto": "Revisión con Sergio Becerra y Huerta: replicar todos los ciclos de vida." },
+        { "frente": "eventos", "texto": "Se abre la revisión de equivalencias de eventos para notificaciones." }
+      ]
+    }
+  ]
+}
