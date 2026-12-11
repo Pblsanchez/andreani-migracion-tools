@@ -3,7 +3,7 @@
   "proyecto": {
     "nombre": "Migración Integra → DMS",
     "bajada": "Seguimiento de los frentes del proyecto: qué se logró, qué está en curso, qué sigue y quién lo tiene.",
-    "actualizado": "2026-12-10",
+    "actualizado": "2026-12-11",
     "estado_general": "De los 7 frentes de la migración, 2 están finalizados y 5 en curso. Los próximos pasos que estaban vencidos se replanificaron para la semana del 21/12: equivalencias de eventos, espejo de FC del piloto y estrategia del relevamiento comercial.",
     "fuentes": "Presentación de seguimiento del 09/12 (Jesica Sosa) y tareas del Planner «Proyecto Migración DMS» (exportado el 10/12)."
   },
@@ -17,7 +17,7 @@
     "GC": "Gustavo Cepeda",
     "JF": "Jonathan Faragure",
     "FDM": "Francisco De Marco",
-    "SA": "Silvina Anaratone",
+    "ALA": "Ana Laura Anaratone",
     "SB": "Sergio Becerra"
   },
   "frentes": [
@@ -26,13 +26,12 @@
       "nombre": "Cliente piloto",
       "tipo": "migracion",
       "estado": "en-curso",
-      "resumen": "Cliente piloto definido: e-commerce de 500 a 1.000 envíos, con todos los servicios. Sus contratos ya se compartieron con Pedro Lafonte.",
+      "resumen": "Cliente piloto definido: DEVELOPTIK S.A. – INFINIT, e-commerce de 500 a 1.000 envíos, con todos los servicios. Pedro Lafonte es el responsable de los contratos LDP a migrar; ya los revisó y detectó algunos errores.",
       "acuerdo": "Usar el piloto para revisar el espejo de facturación (LDP) en Integra y DMS.",
       "involucrados": ["JS", "PS", "PM", "PL"],
-      "actualizado": "2026-12-09",
+      "actualizado": "2026-12-11",
       "pasos": [
-        { "id": "piloto-espejo", "que": "Revisar el espejo de FC en ambos sistemas con el lote de contratos del piloto", "quien": ["JS", "PS", "PM"], "vence": "2026-12-22", "estado": "abierto" },
-        { "id": "piloto-apertura", "que": "Aperturar contratos piloto de prueba (razón social, tipo de entrega, facturación 0): confirmar si sigue vigente", "quien": ["GC", "SA"], "vence": "", "estado": "a-confirmar" }
+        { "id": "piloto-espejo", "que": "Revisar el espejo de FC en ambos sistemas con el lote de contratos del piloto", "quien": ["JS", "PS", "PM"], "vence": "2026-12-22", "estado": "abierto" }
       ]
     },
     {
@@ -145,6 +144,17 @@
     }
   ],
   "reuniones": [
+    {
+      "fecha": "2026-12-11",
+      "titulo": "Pedidos al tablero",
+      "fuente": "Pedidos de Jesica",
+      "cambios": [
+        { "frente": "piloto", "texto": "Se nombra al cliente piloto: DEVELOPTIK S.A. – INFINIT." },
+        { "frente": "piloto", "texto": "Pedro Lafonte queda como responsable de los contratos LDP a migrar; ya los revisó y detectó algunos errores." },
+        { "frente": "piloto", "texto": "Se elimina el paso «Aperturar contratos piloto de prueba» (estaba a confirmar): se van a usar otros contratos, de forma masiva." },
+        { "frente": "piloto", "texto": "Se corrige el nombre de Silvina Anaratone por Ana Laura Anaratone." }
+      ]
+    },
     {
       "fecha": "2026-12-10",
       "titulo": "Pedidos al tablero",
