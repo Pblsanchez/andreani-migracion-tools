@@ -1,4 +1,4 @@
-/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). «Cómo funciona» v2.9, cortes cada 2 horas y urgentes: T-020 (v2.20). ABM v0.10, tipo de entrega: T-007 (v2.21). ABM v0.11, modo Propuesta / Producción: T-007 (v2.22). Centro de accesos en el catálogo, Seguimiento v1.8 con Mapa y Relevamiento v0.5: T-034 (v2.23). */
+/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). «Cómo funciona» v2.9, cortes cada 2 horas y urgentes: T-020 (v2.20). ABM v0.10, tipo de entrega: T-007 (v2.21). ABM v0.11, modo Propuesta / Producción: T-007 (v2.22). Centro de accesos en el catálogo, Seguimiento v1.8 con Mapa y Relevamiento v0.5: T-034 (v2.23). Tablero del proyecto en el catálogo: T-036/T-037 (v2.24). */
 /*
  * Catálogo del portal (D-008, T-016). Para sumar una herramienta, agregar un objeto a HERRAMIENTAS.
  *   tipo: "uso" (en uso) | "proto" (prototipo / propuesta) | "archivo" (en pausa)
@@ -31,6 +31,16 @@ var HERRAMIENTAS = [
       { texto: "Ver el ejemplo", href: "https://pblsanchez.github.io/relevamiento-migracion-dms/?demo", estilo: "ghost", externo: true },
       { texto: "Tablero de avance", href: "https://pblsanchez.github.io/relevamiento-migracion-dms/tablero.html", estilo: "ghost", externo: true },
       { texto: "Publicar carteras", href: "https://pblsanchez.github.io/relevamiento-migracion-dms/publicar.html", estilo: "ghost", externo: true }
+    ]
+  },
+  {
+    id: "proyecto", tipo: "uso", estado: "beta", icono: "proyecto", proceso: "migracion",
+    nombre: "Tablero del proyecto · migración a DMS",
+    descripcion: "Cómo viene el proyecto de migración de Integra a DMS en una sola pantalla: los frentes en curso, los finalizados y los de estandarización, cada uno con su próximo paso y su vencimiento; los próximos pasos (vencidos, que vencen pronto y sin fecha), el historial por reunión y quién es quién. Se puede imprimir o guardar en PDF.",
+    para: "Seguir el proyecto sin Planner ni presentaciones sueltas: se abre con el link, sin clave. Se mantiene al día desde el canal «Tablero» del equipo «Proyecto DMS» en Teams: se pide el cambio con palabras comunes (o se comparte la transcripción de una reunión) y el tablero se actualiza solo.",
+    version: "v0.2", actualizado: "2026-12-11",
+    acciones: [
+      { texto: "Abrir", href: "./proyecto-migracion/", estilo: "primary" }
     ]
   },
   {
@@ -114,6 +124,7 @@ var PROCESOS = [
 ];
 
 var NOVEDADES = [
+  { fecha: "2026-12-11", titulo: "Tablero del proyecto · migración a DMS", texto: "Nuevo en el catálogo: el tablero del proyecto de migración de Integra a DMS, con los frentes, su próximo paso y el historial por reunión. Reemplaza al Planner y se actualiza pidiendo los cambios por Teams, en el canal «Tablero» del equipo «Proyecto DMS»." },
   { fecha: "2026-12-10", titulo: "Portal · Centro de accesos", texto: "El Centro de accesos entra al catálogo: la página de inicio con los accesos de trabajo, el buscador (Ctrl K) y «Lo de siempre a esta hora». Se entra con la misma clave de GitHub del Seguimiento." },
   { fecha: "2026-12-10", titulo: "Seguimiento de actividades · v1.8", texto: "Nuevo botón «Mapa de soluciones», en el Seguimiento y en su tarjeta: muestra cómo se conectan las herramientas, las automatizaciones y los equipos, con recorridos para seguir cada proceso." },
   { fecha: "2026-12-09", titulo: "Relevamiento comercial · v0.5", texto: "Siete pasos: contratos a migrar (con la opción de migrar inactivo, que toma la configuración de Integra), ciclo de vida actual contra el sugerido, condición de entrega, SLA, etiqueta, integraciones de alta y de novedades, y revisión. El tablero de avance cuenta los inactivos aparte." },
@@ -154,6 +165,7 @@ var ICONOS = {
   relevamiento: '<path fill="currentColor" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1Zm1 2v2h4V4h-4ZM6 6v14h12V6h-2v2H8V6H6Zm4.6 10.4-2.3-2.3 1.4-1.4.9.9 3.7-3.7 1.4 1.4-5.1 5.1Z"/>',
   configurador: '<path fill="currentColor" d="M3 17v4h4l11-11-4-4L3 17Zm17.7-10.3a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0L15.6 5l4 4 1.1-1.3Z"/>',
   accesos: '<path fill="currentColor" d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/>',
+  proyecto: '<path fill="currentColor" d="M3 4h5v16H3V4Zm6.5 0h5v11h-5V4ZM16 4h5v7h-5V4Z"/>',
   externo: '<path fill="currentColor" d="M14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3h-7ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>',
   beta: '<path fill="currentColor" d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z"/>',
   ok: '<path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/>',
