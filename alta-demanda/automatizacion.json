@@ -1,9 +1,9 @@
 {
   "nota": "Totales de la automatizacion del alta de contratos DMS (T-020). Solo cantidades por mes, sin clientes ni contratos. Lo actualiza la corrida de las 17 h (D-142).",
   "inicio": "2026-11-21",
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-11",
   "meses": {
     "2026-11": {"recibidos": 44, "enviados": 32, "cargados": 28, "rechazados": 0, "reenvios": 6, "ignorados": 4},
-    "2026-12": {"recibidos": 46, "enviados": 43, "cargados": 47, "rechazados": 0, "reenvios": 4, "ignorados": 4}
+    "2026-12": {"recibidos": 48, "enviados": 45, "cargados": 49, "rechazados": 0, "reenvios": 4, "ignorados": 4}
   }
 }
