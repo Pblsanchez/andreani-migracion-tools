@@ -4,8 +4,8 @@
     "nombre": "Migración Integra → DMS",
     "bajada": "Seguimiento de los frentes del proyecto: qué se logró, qué está en curso, qué sigue y quién lo tiene.",
     "actualizado": "2026-12-11",
-    "estado_general": "De los 7 frentes de la migración, 2 están finalizados y 5 en curso. Los próximos pasos que estaban vencidos se replanificaron para la semana del 21/12: equivalencias de eventos, espejo de FC del piloto y estrategia del relevamiento comercial.",
-    "fuentes": "Presentación de seguimiento del 09/12 (Jesica Sosa) y tareas del Planner «Proyecto Migración DMS» (exportado el 10/12)."
+    "estado_general": "De los 8 frentes de la migración, 1 está finalizado y 7 en curso. Se sumó el frente Migración masiva de contratos y Ciclos de vida volvió a en curso para controlar casos de lo migrado. Los próximos pasos con fecha vencen desde la semana del 21/12: equivalencias de eventos, espejo de FC del piloto y estrategia del relevamiento comercial.",
+    "fuentes": "Presentación de seguimiento del 09/12 (Jesica Sosa), tareas del Planner «Proyecto Migración DMS» (exportado el 10/12) y transcripción de la reunión «Migración DMS-Temas pendientes» del 09/12."
   },
   "personas": {
     "JS": "Jesica Sosa",
@@ -18,7 +18,9 @@
     "JF": "Jonathan Faragure",
     "FDM": "Francisco De Marco",
     "ALA": "Ana Laura Anaratone",
-    "SB": "Sergio Becerra"
+    "SB": "Sergio Becerra",
+    "AL": "Abril López",
+    "AC": "Ariel Cabezas"
   },
   "frentes": [
     {
@@ -31,7 +33,22 @@
       "involucrados": ["JS", "PS", "PM", "PL"],
       "actualizado": "2026-12-11",
       "pasos": [
-        { "id": "piloto-espejo", "que": "Revisar el espejo de FC en ambos sistemas con el lote de contratos del piloto", "quien": ["JS", "PS", "PM"], "vence": "2026-12-22", "estado": "abierto" }
+        { "id": "piloto-espejo", "que": "Revisar el espejo de FC en ambos sistemas con el lote de contratos del piloto", "quien": ["JS", "PS", "PM"], "vence": "2026-12-22", "estado": "abierto" },
+        { "id": "piloto-errores", "que": "Confirmar con Pedro Lafonte si los contratos con errores quedaron corregidos", "quien": ["PS", "PL"], "vence": "", "estado": "abierto" }
+      ]
+    },
+    {
+      "id": "masiva",
+      "nombre": "Migración masiva de contratos",
+      "tipo": "migracion",
+      "estado": "en-curso",
+      "resumen": "Los contratos se van a migrar de forma masiva, encadenando las tareas de DMS (programa de Pablo Lugo) con las de Integra.",
+      "acuerdo": "Responsable: Sergio Becerra.",
+      "involucrados": ["SB", "AL"],
+      "actualizado": "2026-12-11",
+      "pasos": [
+        { "id": "masiva-programa", "que": "Armar el programa de migración masiva encadenando las tareas de DMS (programa de Pablo Lugo) con las de Integra, marcando en Integra los contratos desactivados y guardando el número de contrato de Integra", "quien": ["SB"], "vence": "", "estado": "abierto" },
+        { "id": "masiva-numeracion", "que": "Sumar a Abril López para definir cómo se orquesta la numeración", "quien": ["SB"], "vence": "", "estado": "abierto" }
       ]
     },
     {
@@ -52,22 +69,25 @@
       "estado": "en-curso",
       "resumen": "Se identificaron los reportes que se usan para tareas de facturación y cobranzas. Se informó la migración de Crystal a Power BI para los soportes de FC.",
       "acuerdo": "Horizonte informado para Power BI: fines de 2026.",
-      "involucrados": ["JS", "PS", "PM", "GC", "JF"],
-      "actualizado": "2026-12-09",
+      "involucrados": ["JS", "PS", "PM", "GC", "JF", "AL"],
+      "actualizado": "2026-12-11",
       "pasos": [
-        { "id": "reportes-pbi", "que": "Monitorear el avance de la migración de Crystal a Power BI", "quien": ["JS", "PS", "PM"], "vence": "2026-12-31", "estado": "abierto" }
+        { "id": "reportes-pbi", "que": "Monitorear el avance de la migración de Crystal a Power BI", "quien": ["JS", "PS", "PM"], "vence": "2026-12-31", "estado": "abierto" },
+        { "id": "reportes-destinatarios", "que": "Identificar con Abril López los destinatarios de la reportería de Crystal (pedido de Facundo Galván)", "quien": ["PS"], "vence": "", "estado": "abierto" }
       ]
     },
     {
       "id": "ciclos",
       "nombre": "Ciclos de vida",
       "tipo": "migracion",
-      "estado": "finalizado",
-      "resumen": "Se migran todos los ciclos de vida de Integra a DMS.",
+      "estado": "en-curso",
+      "resumen": "Se migran todos los ciclos de vida de Integra a DMS. Falta controlar algunos casos de lo migrado.",
       "acuerdo": "Revisado el 19/11 con Sergio Becerra y Huerta: replicar todos los ciclos. La racionalización sigue como estandarización en paralelo.",
       "involucrados": ["JS", "PS", "PM", "SB"],
-      "actualizado": "2026-12-09",
-      "pasos": []
+      "actualizado": "2026-12-11",
+      "pasos": [
+        { "id": "ciclos-control", "que": "Controlar algunos casos de lo migrado", "quien": [], "vence": "", "estado": "abierto" }
+      ]
     },
     {
       "id": "eventos",
@@ -77,9 +97,11 @@
       "resumen": "Equivalencias de eventos identificadas entre Integra y DMS para poder enviar notificaciones.",
       "acuerdo": "Luis Brites releva los eventos con y sin equivalencia y coordina con Sergio Becerra.",
       "involucrados": ["LB", "SB", "JS", "PS", "PM"],
-      "actualizado": "2026-12-09",
+      "actualizado": "2026-12-11",
       "pasos": [
-        { "id": "eventos-desc", "que": "Aclarar las descripciones de eventos poco claras", "quien": ["LB"], "vence": "2026-12-21", "estado": "abierto" }
+        { "id": "eventos-desc", "que": "Aclarar las descripciones de eventos poco claras", "quien": ["LB"], "vence": "2026-12-21", "estado": "abierto" },
+        { "id": "eventos-faltantes", "que": "Cerrar las equivalencias que faltan: gestión telefónica y custodia (almacenamiento en DMS)", "quien": ["LB", "PS"], "vence": "", "estado": "abierto" },
+        { "id": "eventos-validar", "que": "Validar el resultado con Sergio Becerra", "quien": ["LB", "SB"], "vence": "", "estado": "abierto" }
       ]
     },
     {
@@ -89,10 +111,11 @@
       "estado": "en-curso",
       "resumen": "Se validó migrar por contratos en DMS. Existen múltiples formularios Mobile.",
       "acuerdo": "Con Francisco De Marco: la estandarización de formularios va como proyecto paralelo.",
-      "involucrados": ["FDM", "JS", "PS"],
-      "actualizado": "2026-12-10",
+      "involucrados": ["FDM", "JS", "PS", "AC"],
+      "actualizado": "2026-12-11",
       "pasos": [
-        { "id": "mobile-conceptos", "que": "Compartir los conceptos adicionales existentes y necesarios para Integra", "quien": ["FDM"], "vence": "2026-12-30", "estado": "abierto" }
+        { "id": "mobile-conceptos", "que": "Compartir los conceptos adicionales existentes y necesarios para Integra", "quien": ["FDM"], "vence": "2026-12-30", "estado": "abierto" },
+        { "id": "mobile-analisis", "que": "Analizar la información ya recibida de Ariel Cabezas y Francisco De Marco", "quien": ["PS"], "vence": "", "estado": "abierto" }
       ]
     },
     {
@@ -125,11 +148,14 @@
       "nombre": "Estandarización de adicionales de facturación",
       "tipo": "estandarizacion",
       "estado": "pendiente",
-      "resumen": "Revisar y unificar conceptos facturables y criterios de aplicación, para que contratación y facturación sean consistentes.",
+      "resumen": "Revisar y unificar conceptos facturables y criterios de aplicación, para que contratación y facturación sean consistentes. De los 75 adicionales de Integra, todos están entre los 109 de DMS salvo vía aérea (en DMS es tarifa del libro de precios). Los adicionales se calculan en FISA.",
       "acuerdo": "No condiciona la migración.",
-      "involucrados": [],
-      "actualizado": "2026-12-09",
-      "pasos": []
+      "involucrados": ["PM", "PL"],
+      "actualizado": "2026-12-11",
+      "pasos": [
+        { "id": "est-adic-necesarios", "que": "Definir con Comercial y Producto qué adicionales se necesitan (los que se usan, no solo los que se facturan)", "quien": ["PM", "PL"], "vence": "", "estado": "abierto" },
+        { "id": "est-adic-fisa", "que": "Ver con Pedro Lafonte de dónde toma FISA el dato de cada adicional", "quien": ["PM", "PL"], "vence": "", "estado": "abierto" }
+      ]
     },
     {
       "id": "est-mobile",
@@ -144,6 +170,20 @@
     }
   ],
   "reuniones": [
+    {
+      "fecha": "2026-12-11",
+      "titulo": "Migración DMS-Temas pendientes (reunión del 09/12)",
+      "fuente": "Transcripción «Migración DMS-Temas pendientes»",
+      "cambios": [
+        { "frente": "piloto", "texto": "Paso nuevo: confirmar con Pedro Lafonte si los contratos con errores quedaron corregidos." },
+        { "frente": "masiva", "texto": "Frente nuevo en curso: Migración masiva de contratos, a cargo de Sergio Becerra, con 2 pasos (programa de migración masiva y numeración con Abril López)." },
+        { "frente": "mobile", "texto": "Paso nuevo: analizar la información ya recibida de Ariel Cabezas y Francisco De Marco (Pablo Sánchez)." },
+        { "frente": "eventos", "texto": "2 pasos nuevos: cerrar las equivalencias de gestión telefónica y custodia, y validar el resultado con Sergio Becerra." },
+        { "frente": "est-adicionales", "texto": "De los 75 adicionales de Integra, todos están entre los 109 de DMS salvo vía aérea. 2 pasos nuevos con Pablo Marenco y Pedro Lafonte." },
+        { "frente": "ciclos", "texto": "Vuelve a en curso: paso nuevo para controlar algunos casos de lo migrado." },
+        { "frente": "reportes", "texto": "Paso nuevo: identificar con Abril López los destinatarios de la reportería de Crystal (pedido de Facundo Galván)." }
+      ]
+    },
     {
       "fecha": "2026-12-11",
       "titulo": "Pedidos al tablero",
