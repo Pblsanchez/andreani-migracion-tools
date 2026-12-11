@@ -91,9 +91,9 @@
       "resumen": "Se validó migrar por contratos en DMS. Existen múltiples formularios Mobile.",
       "acuerdo": "Con Francisco De Marco: la estandarización de formularios va como proyecto paralelo.",
       "involucrados": ["FDM", "JS", "PS"],
-      "actualizado": "2026-12-09",
+      "actualizado": "2026-12-10",
       "pasos": [
-        { "id": "mobile-conceptos", "que": "Compartir los conceptos adicionales existentes y necesarios para Integra", "quien": ["FDM"], "vence": "", "estado": "abierto" }
+        { "id": "mobile-conceptos", "que": "Compartir los conceptos adicionales existentes y necesarios para Integra", "quien": ["FDM"], "vence": "2026-12-30", "estado": "abierto" }
       ]
     },
     {
@@ -145,6 +145,14 @@
     }
   ],
   "reuniones": [
+    {
+      "fecha": "2026-12-10",
+      "titulo": "Pedidos al tablero",
+      "fuente": "Pedidos de Jesica",
+      "cambios": [
+        { "frente": "mobile", "texto": "«Compartir los conceptos adicionales» ahora vence el 30/12 (antes sin fecha)." }
+      ]
+    },
     {
       "fecha": "2026-12-10",
       "titulo": "Tablero del proyecto en línea",
