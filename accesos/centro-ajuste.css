@@ -1,0 +1,17 @@
+/* Centro de accesos v0.4.3 (T-038) · va después de centro.css.
+   Nada se sale de las cajas cuando la pantalla es más angosta (otro monitor, escala de Windows o zoom):
+   las columnas internas no pueden crecer más que su caja y los nombres largos se cortan con «…». */
+.acc-col, .acc-panel, .acc-pcab, .acc-gtarjetas, .acc-gtar, .acc-lista, .acc-lista > li, .acc-card, .acc-siempre { min-width: 0; }
+.acc-panel, .acc-gtar, .acc-puertas, .acc-minis { grid-template-columns: minmax(0, 1fr); }
+.acc-gtarjetas { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
+.acc-gtarjetas > * { min-width: 0; }
+.acc-pcab { grid-template-columns: minmax(0, 1fr) auto; }
+.acc-pcab h2, .acc-desc, .acc-ceja { min-width: 0; overflow-wrap: anywhere; }
+/* Título del grupo: corta línea si no entra y el contador queda a la derecha, sin pisarlo */
+.acc-gtar h3 { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--c-spacing-2); overflow-wrap: anywhere; }
+.acc-gn { justify-self: end; }
+/* Filas: el nombre ocupa lo que queda y se corta con «…»; el resto no se achica */
+.acc-fila, .acc-mini, .acc-puerta, .acc-tile { min-width: 0; max-width: 100%; }
+.acc-fila .acc-nom, .acc-mini .acc-nom { flex: 1 1 auto; }
+.acc-punto, .acc-ic, .acc-meta, .acc-copiar { flex: none; }
+.acc-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; line-height: 30px; }
