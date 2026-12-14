@@ -33,6 +33,7 @@
       "acuerdo": "Usar el piloto para revisar el espejo de facturación (LDP) en Integra y DMS. Las actualizaciones de precios por adecuación no impactan solas en los 2 sistemas. Pedro Lafonte trabaja en un modelo de adecuación con espejo B2C/DMS, planificado para el año que viene.",
       "involucrados": ["JS", "PS", "PM", "PL", "GC", "JF", "EM"],
       "actualizado": "2026-12-14",
+      "actualizado_por": "JS",
       "pasos": [
         { "id": "piloto-espejo", "que": "Revisar el espejo de FC en ambos sistemas con el lote de contratos del piloto", "quien": ["JS", "PS", "PM"], "vence": "2026-12-22", "estado": "abierto" },
         { "id": "piloto-errores", "que": "Confirmar con Pedro Lafonte si los contratos con errores quedaron corregidos", "quien": ["PS", "PL"], "vence": "", "estado": "abierto" },
@@ -49,6 +50,7 @@
       "acuerdo": "Responsable: Sergio Becerra.",
       "involucrados": ["SB", "AL"],
       "actualizado": "2026-12-11",
+      "actualizado_por": "PS",
       "pasos": [
         { "id": "masiva-programa", "que": "Armar el programa de migración masiva encadenando las tareas de DMS (programa de Pablo Lugo) con las de Integra, marcando en Integra los contratos desactivados y guardando el número de contrato de Integra", "quien": ["SB"], "vence": "", "estado": "abierto" },
         { "id": "masiva-numeracion", "que": "Sumar a Abril López para definir cómo se orquesta la numeración", "quien": ["SB"], "vence": "", "estado": "abierto" }
@@ -63,6 +65,7 @@
       "acuerdo": "Reunión con ACyO, Jonathan Faragure y Gustavo Cepeda. La unificación de conceptos sigue como iniciativa de estandarización en paralelo.",
       "involucrados": ["JS", "PS", "PM", "GC", "JF", "LB", "PL"],
       "actualizado": "2026-12-14",
+      "actualizado_por": "JS",
       "pasos": []
     },
     {
@@ -74,6 +77,7 @@
       "acuerdo": "Horizonte informado para Power BI: fines de 2026.",
       "involucrados": ["JS", "PS", "PM", "GC", "JF", "AL"],
       "actualizado": "2026-12-14",
+      "actualizado_por": "JS",
       "pasos": [
         { "id": "reportes-pbi", "que": "Monitorear el avance de la migración de Crystal a Power BI", "quien": ["JS", "PS", "PM"], "vence": "2026-12-31", "estado": "abierto" },
         { "id": "reportes-destinatarios", "que": "Identificar con Abril López los destinatarios de la reportería de Crystal (pedido de Facundo Galván)", "quien": ["PS"], "vence": "", "estado": "abierto" },
@@ -89,6 +93,7 @@
       "acuerdo": "Revisado el 19/11 con Sergio Becerra y Huerta: replicar todos los ciclos. La racionalización sigue como estandarización en paralelo.",
       "involucrados": ["JS", "PS", "PM", "SB"],
       "actualizado": "2026-12-14",
+      "actualizado_por": "JS",
       "pasos": [
         { "id": "ciclos-control", "que": "Controlar algunos casos de lo migrado", "quien": [], "vence": "", "estado": "abierto" }
       ]
@@ -102,6 +107,7 @@
       "acuerdo": "Luis Brites releva los eventos con y sin equivalencia y coordina con Sergio Becerra.",
       "involucrados": ["LB", "SB", "JS", "PS", "PM", "ALA"],
       "actualizado": "2026-12-14",
+      "actualizado_por": "JS",
       "pasos": [
         { "id": "eventos-desc", "que": "Aclarar las descripciones de eventos poco claras", "quien": ["LB"], "vence": "2026-12-21", "estado": "abierto" },
         { "id": "eventos-faltantes", "que": "Validar en DMS la asignación a caja, que según Sergio Becerra ya funciona", "quien": ["LB"], "vence": "", "estado": "abierto" },
@@ -119,6 +125,7 @@
       "acuerdo": "Con Francisco De Marco: la estandarización de formularios va como proyecto paralelo. Falta elegir entre 3 opciones: migrar todo como está, estandarizar todo ahora o híbrido (lo actual sigue igual y las altas nuevas usan formularios estándar).",
       "involucrados": ["FDM", "JS", "PS", "AC", "PM", "GC", "JF"],
       "actualizado": "2026-12-14",
+      "actualizado_por": "JS",
       "pasos": [
         { "id": "mobile-conceptos", "que": "Compartir los conceptos adicionales existentes y necesarios para Integra", "quien": ["FDM"], "vence": "2026-12-30", "estado": "abierto" },
         { "id": "mobile-analisis", "que": "Analizar la información ya recibida de Ariel Cabezas y Francisco De Marco", "quien": ["PS"], "vence": "", "estado": "abierto" },
@@ -136,6 +143,7 @@
       "acuerdo": "Falta definir la estrategia de presentación a la Dirección Comercial.",
       "involucrados": ["JS", "PS", "PM", "EB"],
       "actualizado": "2026-12-09",
+      "actualizado_por": "PS",
       "enlace": { "texto": "Ver el relevamiento", "url": "https://pblsanchez.github.io/relevamiento-migracion-dms/" },
       "pasos": [
         { "id": "relev-estrategia", "que": "Definir la estrategia de presentación a la Dirección Comercial", "quien": ["JS", "PS", "PM", "EB"], "vence": "2026-12-23", "estado": "abierto" }
@@ -150,6 +158,7 @@
       "acuerdo": "No condiciona la migración.",
       "involucrados": ["PM"],
       "actualizado": "2026-12-14",
+      "actualizado_por": "JS",
       "pasos": []
     },
     {
@@ -161,6 +170,7 @@
       "acuerdo": "No condiciona la migración.",
       "involucrados": ["PM", "PL"],
       "actualizado": "2026-12-14",
+      "actualizado_por": "JS",
       "pasos": [
         { "id": "est-adic-necesarios", "que": "Definir con Comercial y Producto qué adicionales se necesitan (los que se usan, no solo los que se facturan)", "quien": ["PM", "PL"], "vence": "", "estado": "abierto" },
         { "id": "est-adic-fisa", "que": "Ver con Pedro Lafonte de dónde toma FISA el dato de cada adicional", "quien": ["PM", "PL"], "vence": "", "estado": "abierto" }
@@ -175,6 +185,7 @@
       "acuerdo": "No condiciona la migración.",
       "involucrados": ["FDM"],
       "actualizado": "2026-12-09",
+      "actualizado_por": "PS",
       "pasos": []
     }
   ],
@@ -183,6 +194,7 @@
       "fecha": "2026-12-14",
       "titulo": "Planeamiento migración DMS - Olas 1 y 2 (reunión del 10/12)",
       "fuente": "Transcripción «Planeamiento migración DMS - Olas 1 y 2»",
+      "por": "JS",
       "cambios": [
         { "frente": "piloto", "texto": "Las adecuaciones de precio no impactan solas en los 2 sistemas: paso nuevo para controlarlas a mano en los contratos del piloto." },
         { "frente": "piloto", "texto": "Paso nuevo: reunión de seguimiento el martes 29/12, sumando a Ernesto Molina." },
@@ -199,6 +211,7 @@
       "fecha": "2026-12-11",
       "titulo": "Migración DMS-Temas pendientes (reunión del 09/12)",
       "fuente": "Transcripción «Migración DMS-Temas pendientes»",
+      "por": "PS",
       "cambios": [
         { "frente": "piloto", "texto": "Paso nuevo: confirmar con Pedro Lafonte si los contratos con errores quedaron corregidos." },
         { "frente": "masiva", "texto": "Frente nuevo en curso: Migración masiva de contratos, a cargo de Sergio Becerra, con 2 pasos (programa de migración masiva y numeración con Abril López)." },
@@ -213,6 +226,7 @@
       "fecha": "2026-12-11",
       "titulo": "Pedidos al tablero",
       "fuente": "Pedidos de Jesica",
+      "por": "JS",
       "cambios": [
         { "frente": "piloto", "texto": "Se nombra al cliente piloto: DEVELOPTIK S.A. – INFINIT." },
         { "frente": "piloto", "texto": "Pedro Lafonte queda como responsable de los contratos LDP a migrar; ya los revisó y detectó algunos errores." },
@@ -224,6 +238,7 @@
       "fecha": "2026-12-10",
       "titulo": "Pedidos al tablero",
       "fuente": "Pedidos de Jesica",
+      "por": "JS",
       "cambios": [
         { "frente": "mobile", "texto": "«Compartir los conceptos adicionales» ahora vence el 30/12 (antes sin fecha)." }
       ]
@@ -232,6 +247,7 @@
       "fecha": "2026-12-10",
       "titulo": "Tablero del proyecto en línea",
       "fuente": "Planner exportado, presentación del 09/12 y replanificación del equipo",
+      "por": "PS",
       "cambios": [
         { "frente": "piloto", "texto": "«Aperturar contratos piloto de prueba» queda a confirmar: no aparece en la presentación." },
         { "frente": "eventos", "texto": "Replanificado: aclarar las descripciones de eventos vence el 21/12 (antes 09/12)." },
@@ -243,6 +259,7 @@
       "fecha": "2026-12-09",
       "titulo": "Seguimiento del proyecto con los interesados",
       "fuente": "Presentación de Jesica Sosa",
+      "por": "PS",
       "cambios": [
         { "frente": "ciclos", "texto": "Pasa a Finalizado: se migran todos los ciclos de vida." },
         { "frente": "piloto", "texto": "Contratos del piloto compartidos con Pedro Lafonte." },
@@ -256,6 +273,7 @@
       "fecha": "2026-12-04",
       "titulo": "Avances de facturación",
       "fuente": "Planner",
+      "por": "PS",
       "cambios": [
         { "frente": "adicionales", "texto": "Completado: adicionales de FC B2C revisados contra la FC B2B." },
         { "frente": "reportes", "texto": "Completado: relevamiento de los reportes que se usan para facturar." }
@@ -265,6 +283,7 @@
       "fecha": "2026-11-20",
       "titulo": "Cliente piloto",
       "fuente": "Planner",
+      "por": "PS",
       "cambios": [
         { "frente": "piloto", "texto": "Cliente piloto identificado (500 a 1.000 envíos, todos los servicios)." }
       ]
@@ -273,6 +292,7 @@
       "fecha": "2026-11-19",
       "titulo": "Arranque del plan",
       "fuente": "Planner",
+      "por": "PS",
       "cambios": [
         { "frente": "ciclos", "texto": "Revisión con Sergio Becerra y Huerta: replicar todos los ciclos de vida." },
         { "frente": "eventos", "texto": "Se abre la revisión de equivalencias de eventos para notificaciones." }

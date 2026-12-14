@@ -1,4 +1,4 @@
-/* Tablero del proyecto Migración Integra → DMS v0.2 (T-036). Lee datos.json (mismo directorio) y arma
+/* Tablero del proyecto Migración Integra → DMS v0.3 (T-036; v0.3: quién actualizó, actualizado_por). Lee datos.json (mismo directorio) y arma
    Resumen · Frentes (con filtros) · Próximos pasos · Historial. Sin dependencias. Todo el texto se inserta con textContent.
    Para actualizar el tablero alcanza con editar datos.json (lo hace el agente a partir de cada reunión). */
 (function (g) {
@@ -89,6 +89,8 @@
     return el("span", { "class": "pm-iniciales" }, lista.map(function (q) { return el("span", { "class": "pm-ini", title: nombre(q) }, [q, el("span", { "class": "sr" }, [" (" + nombre(q) + ")"])]); }));
   }
   function nombres(lista) { return lista.map(nombre).join(", "); }
+  /* v0.3: quién hizo la última actualización (sigla de personas) */
+  function porQuien(q) { return q ? " por " + nombre(q) : ""; }
 
   function resumen() {
     var c = contar(D, HOY);
@@ -104,7 +106,7 @@
       var lista = el("ul", { "class": "pm-col-lista", "aria-label": col.titulo }, col.frentes.map(function (f) {
         var prox = proximoPaso(f, HOY), pie = null;
         if (prox) pie = el("span", { "class": "pm-mini-pie" }, [chipEstado(prox.e, PASO[prox.e]), el("small", null, [prox.p.vence ? "Próximo paso: " + fecha(prox.p.vence) : "Próximo paso sin fecha"])]);
-        else pie = el("span", { "class": "pm-mini-pie" }, [el("small", null, [f.estado === "finalizado" ? "Cerrado el " + fecha(f.actualizado) : "Sin próximos pasos definidos"])]);
+        else pie = el("span", { "class": "pm-mini-pie" }, [el("small", null, [f.estado === "finalizado" ? "Cerrado el " + fecha(f.actualizado) + porQuien(f.actualizado_por) : "Sin próximos pasos definidos"])]);
         return el("li", null, [el("a", { "class": "pm-mini", href: "#f-" + f.id }, [el("b", null, [f.nombre]), pie])]);
       }));
       box.appendChild(el("section", { "class": "pm-col " + col.clase, "aria-label": col.titulo }, [
@@ -150,7 +152,7 @@
     }
     if (f.enlace && /^https:\/\//.test(f.enlace.url)) hijos.push(el("p", null, [el("a", { href: f.enlace.url, target: "_blank", rel: "noopener" }, [f.enlace.texto])]));
     var inv = f.involucrados || [];
-    hijos.push(el("div", { "class": "pm-pie" }, [inv.length ? iniciales(inv) : el("span", null, ["Sin responsables asignados"]), el("span", null, ["Actualizado el " + fecha(f.actualizado)])]));
+    hijos.push(el("div", { "class": "pm-pie" }, [inv.length ? iniciales(inv) : el("span", null, ["Sin responsables asignados"]), el("span", null, ["Actualizado el " + fecha(f.actualizado) + porQuien(f.actualizado_por)])]));
     return el("li", null, [el("article", { "class": "pm-card " + f.estado, id: "f-" + f.id, "aria-labelledby": "f-" + f.id + "-t" }, hijos)]);
   }
 
@@ -191,7 +193,7 @@
       ol.appendChild(el("li", null, [
         el("time", { datetime: r.fecha }, [fecha(r.fecha)]),
         el("b", null, [r.titulo]),
-        r.fuente ? el("span", { "class": "pm-fuente" }, ["Fuente: " + r.fuente]) : null,
+        r.fuente ? el("span", { "class": "pm-fuente" }, ["Fuente: " + r.fuente + (r.por ? " · cargado por " + nombre(r.por) : "")]) : null,
         el("ul", null, (r.cambios || []).map(function (c) {
           var f = porId[c.frente];
           return el("li", null, f ? [el("a", { href: "#f-" + f.id }, [f.nombre]), ": " + c.texto] : [c.texto]);
