@@ -1,4 +1,4 @@
-/* ABM Contratos DMS · prototipo de propuesta v0.10 (T-007, D-063 a D-100, D-173). Datos ficticios. Tipo de entrega y copiar configuración: abm-entrega.js · Deshabilitar/habilitar: abm-estado.js · formulario Mobile Entrega, póliza y contactos: abm-servicio.js · domicilios cargados: abm-domicilios.js · vigencia hasta: abm-vigencia.js */
+/* ABM Contratos DMS · prototipo de propuesta v0.12 (T-007, D-063 a D-100, D-173, D-205). Datos ficticios. Producto: abm-producto.js · Tipo de entrega y copiar configuración: abm-entrega.js · Deshabilitar/habilitar: abm-estado.js · formulario Mobile Entrega, póliza y contactos: abm-servicio.js · domicilios cargados: abm-domicilios.js · vigencia hasta: abm-vigencia.js */
 (function (g) {
   "use strict";
   var D = g.ABM_DATOS, P = g.ABM_SERVICIO;
@@ -48,7 +48,7 @@
   function nuevoBorrador() {
     var cond = {};
     D.CONDICIONES.forEach(function (c) { cond[c.id] = c.tipo ? "" : false; });
-    return { nro: "", entrega: "", niveles: { logistica: "", continente: "", sla: "" }, form: "", ciclo: "", cond: cond,
+    return { nro: "", entrega: "", producto: "", niveles: { logistica: "", continente: "", sla: "" }, form: "", ciclo: "", cond: cond,
       agrupador: "", poliza: "", contactos: [],
       domicilios: [], estado: "", vigencia: "", hasta: "" };
   }
@@ -65,7 +65,8 @@
       else if (ctx && ctx.modo === "alta" && ctx.yaConfigurado(b.nro)) f.push("El contrato elegido ya está configurado: editalo desde el listado");
     }
     if (paso === 2) {
-      D.NIVELES.forEach(function (n) { if (!b.niveles[n.id]) f.push("Elegir «" + n.nombre + "»"); });
+      if (g.ABM_PROD) f = f.concat(g.ABM_PROD.faltantes(2, b));
+      if (!g.ABM_PROD || b.producto) D.NIVELES.forEach(function (n) { if (!b.niveles[n.id]) f.push("Elegir «" + n.nombre + "»"); });
       if (!b.form) f.push("Elegir el Formulario Mobile Entrega");
       if (!b.ciclo) f.push("Elegir el ciclo de vida");
       if (!b.cond.remito) f.push("Indicar cómo viaja el remito (Admisión)");
@@ -118,6 +119,7 @@
     add("sap", "Canal", C ? C.canal(b.nro) : "—");
     if (g.ABM_ENT) add("sap", "Tipo de entrega", g.ABM_ENT.texto(b));
     add("sap", "Contrato agrupador de rendición", b.agrupador ? b.agrupador + " (hereda el domicilio de rendición)" : "Sin agrupador");
+    if (g.ABM_PROD) add("servicio", "Producto", g.ABM_PROD.texto(b));
     D.NIVELES.forEach(function (n) { var o = opNivel(n.id, b.niveles[n.id]); add("servicio", n.nombre, o ? o.nombre + " (DMS " + n.dmsNombre + " " + o.cod + ")" : "—"); });
     add("servicio", "Cadena de frío", esFrio(b) ? "Sí (la da el tipo de carga)" : "No");
     var fm = P.proto(b.form); add("servicio", "Formulario Mobile Entrega", fm ? P.nombreProto(fm) : "—");
@@ -184,7 +186,7 @@
     filas.forEach(function (c) {
       var s = sap(c.nro) || {}; var cv = ciclo(c.ciclo);
       h += "<tr><td>" + esc(s.razon) + "</td><td><span class=\"strong\">" + esc(c.nro) + "</span> " + C.chipCanal(c.nro) + (g.ABM_ENT ? g.ABM_ENT.chip(c) : "") + (c.agrupador ? ' <span class="chip" title="Contrato agrupador de rendición: hereda la rendición de ' + esc(c.agrupador) + '">Agrupador ' + esc(c.agrupador) + "</span>" : "") + '<br><span class="caption">' + esc(s.desc) + "</span></td><td>" + esc(s.solicitante) + "</td>" +
-        '<td><div class="chips">' + D.NIVELES.map(function (n) { var o = opNivel(n.id, c.niveles[n.id]); return '<span class="chip" title="' + esc(n.nombre) + (o ? " · DMS " + n.dmsNombre + " " + o.cod : "") + '">' + esc(o ? o.nombre : "—") + "</span>"; }).join("") +
+        '<td><div class="chips">' + (g.ABM_PROD ? g.ABM_PROD.chip(c) : "") + D.NIVELES.map(function (n) { var o = opNivel(n.id, c.niveles[n.id]); return '<span class="chip" title="' + esc(n.nombre) + (o ? " · DMS " + n.dmsNombre + " " + o.cod : "") + '">' + esc(o ? o.nombre : "—") + "</span>"; }).join("") +
         (function () { var fm = P.proto(c.form); return fm ? '<span class="chip" title="' + esc(P.nombreProto(fm) + " · " + P.textoProto(fm.cod)) + '">Formulario ' + esc(fm.cod) + "</span>" : ""; })() + "</div></td>" +
         "<td>" + (cv ? esc(cv.nombre) + '<br><span class="caption">' + esc(cv.codigo) + "</span>" : "—") + "</td>" +
         "<td>" + (g.ABM_VIG ? g.ABM_VIG.celda(c, hoyISO()) : c.vigencia ? "Desde " + fmtFecha(c.vigencia) : "—") + "</td><td>" + chipEstado(c) + "</td>" +
@@ -195,7 +197,7 @@
     return h;
   }
   /* ---------- wizard ---------- */
-  var PASOS = [["Contrato SAP", "Buscar y confirmar"], ["Servicio", "Niveles, ciclo y condiciones"], ["Domicilios", "Clases y direcciones"], ["Resumen", "Revisar y guardar"]];
+  var PASOS = [["Contrato SAP", "Buscar y confirmar"], ["Servicio", "Producto, niveles, ciclo y condiciones"], ["Domicilios", "Clases y direcciones"], ["Resumen", "Revisar y guardar"]];
   function vWizard() {
     var s = sap(S.b.nro);
     var tit = S.modo === "alta" ? "Configurar contrato" : "Editar contrato " + S.b.nro;
@@ -252,11 +254,11 @@
 
   function vPaso2() {
     var b = S.b;
-    var h = '<div class="grid-2"><div class="campo" style="gap:16px"><h3>Niveles de esfuerzo</h3><div class="campos" style="grid-template-columns:1fr">' + D.NIVELES.map(function (n) {
-      var sel = opNivel(n.id, b.niveles[n.id]);
-      return '<div class="campo"><label for="niv-' + n.id + '">' + n.nombre + ' <span class="caption">(DMS: ' + esc(n.dmsNombre) + ')</span></label><select id="niv-' + n.id + '" aria-describedby="niv-' + n.id + '-a"><option value="">Elegir…</option>' + n.opciones.map(function (o) {
+    var PR = g.ABM_PROD, h = (PR ? PR.vSelect(b) + (PR.msg || "") : "") + '<div class="grid-2"><div class="campo" style="gap:16px"><h3>Niveles de esfuerzo</h3><div class="campos" style="grid-template-columns:1fr">' + D.NIVELES.map(function (n) {
+      var sel = opNivel(n.id, b.niveles[n.id]), ops = PR ? PR.opciones(b, n.id) : n.opciones, nota = PR ? PR.notaNivel(b, n.id) : "";
+      return '<div class="campo"><label for="niv-' + n.id + '">' + n.nombre + ' <span class="caption">(DMS: ' + esc(n.dmsNombre) + ')</span></label><select id="niv-' + n.id + '" aria-describedby="niv-' + n.id + '-a"' + (PR && (!b.producto || PR.forzado(b, n.id)) ? " disabled" : "") + '><option value="">Elegir…</option>' + ops.map(function (o) {
         return '<option value="' + o.cod + '"' + (b.niveles[n.id] === o.cod ? " selected" : "") + ">" + esc(o.nombre) + " — DMS " + o.cod + ": " + esc(o.dms) + "</option>";
-      }).join("") + '</select><span class="ayuda" id="niv-' + n.id + '-a">' + (sel ? esc(sel.ayuda) : "&nbsp;") + "</span></div>";
+      }).join("") + '</select><span class="ayuda" id="niv-' + n.id + '-a">' + (nota ? '<span class="strong">' + esc(nota) + "</span> " : "") + (sel ? esc(sel.ayuda) : nota ? "" : "&nbsp;") + "</span></div>";
     }).join("") + '</div><p class="caption">Nombre comercial con el valor real de DMS al lado. Hoy DMS concatena los niveles como «Nombre contrato DMS»; proponemos mostrarlos en el listado.</p></div>';
     h += '<div class="campo" style="gap:16px"><h3>Ciclo de vida</h3><fieldset class="opciones"><legend>Elegí el ciclo por nombre</legend>' + (g.ABM_ENT ? g.ABM_ENT.ciclosVisibles(b) : D.CICLOS).map(function (c) {
       return '<label class="opcion grande"><input type="radio" name="ciclo" value="' + c.id + '"' + (b.ciclo === c.id ? " checked" : "") + '><span><span class="strong">' + esc(c.nombre) + (c.estandar ? ' <span class="chip">Estándar B2B · hoy en DMS</span>' : "") + '</span><span class="det">' + esc(c.codigo) + "</span></span></label>";
@@ -384,16 +386,16 @@
   function iniciar(modo, nro) {
     S.modo = modo; S.vista = "wizard"; S.paso = 1; S.errores = false; S.busqSap = ""; S.msgDom = ""; g.ABM_DOMI.reset();
     S.nuevoDom = { calle: "", numero: "", localidad: "", provincia: "", cp: "" }; S.nuevoClases = [];
-    S.abiertos = { admision: true, frio: true, acciones: false, admin: false }; S.msgFrio = ""; if (P.reset) P.reset(); if (g.ABM_ENT) g.ABM_ENT.reset();
+    S.abiertos = { admision: true, frio: true, acciones: false, admin: false }; S.msgFrio = ""; if (P.reset) P.reset(); if (g.ABM_ENT) g.ABM_ENT.reset(); if (g.ABM_PROD) g.ABM_PROD.msg = "";
     if (modo === "alta") { S.b = nuevoBorrador(); S.orig = null; }
     else {
       var c = contrato(nro);
-      S.b = { nro: c.nro, entrega: c.entrega || "", niveles: clon(c.niveles), form: c.form || "", ciclo: c.ciclo, cond: clon(c.cond), agrupador: c.agrupador || "", poliza: c.poliza || "", contactos: clon(c.contactos || []), domicilios: clon(c.domicilios), estado: "", vigencia: "", hasta: c.hasta || "" };
+      S.b = { nro: c.nro, entrega: c.entrega || "", producto: c.producto || "", niveles: clon(c.niveles), form: c.form || "", ciclo: c.ciclo, cond: clon(c.cond), agrupador: c.agrupador || "", poliza: c.poliza || "", contactos: clon(c.contactos || []), domicilios: clon(c.domicilios), estado: "", vigencia: "", hasta: c.hasta || "" };
       S.orig = clon(S.b);
     }
     render("t-wiz"); window.scrollTo(0, 0);
   }
-  function irPaso(n) { S.paso = n; S.errores = false; S.msgDom = ""; S.msgFrio = ""; g.ABM_DOMI.reset(); render("t-wiz"); window.scrollTo(0, 0); }
+  function irPaso(n) { S.paso = n; S.errores = false; S.msgDom = ""; S.msgFrio = ""; if (g.ABM_PROD) g.ABM_PROD.msg = ""; g.ABM_DOMI.reset(); render("t-wiz"); window.scrollTo(0, 0); }
   function siguiente() {
     var f = faltantes(S.paso, S.b, ctx);
     if (f.length) { S.errores = true; render("err"); return; }
@@ -406,12 +408,12 @@
     var detEstado = b.estado === "habilitado" ? "Habilitado desde " + fmtFecha(vig) : b.estado === "programado" ? "Vigente desde " + fmtFecha(vig) : "Deshabilitado";
     if (b.estado === "deshabilitado") b.hasta = ""; else if (b.hasta) detEstado += " · vence el " + fmtFecha(b.hasta);
     if (S.modo === "alta") {
-      S.contratos.unshift({ nro: b.nro, entrega: b.entrega, niveles: b.niveles, form: b.form, ciclo: b.ciclo, cond: b.cond, agrupador: b.agrupador, poliza: b.poliza, contactos: b.contactos, domicilios: b.domicilios, estado: b.estado, vigencia: vig, hasta: b.hasta || "",
+      S.contratos.unshift({ nro: b.nro, entrega: b.entrega, producto: b.producto, niveles: b.niveles, form: b.form, ciclo: b.ciclo, cond: b.cond, agrupador: b.agrupador, poliza: b.poliza, contactos: b.contactos, domicilios: b.domicilios, estado: b.estado, vigencia: vig, hasta: b.hasta || "",
         historial: [{ fecha: ahora(), usuario: "comercial.ejemplo", accion: "Alta", detalle: "Contrato creado · " + detEstado }] });
       toast("Contrato " + b.nro + " creado · " + detEstado);
     } else {
       var c = contrato(b.nro), dif = diferencias(S.orig, b), ks = Object.keys(dif);
-      c.entrega = b.entrega; c.niveles = b.niveles; c.form = b.form; c.ciclo = b.ciclo; c.cond = b.cond; c.agrupador = b.agrupador; c.poliza = b.poliza; c.contactos = b.contactos; c.domicilios = b.domicilios; c.estado = b.estado; c.vigencia = vig; c.hasta = b.hasta || "";
+      c.entrega = b.entrega; c.producto = b.producto; c.niveles = b.niveles; c.form = b.form; c.ciclo = b.ciclo; c.cond = b.cond; c.agrupador = b.agrupador; c.poliza = b.poliza; c.contactos = b.contactos; c.domicilios = b.domicilios; c.estado = b.estado; c.vigencia = vig; c.hasta = b.hasta || "";
       c.historial.push({ fecha: ahora(), usuario: "comercial.ejemplo", accion: "Modificación (versión " + (c.historial.length + 1) + ")",
         detalle: (ks.length ? ks.map(function (k) { return k.split("|")[1]; }).join(", ") : "Sin cambios de configuración") + " · " + detEstado });
       toast("Cambios guardados · " + detEstado);
@@ -472,6 +474,7 @@
     var t = e.target, id = t.id || "";
     if (g.ABM_ENT && g.ABM_ENT.onChange(t, S)) { render(t.name === "entrega" ? t.id : "copiar"); return; }
     if (id === "filtro") { S.filtro = t.value; render("filtro"); }
+    else if (id === "producto" && g.ABM_PROD) { var lp = g.ABM_PROD.elegir(S.b, t.value); S.msgFrio = limpiarFrio(S.b) ? alerta("info", "Sacamos las opciones de cadena de frío: el tipo de carga elegido no es de frío.") : ""; g.ABM_PROD.msg = lp.length ? alerta("info", "Cambió el producto: volvé a elegir " + esc(lp.join(" y ")) + ".") : ""; render("producto"); }
     else if (id === "agrupador") { C.aplicarAgrupador(S.b, t.value); render("agrupador"); }
     else if (id.indexOf("niv-") === 0) {
       S.b.niveles[id.slice(4)] = t.value;
