@@ -1,4 +1,4 @@
-/* ABM Contratos DMS · intro animada de la propuesta (T-007 v0.6, D-072 a D-075; textos v0.8, parte 5; v0.10 parte 1: tipo de entrega, D-173). Sin datos de clientes. */
+/* ABM Contratos DMS · intro animada de la propuesta (T-007 v0.6, D-072 a D-075; textos v0.8, parte 5; v0.10 parte 1: tipo de entrega, D-173; v0.12: producto, D-205). Sin datos de clientes. */
 (function () {
   "use strict";
   var I = {
@@ -66,9 +66,9 @@
     { titulo: "Recorrido de la demo", html:
       '<div class="diapo-in"><span class="eyebrow anim">Lo que vamos a ver</span><h2 class="grande anim">Un recorrido guiado en 4 pasos</h2>' +
       '<ol class="recorrido"><li class="linea" aria-hidden="true"></li>' +
-      '<li><span class="paso" aria-hidden="true">◎</span><h3>Listado</h3><p>Solo los contratos de tu cartera, con canal, tipo de entrega, niveles, ciclo, vigencia y estado. Desde acá se editan, habilitan o deshabilitan.</p></li>' +
+      '<li><span class="paso" aria-hidden="true">◎</span><h3>Listado</h3><p>Solo los contratos de tu cartera, con canal, tipo de entrega, producto, niveles, ciclo, vigencia y estado. Desde acá se editan, habilitan o deshabilitan.</p></li>' +
       '<li><span class="paso">1</span><h3>Contrato SAP</h3><p>Aparecen solo los contratos de tu cartera que todavía no están en DMS; los datos de SAP no se editan. Elegís el tipo de entrega (domicilio o punto Andreani) y podés copiar la configuración de otro contrato del cliente.</p></li>' +
-      '<li><span class="paso">2</span><h3>Servicio</h3><p>Niveles en lenguaje comercial, Formulario Mobile Entrega para elegir y comparar, ciclo por nombre y condiciones agrupadas, con devolución centralizada a una UO.</p></li>' +
+      '<li><span class="paso">2</span><h3>Servicio</h3><p>Primero el producto, que define qué tipos de operación y de carga se pueden elegir y, en algunos casos, el plazo. Después, niveles en lenguaje comercial, Formulario Mobile Entrega para elegir y comparar, ciclo por nombre y condiciones agrupadas, con devolución centralizada a una UO.</p></li>' +
       '<li><span class="paso">3</span><h3>Domicilios</h3><p>Cada domicilio se carga una vez y se le asignan sus clases; la rendición puede venir del contrato agrupador.</p></li>' +
       '<li><span class="paso">4</span><h3>Resumen y guardado</h3><p>Se ve qué cambió, desde cuándo rige y, si tiene, hasta cuándo.</p></li></ol></div>' },
     { titulo: "Después de la demo", html:
@@ -80,6 +80,7 @@
       tarjeta(I.motivo, "Sumar motivos nuevos", "Agregar un motivo no debería obligar a revisar ciclo por ciclo, ni dejar intentos sin definir.", "", true) +
       tarjeta(I.dato, "Clases de domicilio por confirmar", "Necesitamos que DMS confirme qué clases se usan, a qué «Tipo N» de hoy corresponde cada una y cuáles son obligatorias.", "", true) +
       tarjeta(I.persona, "Entrega en un punto Andreani a un tercero", "Que un tercero (por ejemplo, un operador) pueda retirar en un punto Andreani envíos de varios destinatarios. Hoy se resuelve como una distribución, y la entrega en mostrador no sirve porque valida a un solo destinatario.", "", true) +
+      tarjeta(I.dato, "Producto como dato de DMS", "Que DMS tenga el catálogo de productos y que cada producto limite los tipos de operación, de carga y el plazo. Incluye crear el tipo de carga «Bulto frágil», que hoy no existe.", "", true) +
       '</div><div class="cta anim"><button class="btn btn-primary btn-lg" data-intro="demo">Ver la demo</button><span class="small">Datos ficticios · no se conecta con DMS ni con SAP.</span></div></div>' }
   ];
 

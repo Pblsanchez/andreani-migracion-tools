@@ -1,4 +1,4 @@
-/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). «Cómo funciona» v2.9, cortes cada 2 horas y urgentes: T-020 (v2.20). ABM v0.10, tipo de entrega: T-007 (v2.21). ABM v0.11, modo Propuesta / Producción: T-007 (v2.22). Centro de accesos en el catálogo, Seguimiento v1.8 con Mapa y Relevamiento v0.5: T-034 (v2.23). Tablero del proyecto en el catálogo: T-036/T-037 (v2.24). */
+/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). «Cómo funciona» v2.9, cortes cada 2 horas y urgentes: T-020 (v2.20). ABM v0.10, tipo de entrega: T-007 (v2.21). ABM v0.11, modo Propuesta / Producción: T-007 (v2.22). Centro de accesos en el catálogo, Seguimiento v1.8 con Mapa y Relevamiento v0.5: T-034 (v2.23). Tablero del proyecto en el catálogo: T-036/T-037 (v2.24). ABM v0.12, producto: T-007 (v2.25). «Cómo funciona» v2.10, razón social con error de tipeo: T-020. */
 /*
  * Catálogo del portal (D-008, T-016). Para sumar una herramienta, agregar un objeto a HERRAMIENTAS.
  *   tipo: "uso" (en uso) | "proto" (prototipo / propuesta) | "archivo" (en pausa)
@@ -48,7 +48,7 @@ var HERRAMIENTAS = [
     nombre: "Alta automática de contratos DMS",
     descripcion: "Mandás el Excel por Teams y del resto nos ocupamos nosotros: validamos contra el CRM, corregimos lo que tiene una única respuesta, te respondemos en media hora o menos, lo pasamos a configurar en los cortes de las 9, 11, 13, 15 y 17 h (si es urgente, sin esperar el corte) y te avisamos en el mismo chat cuando podés pedir la validación en A.com.",
     para: "Contarle al equipo comercial cómo funciona el alta de contratos en DMS: qué hace el comercial, qué pasa solo, en qué horarios y qué responde en cada situación, con un simulador de conversaciones. En producción desde el 24/11/2026. «La demanda» muestra cuántos pedidos de alta se procesaron a mano desde 2025 y cuántos se repitieron.",
-    version: "v2.9", actualizado: "2026-12-02",
+    version: "v2.10", actualizado: "2026-12-15",
     acciones: [
       { texto: "Cómo funciona", href: "./alta-contingente/", estilo: "primary" },
       { texto: "La demanda", href: "./alta-demanda/", estilo: "secondary" }
@@ -57,9 +57,9 @@ var HERRAMIENTAS = [
   {
     id: "abm", tipo: "proto", estado: "proto", icono: "abm", proceso: "contratos",
     nombre: "ABM Contratos DMS · propuesta",
-    descripcion: "Prototipo navegable de cómo nos gustaría dar de alta un contrato por pantalla en DMS: datos de SAP sin tipear, tipo de entrega (domicilio o punto Andreani) con sus ciclos de vida, copiar la configuración de otro contrato del cliente, servicio en lenguaje comercial, domicilios una sola vez y vigencia al guardar.",
+    descripcion: "Prototipo navegable de cómo nos gustaría dar de alta un contrato por pantalla en DMS: datos de SAP sin tipear, producto que define qué operación, carga y plazo se pueden elegir, tipo de entrega (domicilio o punto Andreani) con sus ciclos de vida, copiar la configuración de otro contrato del cliente, servicio en lenguaje comercial, domicilios una sola vez y vigencia al guardar.",
     para: "Dejar atrás el proceso contingente: dar de alta por pantalla los contratos B2B de hoy y los B2C cuando Integra migre a DMS. Datos de ejemplo, no guarda nada.",
-    version: "v0.11", actualizado: "2026-12-03",
+    version: "v0.12", actualizado: "2026-12-15",
     acciones: [
       { texto: "Ver la presentación", href: "./pruebas/abm-contratos/", estilo: "primary" },
       { texto: "Ir a la demo", href: "./pruebas/abm-contratos/#demo", estilo: "ghost" }
@@ -124,6 +124,8 @@ var PROCESOS = [
 ];
 
 var NOVEDADES = [
+  { fecha: "2026-12-15", titulo: "ABM Contratos DMS · v0.12", texto: "Producto antes de los niveles de esfuerzo: define qué tipos de operación y de carga se pueden elegir y, en Llega hoy y Logística asegurada, fija el plazo Urgente. Reemplaza a «Tipo de envío». «Lo que necesitamos» suma el producto como dato de DMS." },
+  { fecha: "2026-12-15", titulo: "Alta automática de contratos DMS · v2.10", texto: "Si la razón social del Excel tiene un error de tipeo (una letra de más o de menos, la sigla de la sociedad), la corregimos con la del CRM y se lo contamos al comercial en la respuesta." },
   { fecha: "2026-12-11", titulo: "Tablero del proyecto · migración a DMS", texto: "Nuevo en el catálogo: el tablero del proyecto de migración de Integra a DMS, con los frentes, su próximo paso y el historial por reunión. Reemplaza al Planner y se actualiza pidiendo los cambios por Teams, en el canal «Tablero» del equipo «Proyecto DMS»." },
   { fecha: "2026-12-10", titulo: "Portal · Centro de accesos", texto: "El Centro de accesos entra al catálogo: la página de inicio con los accesos de trabajo, el buscador (Ctrl K) y «Lo de siempre a esta hora». Se entra con la misma clave de GitHub del Seguimiento." },
   { fecha: "2026-12-10", titulo: "Seguimiento de actividades · v1.8", texto: "Nuevo botón «Mapa de soluciones», en el Seguimiento y en su tarjeta: muestra cómo se conectan las herramientas, las automatizaciones y los equipos, con recorridos para seguir cada proceso." },

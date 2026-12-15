@@ -128,6 +128,8 @@
 .diapo.activa .tarjetas .tarjeta:nth-child(6) { animation-delay: 1.1s; }
 @media (max-width: 1023px) { .tarjetas.seis { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .tarjetas.seis { grid-template-columns: 1fr; } }
+/* v0.12: «Lo que necesitamos» con 8 tarjetas (grilla «siete»: 4 + 4) */
+.diapo.activa .tarjetas .tarjeta:nth-child(8) { animation-delay: 1.4s; }
 @media (prefers-reduced-motion: reduce) {
   .diapo.activa .anim, .diapo.activa .tarjeta, .diapo.activa .dolor, .diapo.activa .recorrido li, .diapo.activa .cat-head { animation: none !important; }
   .hero-deco .r, .tarjeta .ic svg .t { animation: none !important; stroke-dashoffset: 0 !important; }
