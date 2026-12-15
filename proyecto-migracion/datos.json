@@ -3,7 +3,7 @@
   "proyecto": {
     "nombre": "Migración Integra → DMS",
     "bajada": "Seguimiento de los frentes del proyecto: qué se logró, qué está en curso, qué sigue y quién lo tiene.",
-    "actualizado": "2026-12-14",
+    "actualizado": "2026-12-15",
     "estado_general": "De los 8 frentes de la migración, 1 está finalizado y 7 en curso. Se sumó el frente Migración masiva de contratos y Ciclos de vida volvió a en curso para controlar casos de lo migrado. La reunión del 10/12 repasó los temas para el piloto y las 2 primeras olas: PyME y Encomienda Corporativa. La ola de financiero es la última (se habló de octubre/noviembre 2027). Los próximos pasos con fecha vencen desde la semana del 21/12: equivalencias de eventos, espejo de FC del piloto, estrategia del relevamiento comercial y reunión de seguimiento del piloto el 29/12.",
     "fuentes": "Presentación de seguimiento del 09/12 (Jesica Sosa), tareas del Planner «Proyecto Migración DMS» (exportado el 10/12) y transcripciones de las reuniones «Migración DMS-Temas pendientes» del 09/12 y «Planeamiento migración DMS - Olas 1 y 2» del 10/12."
   },
@@ -121,15 +121,15 @@
       "nombre": "Formulario Mobile",
       "tipo": "migracion",
       "estado": "en-curso",
-      "resumen": "No es bloqueante para la migración, pero hay 532 formularios en B2C contra 13 en B2B, y desde la ola 1 las altas nuevas se hacen en DMS. Después de migrar, Mobile tiene que apuntar al contrato de DMS en lugar del de Integra.",
-      "acuerdo": "Con Francisco De Marco: la estandarización de formularios va como proyecto paralelo. Falta elegir entre 3 opciones: migrar todo como está, estandarizar todo ahora o híbrido (lo actual sigue igual y las altas nuevas usan formularios estándar).",
+      "resumen": "No es bloqueante para la migración, pero hay 532 formularios en B2C contra 13 en B2B, y desde la ola 1 las altas nuevas se hacen en DMS. Después de migrar, Mobile tiene que apuntar al contrato de DMS en lugar del de Integra. Relevamiento del 15/12 sobre 3.475 contratos B2C de los últimos 3 o 4 meses: 6 formularios cubren el 95,9 % (solo el 191 «Escaneo envío + POD» tiene el 80,7 %). Ninguno equivale a un formulario B2B; la propuesta es resolverlos con 4 formularios estándar nuevos para B2C, a revisar con el equipo.",
+      "acuerdo": "Con Francisco De Marco: la estandarización de formularios va como proyecto paralelo. Falta elegir entre 3 opciones: migrar todo como está, estandarizar todo ahora o híbrido (lo actual sigue igual y las altas nuevas usan formularios estándar). Definido el 15/12: escanear el DNI o Mi Argentina (uno u otro) completa el POD, la constancia digital con el domicilio y los datos de quien recibe, y cuenta como un solo requisito; «permite agrupar» (una sola conformación para varios envíos al mismo domicilio) es una propiedad de la entrega.",
       "involucrados": ["FDM", "JS", "PS", "AC", "PM", "GC", "JF"],
-      "actualizado": "2026-12-14",
-      "actualizado_por": "JS",
+      "actualizado": "2026-12-15",
+      "actualizado_por": "PS",
       "pasos": [
         { "id": "mobile-conceptos", "que": "Compartir los conceptos adicionales existentes y necesarios para Integra", "quien": ["FDM"], "vence": "2026-12-30", "estado": "abierto" },
-        { "id": "mobile-analisis", "que": "Analizar la información ya recibida de Ariel Cabezas y Francisco De Marco", "quien": ["PS"], "vence": "", "estado": "abierto" },
-        { "id": "mobile-unificar", "que": "Cuando llegue la información de Ariel Cabezas y Francisco De Marco, reunirse con Gustavo Cepeda y Jonathan Faragure (y Francisco De Marco) para ver cómo unificar los formularios", "quien": ["PM", "PS"], "vence": "", "estado": "abierto" },
+        { "id": "mobile-analisis", "que": "Analizar la información recibida de Ariel Cabezas y Francisco De Marco: relevados los 6 formularios B2C que cubren el 95,9 % de los contratos", "quien": ["PS", "JS"], "vence": "", "estado": "hecho" },
+        { "id": "mobile-unificar", "que": "Revisar con Gustavo Cepeda y Jonathan Faragure (y Francisco De Marco) la propuesta de 4 formularios estándar para B2C", "quien": ["PM", "PS"], "vence": "", "estado": "abierto" },
         { "id": "mobile-modelo", "que": "Elegir el modelo de formularios: como está, todo estándar o híbrido", "quien": ["PM", "PS", "JF", "GC"], "vence": "", "estado": "abierto" },
         { "id": "mobile-relacion", "que": "Actualizar en Mobile la relación de cada formulario con el contrato de DMS después de migrar", "quien": [], "vence": "", "estado": "abierto" }
       ]
@@ -190,6 +190,17 @@
     }
   ],
   "reuniones": [
+    {
+      "fecha": "2026-12-15",
+      "titulo": "Relevamiento de formularios Mobile B2C",
+      "fuente": "Matriz de formularios Mobile (relevamiento de Pablo Sánchez y Jesica Sosa) y muestra de contratos B2C de los últimos 3 o 4 meses",
+      "por": "PS",
+      "cambios": [
+        { "frente": "mobile", "texto": "Hecho: relevados los 6 formularios B2C que cubren el 95,9 % de 3.475 contratos (191, 6, 83, 80, 407 y FLEX); ninguno equivale a un formulario B2B." },
+        { "frente": "mobile", "texto": "Definido: escanear el DNI o Mi Argentina completa el POD y es un solo requisito; «permite agrupar» es una propiedad de la entrega." },
+        { "frente": "mobile", "texto": "Propuesta: 4 formularios estándar nuevos para B2C. El paso de reunión con Gustavo Cepeda y Jonathan Faragure pasa a revisar esa propuesta." }
+      ]
+    },
     {
       "fecha": "2026-12-14",
       "titulo": "Planeamiento migración DMS - Olas 1 y 2 (reunión del 10/12)",
