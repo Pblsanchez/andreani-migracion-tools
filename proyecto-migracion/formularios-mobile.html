@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Formularios Mobile B2C · Relevamiento y propuesta · Proyecto Migración Integra → DMS</title>
+<meta name="description" content="Relevamiento de los formularios Mobile B2C que cubren el 95,9 % de los contratos y propuesta de 4 formularios estándar para DMS">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../portal.css?v=2.2">
+<style>
+/* Formularios Mobile B2C v0.1 (T-036, frente «Formulario Mobile») · sobre portal.css · paleta D-045:
+   rojo = marca, azul = info, verde = propuesta/cubierto (success), gris = resto. */
+:root { --c-green-600: #1f8a5b; }
+.fm-intro { font-size: 18px; line-height: 28px; color: var(--c-color-text-strong); max-width: 860px; background: var(--c-color-surface); border-left: 3px solid var(--c-color-border-primary); border-radius: var(--c-border-radius-small); padding: var(--c-spacing-4) var(--c-spacing-5); box-shadow: var(--shadow-bottom-regular); }
+.fm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--c-spacing-4); margin-top: var(--c-spacing-5); }
+.fm-kpi { background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-4) var(--c-spacing-5); border-top: 3px solid var(--c-gray-400); }
+.fm-kpi strong { display: block; font-family: var(--c-font-family-headline); font-size: 40px; line-height: 44px; font-weight: 500; color: var(--c-color-text-strong); }
+.fm-kpi span { font-size: 14px; line-height: 20px; }
+.fm-kpi.info { border-top-color: var(--c-color-border-info); }
+.fm-kpi.ok { border-top-color: var(--c-green-600); }
+.fm-kpi.marca { border-top-color: var(--c-color-border-primary); }
+.fm-caja { background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-5); }
+.fm-barras { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--c-spacing-3); }
+.fm-barras li { display: grid; grid-template-columns: minmax(150px, 260px) 1fr 120px; gap: var(--c-spacing-3); align-items: center; font-size: 14px; line-height: 20px; color: var(--c-color-text-strong); }
+.fm-barras b { font-weight: 500; }
+.fm-barras small { display: block; font-size: 12px; color: var(--c-color-text); }
+.fm-pista { background: var(--c-color-surface-neutral); border-radius: 99px; height: 14px; overflow: hidden; }
+.fm-pista i { display: block; height: 100%; border-radius: 99px; background: var(--c-color-border-info); min-width: 4px; }
+.fm-barras li.resto .fm-pista i { background: var(--c-gray-400); }
+.fm-num { text-align: right; white-space: nowrap; }
+.fm-num small { text-align: right; }
+.fm-nota { font-size: 14px; line-height: 20px; margin-top: var(--c-spacing-4); }
+.fm-tabla-caja { overflow-x: auto; background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); }
+.fm-tabla { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.fm-tabla th { text-align: left; font-weight: 500; color: var(--c-color-text-strong); background: var(--c-color-surface-hover); padding: var(--c-spacing-3) var(--c-spacing-4); border-bottom: 1px solid var(--c-color-border-subtle); vertical-align: bottom; }
+.fm-tabla td { padding: var(--c-spacing-3) var(--c-spacing-4); border-bottom: 1px solid var(--c-color-surface-neutral); color: var(--c-color-text-strong); vertical-align: middle; }
+.fm-tabla tr:last-child td { border-bottom: 0; }
+.fm-tabla td.c, .fm-tabla th.c { text-align: center; }
+.fm-si { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 24px; padding: 0 8px; border-radius: 99px; background: var(--c-color-surface-info-subtle); color: var(--c-color-text-info-strong); font-weight: 500; font-size: 12px; }
+.fm-no { color: var(--c-color-text); font-size: 12px; }
+.fm-prop { display: inline-block; font-weight: 500; color: var(--c-color-text-success-strong); background: var(--c-color-surface-success-subtle); border-radius: 99px; padding: 2px 10px; font-size: 12px; white-space: nowrap; }
+.fm-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--c-spacing-4); }
+.fm-card { height: 100%; background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-5); display: grid; gap: var(--c-spacing-3); align-content: start; border-top: 3px solid var(--c-green-600); }
+.fm-card-top { display: flex; justify-content: space-between; gap: var(--c-spacing-3); align-items: baseline; }
+.fm-card h3 { font-size: 20px; line-height: 24px; font-weight: 500; }
+.fm-card .fm-cod { font-family: var(--c-font-family-headline); font-weight: 500; color: var(--c-color-text-primary); font-size: 14px; }
+.fm-card p { font-size: 14px; line-height: 20px; }
+.fm-card ul { margin: 0; padding-left: var(--c-spacing-5); font-size: 14px; line-height: 20px; color: var(--c-color-text-strong); display: grid; gap: 2px; }
+.fm-card ul li::before { content: none; }
+.fm-card ul li { display: list-item; list-style: disc; }
+.fm-pie { display: flex; flex-wrap: wrap; gap: var(--c-spacing-2) var(--c-spacing-4); justify-content: space-between; font-size: 12px; line-height: 16px; border-top: 1px solid var(--c-color-surface-neutral); padding-top: var(--c-spacing-3); }
+.fm-pie strong { font-size: 14px; color: var(--c-color-text-strong); font-weight: 500; }
+.fm-defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--c-spacing-4); }
+.fm-def { background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-5); border-left: 3px solid var(--c-color-border-info); }
+.fm-def h3 { font-size: 18px; line-height: 24px; font-weight: 500; margin-bottom: var(--c-spacing-2); }
+.fm-def p { font-size: 14px; line-height: 20px; }
+.fm-pend { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--c-spacing-2); }
+.fm-pend li { background: var(--c-color-surface); border-radius: var(--c-border-radius-small); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-3) var(--c-spacing-4); font-size: 14px; line-height: 20px; color: var(--c-color-text-strong); }
+.fm-pend li small { display: block; font-size: 12px; color: var(--c-color-text); }
+.fm-volver { display: inline-flex; margin-top: var(--c-spacing-4); font-weight: 500; }
+@media (max-width: 1023px) { .fm-cards { grid-template-columns: 1fr; } }
+@media (max-width: 599px) {
+  .fm-barras li { grid-template-columns: 1fr 90px; }
+  .fm-barras li .fm-pista { grid-column: 1 / -1; grid-row: 2; }
+}
+@media print {
+  .header nav, .skip-link, .hero-deco { display: none !important; }
+  .header { position: static; }
+  .hero { background: #fff; color: var(--c-gray-800); }
+  .hero h1 { color: var(--c-gray-900); }
+  .fm-kpi, .fm-caja, .fm-tabla-caja, .fm-card, .fm-def, .fm-pend li, .fm-intro { box-shadow: none; border: 1px solid var(--c-gray-200); }
+  .fm-card, .fm-def, .fm-tabla tr { break-inside: avoid; }
+  .hero .anim { animation: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#fm-main">Saltar al contenido</a>
+
+<header class="header">
+  <div class="header-in">
+    <a class="logo" href="../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
+    <span class="ruta"><a href="../">Portal de soluciones</a> / <a href="./">Proyecto Migración Integra → DMS</a> / <strong>Formularios Mobile B2C</strong></span>
+    <nav aria-label="Secciones">
+      <a href="#fm-peso">Peso</a><a href="#fm-matriz">Qué piden</a><a href="#fm-propuesta">Propuesta</a><a href="#fm-pendientes">Pendientes</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="fm-titulo">
+  <svg class="hero-deco" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+    <circle cx="300" cy="300" r="280"/><circle cx="300" cy="300" r="210"/><circle cx="300" cy="300" r="140"/>
+    <circle class="r" cx="300" cy="300" r="175"/>
+    <g class="g"><circle class="p" cx="300" cy="20" r="7"/><circle class="p" cx="510" cy="300" r="5"/><circle class="p" cx="160" cy="300" r="4"/></g>
+  </svg>
+  <div class="hero-in">
+    <span class="eyebrow anim">Frente «Formulario Mobile» · Relevamiento del 15/12/2026</span>
+    <h1 id="fm-titulo" class="anim">Formularios Mobile B2C: <em>con 4 cubrimos el 95,9 %.</em></h1>
+    <p class="hero-bajada anim">Qué piden hoy los formularios de Integra que usan casi todos los contratos B2C, y cómo se podrían resolver en DMS con 4 formularios estándar.</p>
+  </div>
+</section>
+
+<main id="fm-main" tabindex="-1">
+
+  <section id="fm-resumen" aria-labelledby="fm-resumen-t">
+    <div class="sec-head"><span class="eyebrow">01 · Resumen</span><h2 id="fm-resumen-t">Lo que encontramos</h2></div>
+    <p class="fm-intro">En B2C hay 532 formularios contra 13 en B2B, pero el uso está muy concentrado: en una muestra de los últimos 3 o 4 meses, <strong>6 formularios cubren el 95,9 % de los contratos</strong> y uno solo, el 191 «Escaneo envío + POD», tiene el 80,7 %. Ninguno de los 6 equivale a un formulario B2B de DMS, así que la propuesta es resolverlos con <strong>4 formularios estándar nuevos</strong>. Es una propuesta para revisar con el equipo, todavía no está validada.</p>
+    <div class="fm-kpis" aria-label="Cifras principales">
+      <div class="fm-kpi info"><strong>3.475</strong><span>contratos B2C en la muestra (63 formularios distintos)</span></div>
+      <div class="fm-kpi info"><strong>6</strong><span>formularios cubren el 95,9 % de los contratos</span></div>
+      <div class="fm-kpi marca"><strong>80,7 %</strong><span>usa un solo formulario: 191 «Escaneo envío + POD»</span></div>
+      <div class="fm-kpi ok"><strong>4</strong><span>formularios estándar propuestos para DMS</span></div>
+    </div>
+  </section>
+
+  <section id="fm-peso" aria-labelledby="fm-peso-t">
+    <div class="sec-head"><span class="eyebrow">02 · Peso de cada formulario</span><h2 id="fm-peso-t">Cuántos contratos usa cada uno</h2>
+      <p>Sobre 3.475 contratos B2C. Los otros 57 formularios suman 141 contratos y quedan para analizar después.</p></div>
+    <div class="fm-caja">
+      <ul class="fm-barras">
+        <li><span><b>191 · Escaneo envío + POD</b><small>Propuesta B2C-A</small></span><span class="fm-pista" aria-hidden="true"><i style="width:80.7%"></i></span><span class="fm-num">2.805<small>80,7 %</small></span></li>
+        <li><span><b>6 · Conformación remota</b><small>Propuesta B2C-C</small></span><span class="fm-pista" aria-hidden="true"><i style="width:6.0%"></i></span><span class="fm-num">208<small>6,0 % · acum. 86,7 %</small></span></li>
+        <li><span><b>83 · Financiero</b><small>Propuesta B2C-B</small></span><span class="fm-pista" aria-hidden="true"><i style="width:5.3%"></i></span><span class="fm-num">185<small>5,3 % · acum. 92,0 %</small></span></li>
+        <li><span><b>80 · Carta documento</b><small>Propuesta B2C-B</small></span><span class="fm-pista" aria-hidden="true"><i style="width:2.0%"></i></span><span class="fm-num">71<small>2,0 % · acum. 94,1 %</small></span></li>
+        <li><span><b>407 · Financiero scan</b><small>Propuesta B2C-B</small></span><span class="fm-pista" aria-hidden="true"><i style="width:1.2%"></i></span><span class="fm-num">40<small>1,2 % · acum. 95,2 %</small></span></li>
+        <li><span><b>431 · FLEX</b><small>Propuesta B2C-D</small></span><span class="fm-pista" aria-hidden="true"><i style="width:0.7%"></i></span><span class="fm-num">25<small>0,7 % · acum. 95,9 %</small></span></li>
+        <li class="resto"><span><b>Otros 57 formularios</b><small>A analizar</small></span><span class="fm-pista" aria-hidden="true"><i style="width:4.1%"></i></span><span class="fm-num">141<small>4,1 %</small></span></li>
+      </ul>
+      <p class="fm-nota">Fuente: base de contratos B2C con su formulario de los últimos 3 o 4 meses (relevamiento de Pablo Sánchez y Jesica Sosa).</p>
+    </div>
+  </section>
+
+  <section id="fm-matriz" aria-labelledby="fm-matriz-t">
+    <div class="sec-head"><span class="eyebrow">03 · Qué piden</span><h2 id="fm-matriz-t">Lo que pide hoy cada formulario al entregar</h2>
+      <p>Traducido a los requisitos de la matriz única de formularios (B2B + B2C).</p></div>
+    <div class="fm-tabla-caja">
+      <table class="fm-tabla">
+        <caption class="sr">Requisitos de los 6 formularios B2C principales</caption>
+        <thead><tr>
+          <th scope="col">Formulario (Integra)</th>
+          <th scope="col" class="c">Identificar a quien recibe (DNI o Mi Argentina) → POD</th>
+          <th scope="col" class="c">Firma en la documentación</th>
+          <th scope="col" class="c">Foto del sello en la documentación</th>
+          <th scope="col" class="c">Aplicación FLEX</th>
+          <th scope="col" class="c">Permite agrupar</th>
+          <th scope="col">Va a</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">191 · Escaneo envío + POD</th><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-si">Sí</span></td><td><span class="fm-prop">B2C-A</span></td></tr>
+          <tr><th scope="row">6 · Conformación remota</th><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-si">Sí</span></td><td><span class="fm-prop">B2C-C</span></td></tr>
+          <tr><th scope="row">83 · Financiero</th><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-si">Sí</span></td><td><span class="fm-prop">B2C-B</span></td></tr>
+          <tr><th scope="row">80 · Carta documento</th><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-si">Sí</span></td><td><span class="fm-prop">B2C-B</span></td></tr>
+          <tr><th scope="row">407 · Financiero scan</th><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-si">Sí</span></td><td><span class="fm-prop">B2C-B</span></td></tr>
+          <tr><th scope="row">431 · FLEX</th><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-no">—</span></td><td class="c"><span class="fm-si">Sí</span></td><td class="c"><span class="fm-no">No</span></td><td><span class="fm-prop">B2C-D</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fm-nota">El 83, el 80 y el 407 piden exactamente lo mismo; el 191 es igual pero sin la foto del sello. «Foto del DNI» y «Palabra clave» se relevaron, pero no las usa ninguno de estos 6.</p>
+  </section>
+
+  <section id="fm-propuesta" aria-labelledby="fm-propuesta-t">
+    <div class="sec-head"><span class="eyebrow">04 · Propuesta</span><h2 id="fm-propuesta-t">4 formularios estándar para B2C en DMS</h2>
+      <p>Propuesta para revisar con Gustavo Cepeda, Jonathan Faragure y Francisco De Marco. Entre los 4 cubren 3.334 contratos (95,9 %).</p></div>
+    <ul class="fm-cards">
+      <li><article class="fm-card" aria-labelledby="fm-a">
+        <div class="fm-card-top"><h3 id="fm-a">Identificación con POD y firma</h3><span class="fm-cod">B2C-A</span></div>
+        <ul><li>Identificar a quien recibe escaneando el DNI o Mi Argentina (completa el POD)</li><li>Firma en la documentación</li></ul>
+        <div class="fm-pie"><span>Reemplaza a 191 · Permite agrupar</span><strong>2.805 contratos · 80,7 %</strong></div>
+      </article></li>
+      <li><article class="fm-card" aria-labelledby="fm-b">
+        <div class="fm-card-top"><h3 id="fm-b">Identificación con POD, firma y sello</h3><span class="fm-cod">B2C-B</span></div>
+        <ul><li>Lo mismo que B2C-A</li><li>Más la foto del sello en la documentación</li></ul>
+        <div class="fm-pie"><span>Reemplaza a 83, 80 y 407 · Permite agrupar</span><strong>296 contratos · 8,5 %</strong></div>
+      </article></li>
+      <li><article class="fm-card" aria-labelledby="fm-c">
+        <div class="fm-card-top"><h3 id="fm-c">Conformación remota</h3><span class="fm-cod">B2C-C</span></div>
+        <ul><li>Firma en la documentación</li></ul>
+        <div class="fm-pie"><span>Reemplaza a 6 · Permite agrupar</span><strong>208 contratos · 6,0 %</strong></div>
+      </article></li>
+      <li><article class="fm-card" aria-labelledby="fm-d">
+        <div class="fm-card-top"><h3 id="fm-d">Aplicación FLEX</h3><span class="fm-cod">B2C-D</span></div>
+        <ul><li>Se conforma con la aplicación FLEX</li></ul>
+        <div class="fm-pie"><span>Reemplaza a 431 · No agrupa</span><strong>25 contratos · 0,7 %</strong></div>
+      </article></li>
+    </ul>
+    <p class="fm-nota"><strong>¿Por qué no se usa un formulario B2B?</strong> Todos los B2C firman sobre la documentación y ninguno pide foto del remito. El B2B más cercano, el 10 (DNI, firma en la documentación y foto del remito), sí la pide.</p>
+  </section>
+
+  <section id="fm-definiciones" aria-labelledby="fm-definiciones-t">
+    <div class="sec-head"><span class="eyebrow">05 · Definiciones</span><h2 id="fm-definiciones-t">Cómo leer los requisitos</h2></div>
+    <div class="fm-defs">
+      <div class="fm-def"><h3>POD</h3><p>Proof of Delivery: la constancia digital de la entrega. Guarda el domicilio de entrega y los datos de quien recibe (nombre, apellido y DNI); a veces también la firma.</p></div>
+      <div class="fm-def"><h3>DNI o Mi Argentina</h3><p>El transportista escanea uno de los dos y con esos datos se completa el POD. Es uno u otro: si no tiene Mi Argentina, se escanea el DNI; si no tiene el DNI a mano, Mi Argentina. Por eso cuenta como un solo requisito.</p></div>
+      <div class="fm-def"><h3>Permite agrupar</h3><p>Si el distribuidor tiene más de un envío para el mismo domicilio, una sola conformación valida la entrega de todos. Es una propiedad de la entrega, no algo que se le pide a quien recibe.</p></div>
+    </div>
+  </section>
+
+  <section id="fm-pendientes" aria-labelledby="fm-pendientes-t">
+    <div class="sec-head"><span class="eyebrow">06 · Lo que falta</span><h2 id="fm-pendientes-t">Próximos pasos</h2></div>
+    <ul class="fm-pend">
+      <li>Revisar la propuesta de 4 formularios con Gustavo Cepeda, Jonathan Faragure y Francisco De Marco<small>Pablo Marenco y Pablo Sánchez</small></li>
+      <li>Confirmar con DMS si los formularios B2B ya llevan POD por defecto<small>En Integra hay plantillas B2B «sin POD»</small></li>
+      <li>Elegir el modelo de formularios: como está, todo estándar o híbrido<small>Pablo Marenco, Pablo Sánchez, Jonathan Faragure y Gustavo Cepeda</small></li>
+      <li>Analizar los otros 57 formularios (141 contratos, 4,1 %)<small>Sin responsable asignado</small></li>
+    </ul>
+    <a class="fm-volver" href="./#f-mobile">← Volver al frente «Formulario Mobile» del tablero</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>Andreani · Proyecto Migración Integra → DMS · Formularios Mobile B2C v0.1 · actualizado el 15/12/2026</span>
+    <span>Fuentes: matriz de formularios Mobile (relevamiento de Pablo Sánchez y Jesica Sosa) y base de contratos B2C de los últimos 3 o 4 meses.</span>
+  </div>
+</footer>
+</body>
+</html>
