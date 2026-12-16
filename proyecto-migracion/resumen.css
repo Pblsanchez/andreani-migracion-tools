@@ -1,0 +1,17 @@
+/* Cabecera compacta para las páginas resumen del Tablero (T-036, 16/12).
+   Se carga después de portal.css. La cabecera grande del Portal y del Tablero queda igual;
+   en los resúmenes lo que importa es la información, así que la cabecera ocupa menos pantalla. */
+.hero.hero-resumen .hero-in { padding: var(--c-spacing-5) var(--c-spacing-5) var(--c-spacing-5); gap: var(--c-spacing-2); }
+.hero.hero-resumen .eyebrow { font-size: 12px; line-height: 16px; letter-spacing: 1px; }
+.hero.hero-resumen h1 { font-size: 32px; line-height: 38px; max-width: 960px; }
+.hero.hero-resumen .hero-bajada { font-size: 16px; line-height: 24px; max-width: 860px; }
+.hero.hero-resumen .hero-deco { display: none; }
+.hero.hero-resumen ~ main { padding-top: var(--c-spacing-6); gap: var(--c-spacing-7); }
+@media (max-width: 1023px) {
+  .hero.hero-resumen h1 { font-size: 26px; line-height: 32px; }
+}
+@media (max-width: 599px) {
+  .hero.hero-resumen .hero-in { padding: var(--c-spacing-4); }
+  .hero.hero-resumen h1 { font-size: 22px; line-height: 28px; }
+  .hero.hero-resumen .hero-bajada { font-size: 14px; line-height: 20px; }
+}
