@@ -104,15 +104,17 @@
       "nombre": "Eventos y notificaciones",
       "tipo": "migracion",
       "estado": "en-curso",
-      "resumen": "Equivalencias de eventos identificadas entre Integra y DMS para poder enviar notificaciones. Están todos los equivalentes salvo gestión telefónica: DMS todavía no tiene ese módulo (en análisis, sin fecha, se habla de 2027). No afecta la ola 1, poco la ola 2 y frena la ola de financiero.",
+      "resumen": "Equivalencias de eventos entre Integra y DMS para poder enviar notificaciones. Relevamiento de Luis Brites (16/12) sobre 73 eventos de Integra: 34 tienen el mismo nombre en DMS, 20 tienen una posible equivalencia con otro nombre (falta validarlas con Sergio Becerra; en 16 el evento de DMS junta varios eventos de Integra) y 19 no tienen equivalencia clara: 3 de gestión telefónica y 16 de otros temas (rendición y cobranza, destrucción y marcas, motivos de no entrega, documentación y otros). El módulo de gestión telefónica no está en DMS (desarrollo futuro, se habla de 2027): no afecta la ola 1, poco la ola 2 y frena la ola de financiero.",
       "acuerdo": "Luis Brites releva los eventos con y sin equivalencia y coordina con Sergio Becerra.",
       "involucrados": ["LB", "SB", "JS", "PS", "PM", "ALA"],
-      "actualizado": "2026-12-14",
-      "actualizado_por": "JS",
+      "actualizado": "2026-12-16",
+      "actualizado_por": "PS",
+      "enlace": { "texto": "Ver las equivalencias de eventos Integra → DMS", "url": "https://pblsanchez.github.io/andreani-migracion-tools/proyecto-migracion/eventos-notificaciones.html" },
       "pasos": [
         { "id": "eventos-desc", "que": "Aclarar las descripciones de eventos poco claras", "quien": ["LB"], "vence": "2026-12-21", "estado": "abierto" },
         { "id": "eventos-faltantes", "que": "Validar en DMS la asignación a caja, que según Sergio Becerra ya funciona", "quien": ["LB"], "vence": "", "estado": "abierto" },
-        { "id": "eventos-validar", "que": "Validar el resultado con Sergio Becerra", "quien": ["LB", "SB"], "vence": "", "estado": "abierto" },
+        { "id": "eventos-validar", "que": "Validar con Sergio Becerra las 20 posibles equivalencias", "quien": ["LB", "SB"], "vence": "", "estado": "abierto" },
+        { "id": "eventos-olas", "que": "Confirmar a qué ola afecta cada grupo de los 19 eventos sin equivalencia y si se unifican los servicios «Trazas» y «Trazas DMS» (consultado a Luis Brites)", "quien": ["LB"], "vence": "", "estado": "abierto" },
         { "id": "eventos-piloto", "que": "Sumar el contrato del piloto a las notificaciones y seguir la traza", "quien": ["LB"], "vence": "", "estado": "abierto" },
         { "id": "eventos-telefonica", "que": "Revisar en la mesa de gobierno el módulo de gestión telefónica como bloqueante para la ola de financiero", "quien": ["ALA", "PM"], "vence": "", "estado": "abierto" }
       ]
@@ -199,14 +201,15 @@
   "reuniones": [
     {
       "fecha": "2026-12-16",
-      "titulo": "Análisis de ciclos de vida B2C",
-      "fuente": "Ticket 684687: ciclos de vida B2C vigentes de los contratos con envíos en 2026 (hoja «resumen»)",
+      "titulo": "Análisis de ciclos de vida B2C y equivalencias de eventos",
+      "fuente": "Ticket 684687 (hoja «resumen») y equivalencias de eventos Integra ↔ DMS de Luis Brites",
       "por": "PS",
       "cambios": [
         { "frente": "est-ciclos", "texto": "Hecho: de 235 combinaciones en Integra a 3 ciclos estándar; 5.964 contratos (89,3 %) ya están y 714 pasan si aceptan el sugerido (334 reciben más servicio, 269 a conversar, 107 a revisar por gestión telefónica, 4 otros)." },
         { "frente": "est-ciclos", "texto": "2 pasos nuevos: validar la propuesta con el negocio y revisar la gestión telefónica de los 107 contratos que se sugiere estandarizar." },
         { "frente": "ciclos", "texto": "Se suma el link al análisis de ciclos de vida B2C." },
-        { "frente": "est-ciclos", "texto": "Pasa a en curso. La revisión de gestión telefónica queda a cargo de Esteban Bocco (owner de DMS) y Sergio Becerra (líder del desarrollo)." }
+        { "frente": "est-ciclos", "texto": "Pasa a en curso. La revisión de gestión telefónica queda a cargo de Esteban Bocco (owner de DMS) y Sergio Becerra (líder del desarrollo)." },
+        { "frente": "eventos", "texto": "Relevamiento de Luis Brites: de 73 eventos de Integra, 34 con el mismo nombre en DMS, 20 con posible equivalencia (a validar con Sergio Becerra) y 19 sin equivalencia clara, no solo gestión telefónica. Se suma el link y un paso para confirmar olas y servicios con Luis Brites." }
       ]
     },
     {
