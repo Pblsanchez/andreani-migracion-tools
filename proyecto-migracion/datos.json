@@ -3,7 +3,7 @@
   "proyecto": {
     "nombre": "Migración Integra → DMS",
     "bajada": "Seguimiento de los frentes del proyecto: qué se logró, qué está en curso, qué sigue y quién lo tiene.",
-    "actualizado": "2026-12-15",
+    "actualizado": "2026-12-16",
     "estado_general": "De los 8 frentes de la migración, 1 está finalizado y 7 en curso. Se sumó el frente Migración masiva de contratos y Ciclos de vida volvió a en curso para controlar casos de lo migrado. La reunión del 10/12 repasó los temas para el piloto y las 2 primeras olas: PyME y Encomienda Corporativa. La ola de financiero es la última (se habló de octubre/noviembre 2027). Los próximos pasos con fecha vencen desde la semana del 21/12: equivalencias de eventos, espejo de FC del piloto, estrategia del relevamiento comercial y reunión de seguimiento del piloto el 29/12.",
     "fuentes": "Presentación de seguimiento del 09/12 (Jesica Sosa), tareas del Planner «Proyecto Migración DMS» (exportado el 10/12) y transcripciones de las reuniones «Migración DMS-Temas pendientes» del 09/12 y «Planeamiento migración DMS - Olas 1 y 2» del 10/12."
   },
@@ -92,8 +92,9 @@
       "resumen": "Se migran todos los ciclos de vida de Integra a DMS. Falta controlar algunos casos de lo migrado. De unos 230 ciclos de Integra quedan 90 en DMS, porque DMS separa eventos, SLA y condición de entrega.",
       "acuerdo": "Revisado el 19/11 con Sergio Becerra y Huerta: replicar todos los ciclos. La racionalización sigue como estandarización en paralelo.",
       "involucrados": ["JS", "PS", "PM", "SB"],
-      "actualizado": "2026-12-14",
-      "actualizado_por": "JS",
+      "actualizado": "2026-12-16",
+      "actualizado_por": "PS",
+      "enlace": { "texto": "Ver el análisis de ciclos de vida B2C", "url": "https://pblsanchez.github.io/andreani-migracion-tools/proyecto-migracion/ciclos-vida.html" },
       "pasos": [
         { "id": "ciclos-control", "que": "Controlar algunos casos de lo migrado", "quien": [], "vence": "", "estado": "abierto" }
       ]
@@ -155,12 +156,17 @@
       "nombre": "Estandarización de ciclos de vida",
       "tipo": "estandarizacion",
       "estado": "pendiente",
-      "resumen": "Analizar los ciclos según cliente y servicio, alinearlos con modelos estándar y reducir configuraciones particulares. 3 ciclos estándar (visita-visita, visita-visita-custodia 7 días y similares) cubren aprox. el 90% de los contratos. La estandarización se va a ofrecer en el relevamiento comercial.",
-      "acuerdo": "No condiciona la migración.",
-      "involucrados": ["PM"],
-      "actualizado": "2026-12-14",
-      "actualizado_por": "JS",
-      "pasos": []
+      "resumen": "Analizar los ciclos según cliente y servicio, alinearlos con modelos estándar y reducir configuraciones particulares. Análisis del 16/12 sobre 6.678 contratos B2C con envíos en 2026: hoy usan 88 ciclos distintos, y 5.964 (89,3 %) ya tienen uno de los 3 ciclos estándar propuestos (2 visitas + custodia de 7 días + devolución, custodia de 7 días en sucursal + devolución y 2 visitas + devolución). Cambiarían 714 contratos (10,7 %): en 463 solo cambian los días de custodia y 107 tienen gestión telefónica. La estandarización se va a ofrecer en el relevamiento comercial.",
+      "acuerdo": "No condiciona la migración. Los 3 ciclos son una propuesta del equipo de proyecto: el negocio todavía no la validó. Los 63 contratos sin ciclo cargado quedan fuera del análisis.",
+      "involucrados": ["PM", "PS", "JS"],
+      "actualizado": "2026-12-16",
+      "actualizado_por": "PS",
+      "enlace": { "texto": "Ver el análisis y la propuesta de 3 ciclos", "url": "https://pblsanchez.github.io/andreani-migracion-tools/proyecto-migracion/ciclos-vida.html" },
+      "pasos": [
+        { "id": "est-ciclos-analisis", "que": "Analizar los ciclos de vida B2C vigentes (ticket 684687) y proponer ciclos estándar", "quien": ["PS", "JS"], "vence": "", "estado": "hecho" },
+        { "id": "est-ciclos-validar", "que": "Validar con el negocio la propuesta de 3 ciclos estándar", "quien": ["PM"], "vence": "", "estado": "abierto" },
+        { "id": "est-ciclos-telefonica", "que": "Definir qué pasa con los 107 contratos con gestión telefónica (DMS todavía no tiene el módulo)", "quien": [], "vence": "", "estado": "abierto" }
+      ]
     },
     {
       "id": "est-adicionales",
@@ -191,6 +197,17 @@
     }
   ],
   "reuniones": [
+    {
+      "fecha": "2026-12-16",
+      "titulo": "Análisis de ciclos de vida B2C",
+      "fuente": "Ticket 684687: ciclos de vida B2C vigentes de los contratos con envíos en 2026 (hoja «resumen»)",
+      "por": "PS",
+      "cambios": [
+        { "frente": "est-ciclos", "texto": "Hecho: 88 ciclos distintos en 6.678 contratos; 5.964 (89,3 %) ya tienen uno de los 3 ciclos estándar propuestos. Cambiarían 714." },
+        { "frente": "est-ciclos", "texto": "2 pasos nuevos: validar la propuesta con el negocio y definir los 107 contratos con gestión telefónica." },
+        { "frente": "ciclos", "texto": "Se suma el link al análisis de ciclos de vida B2C." }
+      ]
+    },
     {
       "fecha": "2026-12-15",
       "titulo": "Relevamiento de formularios Mobile B2C",
