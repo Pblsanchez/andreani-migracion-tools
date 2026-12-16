@@ -89,7 +89,7 @@
       "nombre": "Ciclos de vida",
       "tipo": "migracion",
       "estado": "en-curso",
-      "resumen": "Se migran todos los ciclos de vida de Integra a DMS. Falta controlar algunos casos de lo migrado. De unos 230 ciclos de Integra quedan 90 en DMS, porque DMS separa eventos, SLA y condición de entrega.",
+      "resumen": "Se migran todos los ciclos de vida de Integra a DMS. Falta controlar algunos casos de lo migrado. Según el análisis del 16/12 (ticket 684687), las 235 combinaciones de códigos de Integra quedan en 88 ciclos en DMS, porque DMS separa eventos, SLA y condición de entrega.",
       "acuerdo": "Revisado el 19/11 con Sergio Becerra y Huerta: replicar todos los ciclos. La racionalización sigue como estandarización en paralelo.",
       "involucrados": ["JS", "PS", "PM", "SB"],
       "actualizado": "2026-12-16",
@@ -112,7 +112,7 @@
       "enlace": { "texto": "Ver las equivalencias de eventos Integra → DMS", "url": "https://pblsanchez.github.io/andreani-migracion-tools/proyecto-migracion/eventos-notificaciones.html" },
       "pasos": [
         { "id": "eventos-desc", "que": "Aclarar las descripciones de eventos poco claras", "quien": ["LB"], "vence": "2026-12-21", "estado": "abierto" },
-        { "id": "eventos-faltantes", "que": "Validar en DMS la asignación a caja, que según Sergio Becerra ya funciona", "quien": ["LB"], "vence": "", "estado": "abierto" },
+        { "id": "eventos-faltantes", "que": "Validar en DMS la asignación a caja: figura con el mismo nombre en «Trazas DMS» en el relevamiento del 16/12", "quien": ["LB"], "vence": "", "estado": "hecho" },
         { "id": "eventos-validar", "que": "Validar con Sergio Becerra las 20 posibles equivalencias", "quien": ["LB", "SB"], "vence": "", "estado": "abierto" },
         { "id": "eventos-olas", "que": "Identificar en qué ola tiene más o menos presencia cada evento de las notificaciones", "quien": ["LB"], "vence": "", "estado": "abierto" },
         { "id": "eventos-servicios", "que": "Validar la hipótesis de Luis Brites: «Trazas» puede ser de los dos sistemas (Integra y DMS) y «Trazas DMS» es solo de DMS", "quien": ["SB"], "vence": "", "estado": "abierto" },
@@ -144,10 +144,10 @@
       "nombre": "Relevamiento comercial",
       "tipo": "migracion",
       "estado": "en-curso",
-      "resumen": "Formato avanzado: contratos a migrar, ciclos de vida, condición de entrega, integración, novedades, notificaciones, etiqueta y formulario Mobile.",
+      "resumen": "Formato avanzado: contratos a migrar, ciclos de vida, condición de entrega, integración, novedades, notificaciones, etiqueta y formulario Mobile. En el relevamiento se van a ofrecer los 3 ciclos estándar propuestos (ver Estandarización de ciclos de vida).",
       "acuerdo": "Falta definir la estrategia de presentación a la Dirección Comercial.",
       "involucrados": ["JS", "PS", "PM", "EB"],
-      "actualizado": "2026-12-09",
+      "actualizado": "2026-12-16",
       "actualizado_por": "PS",
       "enlace": { "texto": "Ver el relevamiento", "url": "https://pblsanchez.github.io/relevamiento-migracion-dms/" },
       "pasos": [
@@ -190,12 +190,13 @@
       "id": "est-mobile",
       "nombre": "Estandarización del formulario Mobile",
       "tipo": "estandarizacion",
-      "estado": "pendiente",
-      "resumen": "Estandarizar la configuración según conceptos facturables y modalidades de entrega, con el equipo de Francisco De Marco.",
-      "acuerdo": "No condiciona la migración.",
-      "involucrados": ["FDM"],
-      "actualizado": "2026-12-09",
+      "estado": "en-curso",
+      "resumen": "Estandarizar la configuración según conceptos facturables y modalidades de entrega, con el equipo de Francisco De Marco. Hay una propuesta del 15/12: resolver los 6 formularios B2C que cubren el 95,9 % de los contratos con 4 formularios estándar nuevos (ver Formulario Mobile).",
+      "acuerdo": "No condiciona la migración. La propuesta es del equipo de proyecto y falta revisarla con Gustavo Cepeda, Jonathan Faragure y Francisco De Marco.",
+      "involucrados": ["FDM", "PS", "JS"],
+      "actualizado": "2026-12-16",
       "actualizado_por": "PS",
+      "enlace": { "texto": "Ver el relevamiento y la propuesta de 4 formularios", "url": "https://pblsanchez.github.io/andreani-migracion-tools/proyecto-migracion/formularios-mobile.html" },
       "pasos": []
     }
   ],
@@ -211,7 +212,11 @@
         { "frente": "ciclos", "texto": "Se suma el link al análisis de ciclos de vida B2C." },
         { "frente": "est-ciclos", "texto": "Pasa a en curso. La revisión de gestión telefónica queda a cargo de Esteban Bocco y Sergio Becerra." },
         { "frente": "eventos", "texto": "Relevamiento de Luis Brites: de 73 eventos de Integra, 34 con el mismo nombre en DMS, 20 con posible equivalencia (a validar con Sergio Becerra) y 19 sin equivalencia clara, no solo gestión telefónica. Se suma el link y un paso para confirmar olas y servicios con Luis Brites." },
-        { "frente": "eventos", "texto": "Respuestas de Luis Brites: va a identificar en qué ola tiene más o menos presencia cada evento; sobre los servicios, la hipótesis es que «Trazas» puede ser de los dos sistemas y «Trazas DMS» solo de DMS. Paso nuevo: validarla con Sergio Becerra." }
+        { "frente": "eventos", "texto": "Respuestas de Luis Brites: va a identificar en qué ola tiene más o menos presencia cada evento; sobre los servicios, la hipótesis es que «Trazas» puede ser de los dos sistemas y «Trazas DMS» solo de DMS. Paso nuevo: validarla con Sergio Becerra." },
+        { "frente": "ciclos", "texto": "Puesta al día: 235 combinaciones de Integra quedan en 88 ciclos en DMS (antes decía unos 230 → 90)." },
+        { "frente": "eventos", "texto": "Hecho: la asignación a caja figura con el mismo nombre en «Trazas DMS»." },
+        { "frente": "est-mobile", "texto": "Pasa a en curso con la propuesta de 4 formularios estándar para B2C y el link al relevamiento." },
+        { "frente": "relevamiento", "texto": "Se suma que el relevamiento va a ofrecer los 3 ciclos estándar propuestos." }
       ]
     },
     {
