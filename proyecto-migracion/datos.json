@@ -168,7 +168,7 @@
       "pasos": [
         { "id": "est-ciclos-analisis", "que": "Analizar los ciclos de vida B2C vigentes (ticket 684687) y proponer ciclos estándar", "quien": ["PS", "JS"], "vence": "", "estado": "hecho" },
         { "id": "est-ciclos-validar", "que": "Validar con el negocio la propuesta de 3 ciclos estándar", "quien": ["PM"], "vence": "", "estado": "abierto" },
-        { "id": "est-ciclos-telefonica", "que": "Revisar qué pasa con la gestión telefónica de los 107 contratos que se sugiere estandarizar (el módulo es parte del desarrollo futuro de DMS; Esteban Bocco es el owner de DMS y Sergio Becerra lidera el desarrollo)", "quien": ["EB", "SB"], "vence": "", "estado": "abierto" }
+        { "id": "est-ciclos-telefonica", "que": "Revisar qué pasa con la gestión telefónica de los 107 contratos que se sugiere estandarizar (el módulo es parte del desarrollo futuro de DMS; con Esteban Bocco y Sergio Becerra)", "quien": ["EB", "SB"], "vence": "", "estado": "abierto" }
       ]
     },
     {
@@ -209,7 +209,7 @@
         { "frente": "est-ciclos", "texto": "Hecho: de 235 combinaciones en Integra a 3 ciclos estándar; 5.964 contratos (89,3 %) ya están y 714 pasan si aceptan el sugerido (334 reciben más servicio, 269 a conversar, 107 a revisar por gestión telefónica, 4 otros)." },
         { "frente": "est-ciclos", "texto": "2 pasos nuevos: validar la propuesta con el negocio y revisar la gestión telefónica de los 107 contratos que se sugiere estandarizar." },
         { "frente": "ciclos", "texto": "Se suma el link al análisis de ciclos de vida B2C." },
-        { "frente": "est-ciclos", "texto": "Pasa a en curso. La revisión de gestión telefónica queda a cargo de Esteban Bocco (owner de DMS) y Sergio Becerra (líder del desarrollo)." },
+        { "frente": "est-ciclos", "texto": "Pasa a en curso. La revisión de gestión telefónica queda a cargo de Esteban Bocco y Sergio Becerra." },
         { "frente": "eventos", "texto": "Relevamiento de Luis Brites: de 73 eventos de Integra, 34 con el mismo nombre en DMS, 20 con posible equivalencia (a validar con Sergio Becerra) y 19 sin equivalencia clara, no solo gestión telefónica. Se suma el link y un paso para confirmar olas y servicios con Luis Brites." },
         { "frente": "eventos", "texto": "Respuestas de Luis Brites: va a identificar en qué ola tiene más o menos presencia cada evento; sobre los servicios, la hipótesis es que «Trazas» puede ser de los dos sistemas y «Trazas DMS» solo de DMS. Paso nuevo: validarla con Sergio Becerra." }
       ]
