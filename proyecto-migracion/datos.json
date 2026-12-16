@@ -144,7 +144,7 @@
       "nombre": "Relevamiento comercial",
       "tipo": "migracion",
       "estado": "en-curso",
-      "resumen": "Formato avanzado: contratos a migrar, ciclos de vida, condición de entrega, integración, novedades, notificaciones, etiqueta y formulario Mobile. En el relevamiento se van a ofrecer los 3 ciclos estándar propuestos (ver Estandarización de ciclos de vida).",
+      "resumen": "Formato avanzado: contratos a migrar, ciclos de vida, condición de entrega, integración, novedades, notificaciones, etiqueta y formulario Mobile. En la sección de ciclos, cada contrato muestra su ciclo actual y el sugerido, y el comercial confirma si pasa al estándar (ver Estandarización de ciclos de vida).",
       "acuerdo": "Falta definir la estrategia de presentación a la Dirección Comercial.",
       "involucrados": ["JS", "PS", "PM", "EB"],
       "actualizado": "2026-12-16",
@@ -216,7 +216,7 @@
         { "frente": "ciclos", "texto": "Puesta al día: 235 combinaciones de Integra quedan en 88 ciclos en DMS (antes decía unos 230 → 90)." },
         { "frente": "eventos", "texto": "Hecho: la asignación a caja figura con el mismo nombre en «Trazas DMS»." },
         { "frente": "est-mobile", "texto": "Pasa a en curso con la propuesta de 4 formularios estándar para B2C y el link al relevamiento." },
-        { "frente": "relevamiento", "texto": "Se suma que el relevamiento va a ofrecer los 3 ciclos estándar propuestos." }
+        { "frente": "relevamiento", "texto": "Se suma cómo ofrece el relevamiento los ciclos estándar: cada contrato muestra su ciclo actual y el sugerido para que el comercial confirme." }
       ]
     },
     {
