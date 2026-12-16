@@ -155,17 +155,17 @@
       "id": "est-ciclos",
       "nombre": "Estandarización de ciclos de vida",
       "tipo": "estandarizacion",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "resumen": "Analizar los ciclos según cliente y servicio, alinearlos con modelos estándar y reducir configuraciones particulares. Análisis del 16/12 sobre 6.678 contratos B2C con envíos en 2026: de 235 combinaciones de códigos en Integra (88 ciclos si se migran como están) a 3 ciclos estándar (2 visitas + custodia de 7 días + devolución, custodia de 7 días en sucursal + devolución y 2 visitas + devolución). 5.964 contratos (89,3 %) ya están en el estándar y 714 (10,7 %) pasan si aceptan el sugerido: 334 reciben más servicio, 269 son a conversar (menos días de custodia o una visita menos), 107 hay que revisarlos por la gestión telefónica y 4 son otros casos. La estandarización se va a ofrecer en el relevamiento comercial.",
       "acuerdo": "No condiciona la migración. Los 3 ciclos son una propuesta del equipo de proyecto: el negocio todavía no la validó. Los 63 contratos sin ciclo cargado quedan fuera del análisis.",
-      "involucrados": ["PM", "PS", "JS"],
+      "involucrados": ["PM", "PS", "JS", "EB", "SB"],
       "actualizado": "2026-12-16",
       "actualizado_por": "PS",
       "enlace": { "texto": "Ver el análisis y la propuesta de 3 ciclos", "url": "https://pblsanchez.github.io/andreani-migracion-tools/proyecto-migracion/ciclos-vida.html" },
       "pasos": [
         { "id": "est-ciclos-analisis", "que": "Analizar los ciclos de vida B2C vigentes (ticket 684687) y proponer ciclos estándar", "quien": ["PS", "JS"], "vence": "", "estado": "hecho" },
         { "id": "est-ciclos-validar", "que": "Validar con el negocio la propuesta de 3 ciclos estándar", "quien": ["PM"], "vence": "", "estado": "abierto" },
-        { "id": "est-ciclos-telefonica", "que": "Revisar qué pasa con la gestión telefónica de los 107 contratos que se sugiere estandarizar (el módulo es parte del desarrollo futuro de DMS)", "quien": [], "vence": "", "estado": "abierto" }
+        { "id": "est-ciclos-telefonica", "que": "Revisar qué pasa con la gestión telefónica de los 107 contratos que se sugiere estandarizar (el módulo es parte del desarrollo futuro de DMS; Esteban Bocco es el owner de DMS y Sergio Becerra lidera el desarrollo)", "quien": ["EB", "SB"], "vence": "", "estado": "abierto" }
       ]
     },
     {
@@ -205,7 +205,8 @@
       "cambios": [
         { "frente": "est-ciclos", "texto": "Hecho: de 235 combinaciones en Integra a 3 ciclos estándar; 5.964 contratos (89,3 %) ya están y 714 pasan si aceptan el sugerido (334 reciben más servicio, 269 a conversar, 107 a revisar por gestión telefónica, 4 otros)." },
         { "frente": "est-ciclos", "texto": "2 pasos nuevos: validar la propuesta con el negocio y revisar la gestión telefónica de los 107 contratos que se sugiere estandarizar." },
-        { "frente": "ciclos", "texto": "Se suma el link al análisis de ciclos de vida B2C." }
+        { "frente": "ciclos", "texto": "Se suma el link al análisis de ciclos de vida B2C." },
+        { "frente": "est-ciclos", "texto": "Pasa a en curso. La revisión de gestión telefónica queda a cargo de Esteban Bocco (owner de DMS) y Sergio Becerra (líder del desarrollo)." }
       ]
     },
     {
