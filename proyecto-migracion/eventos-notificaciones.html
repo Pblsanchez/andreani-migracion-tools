@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../portal.css?v=2.2">
 <link rel="stylesheet" href="resumen.css?v=1">
 <style>
-/* Eventos y notificaciones v0.1 (T-036, frente «Eventos y notificaciones») · sobre portal.css · paleta D-045:
+/* Eventos y notificaciones v0.1.2 (respuestas de Luis Brites, 16/12) (T-036, frente «Eventos y notificaciones») · sobre portal.css · paleta D-045:
    rojo = marca, verde = success (mismo nombre), naranja = warning (posible / junta eventos), azul = info (gestión telefónica), gris = sin equivalencia. */
 :root { --c-green-600: #1f8a5b; }
 .fm-intro { font-size: 18px; line-height: 28px; color: var(--c-color-text-strong); max-width: 860px; background: var(--c-color-surface); border-left: 3px solid var(--c-color-border-primary); border-radius: var(--c-border-radius-small); padding: var(--c-spacing-4) var(--c-spacing-5); box-shadow: var(--shadow-bottom-regular); }
@@ -125,7 +125,7 @@
 
   <section id="fm-resumen" aria-labelledby="fm-resumen-t">
     <div class="sec-head"><span class="eyebrow">01 · Resumen</span><h2 id="fm-resumen-t">Cómo están los 73 eventos de Integra</h2></div>
-    <p class="fm-intro">De los <strong>73 eventos de Integra</strong>, <strong>34 tienen el mismo nombre en DMS</strong> y <strong>20 tienen una posible equivalencia</strong> con otro nombre, que <strong>todavía falta validar con Sergio Becerra</strong>. Los otros <strong>19 no tienen equivalencia clara</strong>: 3 son de gestión telefónica y 16 de otros temas, como rendición y cobranza, destrucción y marcas, y motivos de no entrega. A qué ola afecta cada uno está por confirmar con Luis Brites.</p>
+    <p class="fm-intro">De los <strong>73 eventos de Integra</strong>, <strong>34 tienen el mismo nombre en DMS</strong> y <strong>20 tienen una posible equivalencia</strong> con otro nombre, que <strong>todavía falta validar con Sergio Becerra</strong>. Los otros <strong>19 no tienen equivalencia clara</strong>: 3 son de gestión telefónica y 16 de otros temas, como rendición y cobranza, destrucción y marcas, y motivos de no entrega. Luis Brites va a identificar en qué ola tiene más o menos presencia cada evento.</p>
     <div class="fm-kpis" aria-label="Cifras principales">
       <div class="fm-kpi ok"><strong>34</strong><span>con el mismo nombre en DMS (46,6 %)</span></div>
       <div class="fm-kpi ev-kpi-warn"><strong>20</strong><span>con posible equivalencia, a validar (27,4 %)</span></div>
@@ -138,12 +138,12 @@
     <div class="sec-head"><span class="eyebrow">02 · Sin equivalencia</span><h2 id="ev-sin-t">Los 19 eventos sin equivalencia clara en DMS</h2>
       <p>Agrupados por tema. La gestión telefónica es solo una parte: la mayoría son de otros temas.</p></div>
     <ul class="ev-gs">
-      <li><article class="ev-g gt"><div class="ev-g-top"><h3>Gestión telefónica</h3><strong>3</strong></div><p>El módulo es parte del desarrollo futuro de DMS (owner Esteban Bocco, desarrollo Sergio Becerra).</p><ul><li>gestion telefonica</li><li>envio con gestion telefonica</li><li>inicio etapa de gestion telefonica</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
-      <li><article class="ev-g"><div class="ev-g-top"><h3>Rendición y cobranza</h3><strong>5</strong></div><p>Valores y reembolsos que se rinden al remitente.</p><ul><li>envio rendido</li><li>inicio ciclo de rendicion</li><li>valores rendidos al remitente</li><li>gestion cobranza importe modificado</li><li>gestion cobranza reembolso cobrado</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
-      <li><article class="ev-g"><div class="ev-g-top"><h3>Destrucción y marcas</h3><strong>4</strong></div><p>Marcas que se ponen o se sacan sobre el envío.</p><ul><li>destruccion</li><li>eliminar marca de destruccion</li><li>eliminar marca de rescate</li><li>incorporar marca de custodia</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
-      <li><article class="ev-g"><div class="ev-g-top"><h3>Motivos de no entrega</h3><strong>3</strong></div><p>Por qué no se pudo entregar en la visita.</p><ul><li>feriado local</li><li>fuera de horario de recepcion</li><li>zona de riesgo</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
-      <li><article class="ev-g"><div class="ev-g-top"><h3>Documentación</h3><strong>2</strong></div><p>Falta documentación para entregar.</p><ul><li>falta documentacion iibb</li><li>falta orden de compra</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
-      <li><article class="ev-g"><div class="ev-g-top"><h3>Otros</h3><strong>2</strong></div><ul><li>envio desactivado automaticamente</li><li>impresion</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
+      <li><article class="ev-g gt"><div class="ev-g-top"><h3>Gestión telefónica</h3><strong>3</strong></div><p>El módulo es parte del desarrollo futuro de DMS (Esteban Bocco y Sergio Becerra).</p><ul><li>gestion telefonica</li><li>envio con gestion telefonica</li><li>inicio etapa de gestion telefonica</li></ul><span class="ev-ola">Ola: la identifica Luis Brites</span></article></li>
+      <li><article class="ev-g"><div class="ev-g-top"><h3>Rendición y cobranza</h3><strong>5</strong></div><p>Valores y reembolsos que se rinden al remitente.</p><ul><li>envio rendido</li><li>inicio ciclo de rendicion</li><li>valores rendidos al remitente</li><li>gestion cobranza importe modificado</li><li>gestion cobranza reembolso cobrado</li></ul><span class="ev-ola">Ola: la identifica Luis Brites</span></article></li>
+      <li><article class="ev-g"><div class="ev-g-top"><h3>Destrucción y marcas</h3><strong>4</strong></div><p>Marcas que se ponen o se sacan sobre el envío.</p><ul><li>destruccion</li><li>eliminar marca de destruccion</li><li>eliminar marca de rescate</li><li>incorporar marca de custodia</li></ul><span class="ev-ola">Ola: la identifica Luis Brites</span></article></li>
+      <li><article class="ev-g"><div class="ev-g-top"><h3>Motivos de no entrega</h3><strong>3</strong></div><p>Por qué no se pudo entregar en la visita.</p><ul><li>feriado local</li><li>fuera de horario de recepcion</li><li>zona de riesgo</li></ul><span class="ev-ola">Ola: la identifica Luis Brites</span></article></li>
+      <li><article class="ev-g"><div class="ev-g-top"><h3>Documentación</h3><strong>2</strong></div><p>Falta documentación para entregar.</p><ul><li>falta documentacion iibb</li><li>falta orden de compra</li></ul><span class="ev-ola">Ola: la identifica Luis Brites</span></article></li>
+      <li><article class="ev-g"><div class="ev-g-top"><h3>Otros</h3><strong>2</strong></div><ul><li>envio desactivado automaticamente</li><li>impresion</li></ul><span class="ev-ola">Ola: la identifica Luis Brites</span></article></li>
     </ul>
   </section>
 
@@ -184,7 +184,7 @@
 
   <section id="ev-mismo" aria-labelledby="ev-mismo-t">
     <div class="sec-head"><span class="eyebrow">04 · Mismo nombre</span><h2 id="ev-mismo-t">Los 34 eventos que tienen el mismo nombre en DMS</h2>
-      <p>Debajo de cada uno, en qué servicio de DMS está. Por ahora se dejan los dos servicios («Trazas» y «Trazas DMS»); si conviene unificarlos se define con Luis Brites.</p></div>
+      <p>Debajo de cada uno, en qué servicio de DMS está. Por ahora se dejan los dos servicios. Hipótesis de Luis Brites, a validar con Sergio Becerra: «Trazas» puede ser de los dos sistemas (Integra y DMS) y «Trazas DMS» es solo de DMS.</p></div>
     <ul class="ev-lista">
       <li>admision<small>Trazas + Trazas DMS</small></li><li>alta automatica<small>Trazas + Trazas DMS</small></li><li>alta manual<small>Trazas DMS</small></li><li>asignacion a caja<small>Trazas DMS</small></li><li>cambio destino<small>Trazas + Trazas DMS</small></li><li>cierre de entidad<small>Trazas + Trazas DMS</small></li><li>comienzo de custodia sucursal<small>Trazas + Trazas DMS</small></li><li>contingencia en sistemas<small>Trazas + Trazas DMS</small></li><li>distribucion<small>Trazas + Trazas DMS</small></li><li>envio anulado<small>Trazas + Trazas DMS</small></li><li>envio consolidado<small>Trazas + Trazas DMS</small></li><li>envio entregado<small>Trazas + Trazas DMS</small></li><li>envio no entregado<small>Trazas + Trazas DMS</small></li><li>expedicion hoja de ruta cabecera<small>Trazas + Trazas DMS</small></li><li>expedicion hoja de ruta de viaje<small>Trazas + Trazas DMS</small></li><li>faltan bultos<small>Trazas + Trazas DMS</small></li><li>fin de custodia sucursal<small>Trazas + Trazas DMS</small></li><li>gestion cobranza<small>Trazas</small></li><li>gestion cobranza anulada<small>Trazas + Trazas DMS</small></li><li>ingreso de conservadora a camara<small>Trazas + Trazas DMS</small></li><li>nueva fecha de entrega pactada<small>Trazas</small></li><li>recepcion en sucursal destino<small>Trazas + Trazas DMS</small></li><li>rectificacion de motivo<small>Trazas + Trazas DMS</small></li><li>reenvio<small>Trazas + Trazas DMS</small></li><li>remito digitalizado<small>Trazas</small></li><li>rescate<small>Trazas + Trazas DMS</small></li><li>rotura parcial<small>Trazas</small></li><li>rotura total<small>Trazas</small></li><li>se realizo cierre conservadora<small>Trazas</small></li><li>se reemplaza refrigerante conservadora<small>Trazas + Trazas DMS</small></li><li>siniestro<small>Trazas + Trazas DMS</small></li><li>solicitud de rescate<small>Trazas + Trazas DMS</small></li><li>sorter: bulto pesado y medido<small>Trazas DMS</small></li><li>visita<small>Trazas + Trazas DMS</small></li>
     </ul>
@@ -195,8 +195,8 @@
     <div class="sec-head"><span class="eyebrow">05 · Lo que falta</span><h2 id="fm-pendientes-t">Próximos pasos</h2></div>
     <ul class="fm-pend">
       <li>Validar las 20 posibles equivalencias<small>Luis Brites con Sergio Becerra</small></li>
-      <li>Confirmar a qué ola afecta cada grupo sin equivalencia<small>Consultado a Luis Brites</small></li>
-      <li>Definir si se unifican los servicios «Trazas» y «Trazas DMS»<small>Consultado a Luis Brites</small></li>
+      <li>Identificar en qué ola tiene más o menos presencia cada evento de las notificaciones<small>Luis Brites</small></li>
+      <li>Validar la hipótesis de los servicios: «Trazas» de los dos sistemas y «Trazas DMS» solo de DMS<small>Sergio Becerra</small></li>
       <li>Revisar el módulo de gestión telefónica como bloqueante para la ola de financiero<small>Ana Laura Anaratone y Pablo Marenco, en la mesa de gobierno</small></li>
     </ul>
     <a class="fm-volver" href="./#f-eventos">← Volver al tablero del proyecto</a>
@@ -205,7 +205,7 @@
 
 <footer class="footer">
   <div class="footer-in">
-    <span>Andreani · Proyecto Migración Integra → DMS · Eventos y notificaciones v0.1 · actualizado el 16/12/2026</span>
+    <span>Andreani · Proyecto Migración Integra → DMS · Eventos y notificaciones v0.1.2 · actualizado el 16/12/2026</span>
     <span>Fuente: equivalencias de eventos Integra ↔ DMS (relevamiento de Luis Brites), 111 filas para 73 eventos de Integra.</span>
   </div>
 </footer>
