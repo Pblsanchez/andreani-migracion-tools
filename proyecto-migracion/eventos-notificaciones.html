@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eventos y notificaciones · Equivalencias Integra → DMS · Proyecto Migración Integra → DMS</title>
+<meta name="description" content="Equivalencias de los 73 eventos de Integra en DMS: cuáles tienen el mismo nombre, cuáles una posible equivalencia y cuáles no tienen equivalencia clara">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../portal.css?v=2.2">
+<link rel="stylesheet" href="resumen.css?v=1">
+<style>
+/* Eventos y notificaciones v0.1 (T-036, frente «Eventos y notificaciones») · sobre portal.css · paleta D-045:
+   rojo = marca, verde = success (mismo nombre), naranja = warning (posible / junta eventos), azul = info (gestión telefónica), gris = sin equivalencia. */
+:root { --c-green-600: #1f8a5b; }
+.fm-intro { font-size: 18px; line-height: 28px; color: var(--c-color-text-strong); max-width: 860px; background: var(--c-color-surface); border-left: 3px solid var(--c-color-border-primary); border-radius: var(--c-border-radius-small); padding: var(--c-spacing-4) var(--c-spacing-5); box-shadow: var(--shadow-bottom-regular); }
+.fm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--c-spacing-4); margin-top: var(--c-spacing-5); }
+.fm-kpi { background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-4) var(--c-spacing-5); border-top: 3px solid var(--c-gray-400); }
+.fm-kpi strong { display: block; font-family: var(--c-font-family-headline); font-size: 40px; line-height: 44px; font-weight: 500; color: var(--c-color-text-strong); }
+.fm-kpi span { font-size: 14px; line-height: 20px; }
+.fm-kpi.info { border-top-color: var(--c-color-border-info); }
+.fm-kpi.ok { border-top-color: var(--c-green-600); }
+.fm-kpi.marca { border-top-color: var(--c-color-border-primary); }
+.fm-caja { background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-5); }
+.fm-barras { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--c-spacing-3); }
+.fm-barras li { display: grid; grid-template-columns: minmax(150px, 260px) 1fr 120px; gap: var(--c-spacing-3); align-items: center; font-size: 14px; line-height: 20px; color: var(--c-color-text-strong); }
+.fm-barras b { font-weight: 500; }
+.fm-barras small { display: block; font-size: 12px; color: var(--c-color-text); }
+.fm-pista { background: var(--c-color-surface-neutral); border-radius: 99px; height: 14px; overflow: hidden; }
+.fm-pista i { display: block; height: 100%; border-radius: 99px; background: var(--c-color-border-info); min-width: 4px; }
+.fm-barras li.resto .fm-pista i { background: var(--c-gray-400); }
+.fm-num { text-align: right; white-space: nowrap; }
+.fm-num small { text-align: right; }
+.fm-nota { font-size: 14px; line-height: 20px; margin-top: var(--c-spacing-4); }
+.fm-tabla-caja { overflow-x: auto; background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); }
+.fm-tabla { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.fm-tabla th { text-align: left; font-weight: 500; color: var(--c-color-text-strong); background: var(--c-color-surface-hover); padding: var(--c-spacing-3) var(--c-spacing-4); border-bottom: 1px solid var(--c-color-border-subtle); vertical-align: bottom; }
+.fm-tabla td { padding: var(--c-spacing-3) var(--c-spacing-4); border-bottom: 1px solid var(--c-color-surface-neutral); color: var(--c-color-text-strong); vertical-align: middle; }
+.fm-tabla tr:last-child td { border-bottom: 0; }
+.fm-tabla td.c, .fm-tabla th.c { text-align: center; }
+.fm-si { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 24px; padding: 0 8px; border-radius: 99px; background: var(--c-color-surface-info-subtle); color: var(--c-color-text-info-strong); font-weight: 500; font-size: 12px; }
+.fm-no { color: var(--c-color-text); font-size: 12px; }
+.fm-prop { display: inline-block; font-weight: 500; color: var(--c-color-text-success-strong); background: var(--c-color-surface-success-subtle); border-radius: 99px; padding: 2px 10px; font-size: 12px; white-space: nowrap; }
+.fm-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--c-spacing-4); }
+.fm-card { height: 100%; background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-5); display: grid; gap: var(--c-spacing-3); align-content: start; border-top: 3px solid var(--c-green-600); }
+.fm-card-top { display: flex; justify-content: space-between; gap: var(--c-spacing-3); align-items: baseline; }
+.fm-card h3 { font-size: 20px; line-height: 24px; font-weight: 500; }
+.fm-card .fm-cod { font-family: var(--c-font-family-headline); font-weight: 500; color: var(--c-color-text-primary); font-size: 14px; }
+.fm-card p { font-size: 14px; line-height: 20px; }
+.fm-card ul { margin: 0; padding-left: var(--c-spacing-5); font-size: 14px; line-height: 20px; color: var(--c-color-text-strong); display: grid; gap: 2px; }
+.fm-card ul li::before { content: none; }
+.fm-card ul li { display: list-item; list-style: disc; }
+.fm-pie { display: flex; flex-wrap: wrap; gap: var(--c-spacing-2) var(--c-spacing-4); justify-content: space-between; font-size: 12px; line-height: 16px; border-top: 1px solid var(--c-color-surface-neutral); padding-top: var(--c-spacing-3); }
+.fm-pie strong { font-size: 14px; color: var(--c-color-text-strong); font-weight: 500; }
+.fm-defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--c-spacing-4); }
+.fm-def { background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-5); border-left: 3px solid var(--c-color-border-info); }
+.fm-def h3 { font-size: 18px; line-height: 24px; font-weight: 500; margin-bottom: var(--c-spacing-2); }
+.fm-def p { font-size: 14px; line-height: 20px; }
+.fm-pend { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--c-spacing-2); }
+.fm-pend li { background: var(--c-color-surface); border-radius: var(--c-border-radius-small); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-3) var(--c-spacing-4); font-size: 14px; line-height: 20px; color: var(--c-color-text-strong); }
+.fm-pend li small { display: block; font-size: 12px; color: var(--c-color-text); }
+/* v0.1.1: main es grid en portal.css; sin min-width 0 la tabla ancha estira la página en el celular (lección T-038) */
+#fm-main > section { min-width: 0; }
+.fm-barras li > span { min-width: 0; }
+.fm-volver { display: inline-flex; margin-top: var(--c-spacing-4); font-weight: 500; }
+@media (max-width: 1023px) { .fm-cards { grid-template-columns: 1fr; } }
+@media (max-width: 599px) {
+  .fm-barras li { grid-template-columns: 1fr 90px; }
+  .fm-barras li .fm-pista { grid-column: 1 / -1; grid-row: 2; }
+}
+@media print {
+  .header nav, .skip-link, .hero-deco { display: none !important; }
+  .header { position: static; }
+  .hero { background: #fff; color: var(--c-gray-800); }
+  .hero h1 { color: var(--c-gray-900); }
+  .fm-kpi, .fm-caja, .fm-tabla-caja, .fm-card, .fm-def, .fm-pend li, .fm-intro { box-shadow: none; border: 1px solid var(--c-gray-200); }
+  .fm-card, .fm-def, .fm-tabla tr { break-inside: avoid; }
+  .hero .anim { animation: none; }
+}
+.ev-gs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--c-spacing-4); }
+.ev-g { height: 100%; background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-4) var(--c-spacing-5); border-left: 4px solid var(--c-gray-500); display: grid; gap: var(--c-spacing-2); align-content: start; }
+.ev-g.gt { border-left-color: var(--c-color-border-info); }
+.ev-g-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--c-spacing-3); }
+.ev-g h3 { font-size: 18px; line-height: 24px; font-weight: 500; }
+.ev-g-top strong { font-family: var(--c-font-family-headline); font-size: 28px; line-height: 32px; font-weight: 500; color: var(--c-color-text-strong); }
+.ev-g p { font-size: 13px; line-height: 18px; }
+.ev-g ul { margin: 0; padding-left: var(--c-spacing-5); font-size: 14px; line-height: 20px; color: var(--c-color-text-strong); }
+.ev-ola { font-size: 12px; line-height: 16px; color: var(--c-color-text); border-top: 1px solid var(--c-color-surface-neutral); padding-top: var(--c-spacing-2); }
+.ev-chip { display: inline-block; font-size: 12px; font-weight: 500; line-height: 16px; border-radius: 99px; padding: 2px 10px; white-space: nowrap; }
+.ev-chip.warn { background: #fdefe9; color: #8b3c17; }
+.fm-tabla td small { display: block; font-size: 12px; line-height: 16px; color: var(--c-color-text); margin-top: 2px; }
+.ev-mas { color: var(--c-color-text); font-size: 12px; }
+.ev-pend { display: flex; gap: var(--c-spacing-3); align-items: flex-start; background: #fdefe9; color: #5d2810; border-left: 3px solid #e86427; border-radius: var(--c-border-radius-small); padding: var(--c-spacing-3) var(--c-spacing-4); font-size: 14px; line-height: 20px; margin-bottom: var(--c-spacing-4); }
+.ev-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--c-spacing-2); }
+.ev-lista li { background: var(--c-color-surface); border-radius: var(--c-border-radius-small); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-2) var(--c-spacing-3); font-size: 14px; line-height: 20px; color: var(--c-color-text-strong); border-left: 3px solid var(--c-green-600); }
+.ev-lista small { display: block; font-size: 12px; line-height: 16px; color: var(--c-color-text); }
+.ev-kpi-gris { border-top-color: var(--c-gray-500) !important; }
+.ev-kpi-warn { border-top-color: #e86427 !important; }
+@media (max-width: 1023px) { .ev-gs, .ev-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .ev-gs, .ev-lista { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#fm-main">Saltar al contenido</a>
+
+<header class="header">
+  <div class="header-in">
+    <a class="logo" href="../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
+    <span class="ruta"><a href="../">Portal de soluciones</a> / <a href="./">Proyecto Migración Integra → DMS</a> / <strong>Eventos y notificaciones</strong></span>
+    <nav aria-label="Secciones">
+      <a href="#ev-sin">Sin equivalencia</a><a href="#ev-pos">A validar</a><a href="#ev-mismo">Mismo nombre</a><a href="#fm-pendientes">Pendientes</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero hero-resumen" aria-labelledby="fm-titulo">
+  <div class="hero-in">
+    <span class="eyebrow anim">Frente «Eventos y notificaciones» · Relevamiento de Luis Brites · 16/12/2026</span>
+    <h1 id="fm-titulo" class="anim">Eventos Integra → DMS: <em>54 de 73 tienen equivalente.</em></h1>
+    <p class="hero-bajada anim">Qué eventos de Integra ya existen en DMS para poder enviar las notificaciones, cuáles falta validar y cuáles todavía no tienen equivalencia.</p>
+  </div>
+</section>
+
+<main id="fm-main" tabindex="-1">
+
+  <section id="fm-resumen" aria-labelledby="fm-resumen-t">
+    <div class="sec-head"><span class="eyebrow">01 · Resumen</span><h2 id="fm-resumen-t">Cómo están los 73 eventos de Integra</h2></div>
+    <p class="fm-intro">De los <strong>73 eventos de Integra</strong>, <strong>34 tienen el mismo nombre en DMS</strong> y <strong>20 tienen una posible equivalencia</strong> con otro nombre, que <strong>todavía falta validar con Sergio Becerra</strong>. Los otros <strong>19 no tienen equivalencia clara</strong>: 3 son de gestión telefónica y 16 de otros temas, como rendición y cobranza, destrucción y marcas, y motivos de no entrega. A qué ola afecta cada uno está por confirmar con Luis Brites.</p>
+    <div class="fm-kpis" aria-label="Cifras principales">
+      <div class="fm-kpi ok"><strong>34</strong><span>con el mismo nombre en DMS (46,6 %)</span></div>
+      <div class="fm-kpi ev-kpi-warn"><strong>20</strong><span>con posible equivalencia, a validar (27,4 %)</span></div>
+      <div class="fm-kpi ev-kpi-gris"><strong>19</strong><span>sin equivalencia clara en DMS (26,0 %)</span></div>
+      <div class="fm-kpi info"><strong>3</strong><span>de los 19 son de gestión telefónica</span></div>
+    </div>
+  </section>
+
+  <section id="ev-sin" aria-labelledby="ev-sin-t">
+    <div class="sec-head"><span class="eyebrow">02 · Sin equivalencia</span><h2 id="ev-sin-t">Los 19 eventos sin equivalencia clara en DMS</h2>
+      <p>Agrupados por tema. La gestión telefónica es solo una parte: la mayoría son de otros temas.</p></div>
+    <ul class="ev-gs">
+      <li><article class="ev-g gt"><div class="ev-g-top"><h3>Gestión telefónica</h3><strong>3</strong></div><p>El módulo es parte del desarrollo futuro de DMS (owner Esteban Bocco, desarrollo Sergio Becerra).</p><ul><li>gestion telefonica</li><li>envio con gestion telefonica</li><li>inicio etapa de gestion telefonica</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
+      <li><article class="ev-g"><div class="ev-g-top"><h3>Rendición y cobranza</h3><strong>5</strong></div><p>Valores y reembolsos que se rinden al remitente.</p><ul><li>envio rendido</li><li>inicio ciclo de rendicion</li><li>valores rendidos al remitente</li><li>gestion cobranza importe modificado</li><li>gestion cobranza reembolso cobrado</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
+      <li><article class="ev-g"><div class="ev-g-top"><h3>Destrucción y marcas</h3><strong>4</strong></div><p>Marcas que se ponen o se sacan sobre el envío.</p><ul><li>destruccion</li><li>eliminar marca de destruccion</li><li>eliminar marca de rescate</li><li>incorporar marca de custodia</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
+      <li><article class="ev-g"><div class="ev-g-top"><h3>Motivos de no entrega</h3><strong>3</strong></div><p>Por qué no se pudo entregar en la visita.</p><ul><li>feriado local</li><li>fuera de horario de recepcion</li><li>zona de riesgo</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
+      <li><article class="ev-g"><div class="ev-g-top"><h3>Documentación</h3><strong>2</strong></div><p>Falta documentación para entregar.</p><ul><li>falta documentacion iibb</li><li>falta orden de compra</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
+      <li><article class="ev-g"><div class="ev-g-top"><h3>Otros</h3><strong>2</strong></div><ul><li>envio desactivado automaticamente</li><li>impresion</li></ul><span class="ev-ola">Ola afectada: a confirmar con Luis Brites</span></article></li>
+    </ul>
+  </section>
+
+  <section id="ev-pos" aria-labelledby="ev-pos-t">
+    <div class="sec-head"><span class="eyebrow">03 · A validar</span><h2 id="ev-pos-t">Las 20 posibles equivalencias</h2>
+      <p>Evento de Integra y su posible equivalente en DMS, con otro nombre.</p></div>
+    <p class="ev-pend"><span><strong>Pendiente de validar con Sergio Becerra.</strong> En 16 de los 20, el evento de DMS también recibe otros eventos de Integra («Junta eventos»): en DMS se pierde la diferencia entre ellos, y eso puede cambiar lo que se le notifica al cliente.</span></p>
+    <div class="fm-tabla-caja">
+      <table class="fm-tabla">
+        <caption class="sr">Posibles equivalencias entre eventos de Integra y DMS</caption>
+        <thead><tr><th scope="col">Evento de Integra</th><th scope="col">Posible equivalente en DMS</th><th scope="col">Servicio en DMS</th><th scope="col">Junta eventos</th></tr></thead>
+        <tbody>
+          <tr><td>alta remota</td><td><b>alta automatica</b></td><td>Trazas</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: alta automatica</small></td></tr>
+          <tr><td>cliente informa cambio domicilio</td><td><b>cambio destino</b></td><td>Trazas + Trazas DMS</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: cambio destino</small></td></tr>
+          <tr><td>cliente solicita repactar visita</td><td><b>fecha de entrega repactada</b></td><td>Trazas</td><td>—</td></tr>
+          <tr><td><span class='ev-mas'>↳ otra opción</span></td><td><b>nueva fecha de entrega pactada</b></td><td>Trazas</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: nueva fecha de entrega pactada</small></td></tr>
+          <tr><td>contenido roto en empaque sano</td><td><b>paquete roto</b></td><td>Trazas + Trazas DMS</td><td>—</td></tr>
+          <tr><td>destinatario no abona gestion cobranza</td><td><b>gestion cobranza</b></td><td>Trazas</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: gestion cobranza</small></td></tr>
+          <tr><td>envio actualizado</td><td><b>ajuste de envio</b></td><td>Trazas</td><td>—</td></tr>
+          <tr><td>envio anulado en origen</td><td><b>envio anulado</b></td><td>Trazas + Trazas DMS</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: envio anulado</small></td></tr>
+          <tr><td>envio con documentacion erronea</td><td><b>documentacion faltante</b></td><td>Trazas</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: envio con documentacion faltante</small></td></tr>
+          <tr><td>envio con documentacion faltante</td><td><b>documentacion faltante</b></td><td>Trazas + Trazas DMS</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: envio con documentacion erronea</small></td></tr>
+          <tr><td>envio con entrega observada</td><td><b>embalaje deficiente</b></td><td>Trazas + Trazas DMS</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: mercaderia o empaque en mal estado</small></td></tr>
+          <tr><td>envio con entrega parcial</td><td><b>entrega parcial</b></td><td>Trazas</td><td>—</td></tr>
+          <tr><td>envio despachado</td><td><b>distribucion</b></td><td>Trazas + Trazas DMS</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: distribucion</small></td></tr>
+          <tr><td>envio entregado se posdatada ggcc</td><td><b>envio entregado</b></td><td>Trazas</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: envio entregado</small></td></tr>
+          <tr><td>falta remito</td><td><b>faltan remitos</b></td><td>Trazas + Trazas DMS</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: faltan bultos y remitos</small></td></tr>
+          <tr><td>faltan bultos y remitos</td><td><b>faltan remitos</b></td><td>Trazas + Trazas DMS</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: falta remito</small></td></tr>
+          <tr><td>introduccion de motivo</td><td><b>rectificacion de motivo</b></td><td>Trazas + Trazas DMS</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: mobile: Rectificacion, rectificacion de motivo</small></td></tr>
+          <tr><td>mercaderia o empaque en mal estado</td><td><b>embalaje deficiente</b></td><td>Trazas + Trazas DMS</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: envio con entrega observada</small></td></tr>
+          <tr><td>mobile: Rectificacion</td><td><b>rectificacion de motivo</b></td><td>Trazas + Trazas DMS</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: introduccion de motivo, rectificacion de motivo</small></td></tr>
+          <tr><td>mobile: Visita</td><td><b>visita</b></td><td>Trazas</td><td><span class="ev-chip warn">Junta eventos</span><small>También recibe: visita</small></td></tr>
+          <tr><td>remito impreso</td><td><b>carta documento: impreso</b></td><td>Trazas</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ev-mismo" aria-labelledby="ev-mismo-t">
+    <div class="sec-head"><span class="eyebrow">04 · Mismo nombre</span><h2 id="ev-mismo-t">Los 34 eventos que tienen el mismo nombre en DMS</h2>
+      <p>Debajo de cada uno, en qué servicio de DMS está. Por ahora se dejan los dos servicios («Trazas» y «Trazas DMS»); si conviene unificarlos se define con Luis Brites.</p></div>
+    <ul class="ev-lista">
+      <li>admision<small>Trazas + Trazas DMS</small></li><li>alta automatica<small>Trazas + Trazas DMS</small></li><li>alta manual<small>Trazas DMS</small></li><li>asignacion a caja<small>Trazas DMS</small></li><li>cambio destino<small>Trazas + Trazas DMS</small></li><li>cierre de entidad<small>Trazas + Trazas DMS</small></li><li>comienzo de custodia sucursal<small>Trazas + Trazas DMS</small></li><li>contingencia en sistemas<small>Trazas + Trazas DMS</small></li><li>distribucion<small>Trazas + Trazas DMS</small></li><li>envio anulado<small>Trazas + Trazas DMS</small></li><li>envio consolidado<small>Trazas + Trazas DMS</small></li><li>envio entregado<small>Trazas + Trazas DMS</small></li><li>envio no entregado<small>Trazas + Trazas DMS</small></li><li>expedicion hoja de ruta cabecera<small>Trazas + Trazas DMS</small></li><li>expedicion hoja de ruta de viaje<small>Trazas + Trazas DMS</small></li><li>faltan bultos<small>Trazas + Trazas DMS</small></li><li>fin de custodia sucursal<small>Trazas + Trazas DMS</small></li><li>gestion cobranza<small>Trazas</small></li><li>gestion cobranza anulada<small>Trazas + Trazas DMS</small></li><li>ingreso de conservadora a camara<small>Trazas + Trazas DMS</small></li><li>nueva fecha de entrega pactada<small>Trazas</small></li><li>recepcion en sucursal destino<small>Trazas + Trazas DMS</small></li><li>rectificacion de motivo<small>Trazas + Trazas DMS</small></li><li>reenvio<small>Trazas + Trazas DMS</small></li><li>remito digitalizado<small>Trazas</small></li><li>rescate<small>Trazas + Trazas DMS</small></li><li>rotura parcial<small>Trazas</small></li><li>rotura total<small>Trazas</small></li><li>se realizo cierre conservadora<small>Trazas</small></li><li>se reemplaza refrigerante conservadora<small>Trazas + Trazas DMS</small></li><li>siniestro<small>Trazas + Trazas DMS</small></li><li>solicitud de rescate<small>Trazas + Trazas DMS</small></li><li>sorter: bulto pesado y medido<small>Trazas DMS</small></li><li>visita<small>Trazas + Trazas DMS</small></li>
+    </ul>
+    <p class="fm-nota">Entre los 54 eventos con equivalente (mismo nombre o posible): 36 están en los dos servicios, 15 solo en «Trazas» y 3 solo en «Trazas DMS».</p>
+  </section>
+
+  <section id="fm-pendientes" aria-labelledby="fm-pendientes-t">
+    <div class="sec-head"><span class="eyebrow">05 · Lo que falta</span><h2 id="fm-pendientes-t">Próximos pasos</h2></div>
+    <ul class="fm-pend">
+      <li>Validar las 20 posibles equivalencias<small>Luis Brites con Sergio Becerra</small></li>
+      <li>Confirmar a qué ola afecta cada grupo sin equivalencia<small>Consultado a Luis Brites</small></li>
+      <li>Definir si se unifican los servicios «Trazas» y «Trazas DMS»<small>Consultado a Luis Brites</small></li>
+      <li>Revisar el módulo de gestión telefónica como bloqueante para la ola de financiero<small>Ana Laura Anaratone y Pablo Marenco, en la mesa de gobierno</small></li>
+    </ul>
+    <a class="fm-volver" href="./#f-eventos">← Volver al tablero del proyecto</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>Andreani · Proyecto Migración Integra → DMS · Eventos y notificaciones v0.1 · actualizado el 16/12/2026</span>
+    <span>Fuente: equivalencias de eventos Integra ↔ DMS (relevamiento de Luis Brites), 111 filas para 73 eventos de Integra.</span>
+  </div>
+</footer>
+</body>
+</html>
