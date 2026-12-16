@@ -114,7 +114,8 @@
         { "id": "eventos-desc", "que": "Aclarar las descripciones de eventos poco claras", "quien": ["LB"], "vence": "2026-12-21", "estado": "abierto" },
         { "id": "eventos-faltantes", "que": "Validar en DMS la asignación a caja, que según Sergio Becerra ya funciona", "quien": ["LB"], "vence": "", "estado": "abierto" },
         { "id": "eventos-validar", "que": "Validar con Sergio Becerra las 20 posibles equivalencias", "quien": ["LB", "SB"], "vence": "", "estado": "abierto" },
-        { "id": "eventos-olas", "que": "Confirmar a qué ola afecta cada grupo de los 19 eventos sin equivalencia y si se unifican los servicios «Trazas» y «Trazas DMS» (consultado a Luis Brites)", "quien": ["LB"], "vence": "", "estado": "abierto" },
+        { "id": "eventos-olas", "que": "Identificar en qué ola tiene más o menos presencia cada evento de las notificaciones", "quien": ["LB"], "vence": "", "estado": "abierto" },
+        { "id": "eventos-servicios", "que": "Validar la hipótesis de Luis Brites: «Trazas» puede ser de los dos sistemas (Integra y DMS) y «Trazas DMS» es solo de DMS", "quien": ["SB"], "vence": "", "estado": "abierto" },
         { "id": "eventos-piloto", "que": "Sumar el contrato del piloto a las notificaciones y seguir la traza", "quien": ["LB"], "vence": "", "estado": "abierto" },
         { "id": "eventos-telefonica", "que": "Revisar en la mesa de gobierno el módulo de gestión telefónica como bloqueante para la ola de financiero", "quien": ["ALA", "PM"], "vence": "", "estado": "abierto" }
       ]
@@ -209,7 +210,8 @@
         { "frente": "est-ciclos", "texto": "2 pasos nuevos: validar la propuesta con el negocio y revisar la gestión telefónica de los 107 contratos que se sugiere estandarizar." },
         { "frente": "ciclos", "texto": "Se suma el link al análisis de ciclos de vida B2C." },
         { "frente": "est-ciclos", "texto": "Pasa a en curso. La revisión de gestión telefónica queda a cargo de Esteban Bocco (owner de DMS) y Sergio Becerra (líder del desarrollo)." },
-        { "frente": "eventos", "texto": "Relevamiento de Luis Brites: de 73 eventos de Integra, 34 con el mismo nombre en DMS, 20 con posible equivalencia (a validar con Sergio Becerra) y 19 sin equivalencia clara, no solo gestión telefónica. Se suma el link y un paso para confirmar olas y servicios con Luis Brites." }
+        { "frente": "eventos", "texto": "Relevamiento de Luis Brites: de 73 eventos de Integra, 34 con el mismo nombre en DMS, 20 con posible equivalencia (a validar con Sergio Becerra) y 19 sin equivalencia clara, no solo gestión telefónica. Se suma el link y un paso para confirmar olas y servicios con Luis Brites." },
+        { "frente": "eventos", "texto": "Respuestas de Luis Brites: va a identificar en qué ola tiene más o menos presencia cada evento; sobre los servicios, la hipótesis es que «Trazas» puede ser de los dos sistemas y «Trazas DMS» solo de DMS. Paso nuevo: validarla con Sergio Becerra." }
       ]
     },
     {
