@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ciclos de vida B2C · Análisis y propuesta · Proyecto Migración Integra → DMS</title>
-<meta name="description" content="Análisis de los ciclos de vida B2C vigentes y propuesta de 3 ciclos estándar que ya cubren el 89,3 % de los contratos">
+<title>Ciclos de vida B2C · Estandarización · Proyecto Migración Integra → DMS</title>
+<meta name="description" content="Estandarización de los ciclos de vida B2C: de 235 combinaciones en Integra a 3 ciclos estándar, y qué cambia para los contratos que acepten el sugerido">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../portal.css?v=2.2">
 <style>
-/* Ciclos de vida B2C v0.1 (T-036, frentes «Ciclos de vida» y «Estandarización de ciclos de vida») · sobre portal.css · paleta D-045:
-   rojo = marca, azul = info, verde = propuesta/cubierto (success), gris = resto. */
+/* Ciclos de vida B2C v0.2 (T-036, frentes «Ciclos de vida» y «Estandarización de ciclos de vida») · sobre portal.css · paleta D-045:
+   rojo = marca, verde = success (recibe más servicio), naranja = warning (a conversar), azul = info (revisar gestión telefónica), gris = resto. */
 :root { --c-green-600: #1f8a5b; }
 .fm-intro { font-size: 18px; line-height: 28px; color: var(--c-color-text-strong); max-width: 860px; background: var(--c-color-surface); border-left: 3px solid var(--c-color-border-primary); border-radius: var(--c-border-radius-small); padding: var(--c-spacing-4) var(--c-spacing-5); box-shadow: var(--shadow-bottom-regular); }
 .fm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--c-spacing-4); margin-top: var(--c-spacing-5); }
@@ -82,6 +82,38 @@
 .fm-cards.tres { grid-template-columns: repeat(3, 1fr); }
 .fm-barras li.warn .fm-pista i { background: #e86427; }
 @media (max-width: 1023px) { .fm-cards.tres { grid-template-columns: 1fr; } }
+.cv-recorrido { list-style: none; margin: var(--c-spacing-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--c-spacing-4); }
+.cv-recorrido li { position: relative; background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-4) var(--c-spacing-5); border-top: 3px solid var(--c-gray-400); }
+.cv-recorrido li.fin { border-top-color: var(--c-green-600); }
+.cv-recorrido strong { display: block; font-family: var(--c-font-family-headline); font-size: 40px; line-height: 44px; font-weight: 500; color: var(--c-color-text-strong); }
+.cv-recorrido span { display: block; font-size: 14px; line-height: 20px; }
+.cv-recorrido small { display: block; font-size: 12px; line-height: 16px; margin-top: var(--c-spacing-2); }
+.cv-recorrido li:not(:last-child)::after { content: "→"; position: absolute; right: calc(-1 * var(--c-spacing-4)); top: 50%; transform: translate(50%, -50%); font-size: 20px; color: var(--c-color-text); }
+.cv-grupos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--c-spacing-4); }
+.cv-grupo { background: var(--c-color-surface); border-radius: var(--c-border-radius-medium); box-shadow: var(--shadow-bottom-regular); padding: var(--c-spacing-4) var(--c-spacing-5); border-left: 4px solid var(--c-gray-400); }
+.cv-grupo strong { display: block; font-family: var(--c-font-family-headline); font-size: 32px; line-height: 40px; font-weight: 500; color: var(--c-color-text-strong); }
+.cv-grupo h3 { font-size: 16px; line-height: 22px; font-weight: 500; margin: var(--c-spacing-1) 0; }
+.cv-grupo p { font-size: 13px; line-height: 18px; }
+.cv-grupo.mas { border-left-color: var(--c-green-600); }
+.cv-grupo.conv { border-left-color: #e86427; }
+.cv-grupo.gt { border-left-color: var(--c-color-border-info); }
+.cv-chip { display: inline-block; font-size: 12px; font-weight: 500; line-height: 16px; border-radius: 99px; padding: 2px 10px; white-space: nowrap; }
+.cv-chip.mas { background: var(--c-color-surface-success-subtle); color: var(--c-color-text-success-strong); }
+.cv-chip.conv { background: #fdefe9; color: #8b3c17; }
+.cv-chip.gt { background: var(--c-color-surface-info-subtle); color: var(--c-color-text-info-strong); }
+.cv-chip.otro { background: var(--c-color-surface-neutral); color: var(--c-color-text-strong); }
+.cv-cambio { white-space: nowrap; }
+.cv-cambio s { text-decoration: none; color: var(--c-color-text); }
+.cv-cambio b { font-weight: 500; }
+.fm-tabla td.n, .fm-tabla th.n { text-align: right; white-space: nowrap; }
+.fm-tabla tr.tot td, .fm-tabla tr.tot th { font-weight: 500; background: var(--c-color-surface-hover); }
+@media (max-width: 1023px) { .cv-grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  .cv-recorrido { grid-template-columns: 1fr; gap: var(--c-spacing-5); }
+  .cv-recorrido li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: calc(-1 * var(--c-spacing-5)); transform: translate(50%, 0); }
+  .cv-grupos { grid-template-columns: 1fr; }
+  .cv-cambio { white-space: normal; }
+}
 </style>
 </head>
 <body>
@@ -92,7 +124,7 @@
     <a class="logo" href="../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
     <span class="ruta"><a href="../">Portal de soluciones</a> / <a href="./">Proyecto Migración Integra → DMS</a> / <strong>Ciclos de vida B2C</strong></span>
     <nav aria-label="Secciones">
-      <a href="#fm-propuesta">Propuesta</a><a href="#fm-cambios">Qué cambia</a><a href="#fm-custodia">Custodia</a><a href="#fm-pendientes">Pendientes</a>
+      <a href="#fm-propuesta">Los 3 ciclos</a><a href="#fm-cambios">Qué cambia</a><a href="#fm-detalle">Antes y después</a><a href="#fm-pendientes">Pendientes</a>
     </nav>
   </div>
 </header>
@@ -104,99 +136,103 @@
     <g class="g"><circle class="p" cx="300" cy="20" r="7"/><circle class="p" cx="510" cy="300" r="5"/><circle class="p" cx="160" cy="300" r="4"/></g>
   </svg>
   <div class="hero-in">
-    <span class="eyebrow anim">Frentes «Ciclos de vida» y «Estandarización» · Análisis del 16/12/2026</span>
-    <h1 id="fm-titulo" class="anim">Ciclos de vida B2C: <em>3 ciclos ya cubren el 89,3 %.</em></h1>
-    <p class="hero-bajada anim">Qué ciclos de vida tienen hoy los contratos B2C en Integra y cómo quedarían con 3 ciclos estándar.</p>
+    <span class="eyebrow anim">Frente «Estandarización de ciclos de vida» · Análisis del 16/12/2026</span>
+    <h1 id="fm-titulo" class="anim">Ciclos de vida B2C: <em>de 235 combinaciones a 3 ciclos estándar.</em></h1>
+    <p class="hero-bajada anim">Si los clientes aceptan el ciclo sugerido, los 6.678 contratos B2C quedan en 3 ciclos. Acá está cuántos ya están y qué le cambia a cada uno de los que faltan.</p>
   </div>
 </section>
 
 <main id="fm-main" tabindex="-1">
 
   <section id="fm-resumen" aria-labelledby="fm-resumen-t">
-    <div class="sec-head"><span class="eyebrow">01 · Resumen</span><h2 id="fm-resumen-t">Lo que encontramos</h2></div>
-    <p class="fm-intro">Los 6.678 contratos B2C con envíos en 2026 usan hoy <strong>88 ciclos de vida distintos</strong> (235 combinaciones de códigos en Integra). Pero el uso está muy concentrado: <strong>5.964 contratos (89,3 %) ya tienen uno de los 3 ciclos propuestos</strong>. Pasar a 3 ciclos estándar implica cambiar el ciclo de 714 contratos (10,7 %), y en 463 de ellos solo cambian los días de custodia. Es una propuesta del equipo de proyecto: <strong>el negocio todavía no la validó</strong>.</p>
+    <div class="sec-head"><span class="eyebrow">01 · Resumen</span><h2 id="fm-resumen-t">La estandarización en 3 pasos</h2></div>
+    <p class="fm-intro">En Integra los contratos B2C usan <strong>235 combinaciones de códigos</strong>. Migradas a DMS tal como están, quedan <strong>88 ciclos distintos</strong>. Con la estandarización que propone el equipo de proyecto quedan <strong>3 ciclos</strong>: el 89,3 % de los contratos ya tiene uno de ellos y los <strong>714 restantes pasan al estándar si aceptan el ciclo sugerido</strong>. El negocio todavía no validó la propuesta.</p>
+    <ol class="cv-recorrido" aria-label="De Integra a los ciclos estándar">
+      <li><strong>235</strong><span>combinaciones de códigos en Integra</span><small>Hoy</small></li>
+      <li><strong>88</strong><span>ciclos distintos en DMS</span><small>Si se migra todo como está</small></li>
+      <li class="fin"><strong>3</strong><span>ciclos estándar</span><small>Si los clientes aceptan el sugerido</small></li>
+    </ol>
     <div class="fm-kpis" aria-label="Cifras principales">
-      <div class="fm-kpi info"><strong>6.678</strong><span>contratos B2C analizados</span></div>
-      <div class="fm-kpi marca"><strong>88</strong><span>ciclos de vida distintos hoy</span></div>
-      <div class="fm-kpi ok"><strong>89,3 %</strong><span>ya tiene uno de los 3 ciclos propuestos</span></div>
-      <div class="fm-kpi info"><strong>714</strong><span>contratos cambiarían de ciclo (10,7 %)</span></div>
+      <div class="fm-kpi ok"><strong>5.964</strong><span>contratos ya están en un ciclo estándar (89,3 %): no cambian nada</span></div>
+      <div class="fm-kpi marca"><strong>714</strong><span>contratos pasan al estándar si aceptan el sugerido (10,7 %)</span></div>
+      <div class="fm-kpi info"><strong>6.678</strong><span>contratos quedarían en 3 ciclos (100 %)</span></div>
     </div>
   </section>
 
   <section id="fm-propuesta" aria-labelledby="fm-propuesta-t">
-    <div class="sec-head"><span class="eyebrow">02 · Propuesta</span><h2 id="fm-propuesta-t">3 ciclos estándar para B2C</h2>
-      <p>Uno por tipo de entrega. Sobre 6.678 contratos.</p></div>
+    <div class="sec-head"><span class="eyebrow">02 · Los 3 ciclos</span><h2 id="fm-propuesta-t">Los 3 ciclos estándar propuestos</h2>
+      <p>Uno por tipo de entrega.</p></div>
     <ul class="fm-cards tres">
       <li><article class="fm-card" aria-labelledby="fm-c1">
         <div class="fm-card-top"><h3 id="fm-c1">2 visitas + custodia de 7 días + devolución</h3><span class="fm-cod">Ciclo 1</span></div>
         <p>Entrega a domicilio con custodia descentralizada.</p>
-        <ul class="fm-datos"><li><span>Ya lo tienen</span><b>2.996</b></li><li><span>Cambiarían</span><b>562</b></li><li><span>Combinaciones de códigos</span><b>145</b></li></ul>
-        <div class="fm-pie"><span>84,2 % ya coincide</span><strong>3.558 contratos · 53,3 %</strong></div>
+        <ul class="fm-datos"><li><span>Ya lo tienen</span><b>2.996</b></li><li><span>Pasan si aceptan</span><b>562</b></li></ul>
+        <div class="fm-pie"><span>Reemplaza 145 combinaciones</span><strong>3.558 contratos · 53,3 %</strong></div>
       </article></li>
       <li><article class="fm-card" aria-labelledby="fm-c2">
         <div class="fm-card-top"><h3 id="fm-c2">Custodia de 7 días + devolución</h3><span class="fm-cod">Ciclo 2</span></div>
         <p>Entrega en sucursal, con custodia descentralizada.</p>
-        <ul class="fm-datos"><li><span>Ya lo tienen</span><b>1.522</b></li><li><span>Cambiarían</span><b>75</b></li><li><span>Combinaciones de códigos</span><b>19</b></li></ul>
-        <div class="fm-pie"><span>95,3 % ya coincide</span><strong>1.597 contratos · 23,9 %</strong></div>
+        <ul class="fm-datos"><li><span>Ya lo tienen</span><b>1.522</b></li><li><span>Pasan si aceptan</span><b>75</b></li></ul>
+        <div class="fm-pie"><span>Reemplaza 19 combinaciones</span><strong>1.597 contratos · 23,9 %</strong></div>
       </article></li>
       <li><article class="fm-card" aria-labelledby="fm-c3">
         <div class="fm-card-top"><h3 id="fm-c3">2 visitas + devolución</h3><span class="fm-cod">Ciclo 3</span></div>
         <p>Entrega a domicilio sin custodia.</p>
-        <ul class="fm-datos"><li><span>Ya lo tienen</span><b>1.446</b></li><li><span>Cambiarían</span><b>77</b></li><li><span>Combinaciones de códigos</span><b>71</b></li></ul>
-        <div class="fm-pie"><span>94,9 % ya coincide</span><strong>1.523 contratos · 22,8 %</strong></div>
+        <ul class="fm-datos"><li><span>Ya lo tienen</span><b>1.446</b></li><li><span>Pasan si aceptan</span><b>77</b></li></ul>
+        <div class="fm-pie"><span>Reemplaza 71 combinaciones</span><strong>1.523 contratos · 22,8 %</strong></div>
       </article></li>
     </ul>
   </section>
 
   <section id="fm-cambios" aria-labelledby="fm-cambios-t">
-    <div class="sec-head"><span class="eyebrow">03 · Qué cambia</span><h2 id="fm-cambios-t">Los 714 contratos que cambiarían de ciclo</h2>
-      <p>Agrupados según en qué se diferencia su ciclo actual del propuesto.</p></div>
-    <div class="fm-caja">
-      <ul class="fm-barras">
-        <li><span><b>Solo los días de custodia</b><small>Mismas visitas, otra duración de custodia</small></span><span class="fm-pista" aria-hidden="true"><i style="width:64.8%"></i></span><span class="fm-num">463<small>64,8 %</small></span></li>
-        <li class="warn"><span><b>Tienen gestión telefónica</b><small>DMS todavía no tiene ese módulo</small></span><span class="fm-pista" aria-hidden="true"><i style="width:15.0%"></i></span><span class="fm-num">107<small>15,0 %</small></span></li>
-        <li><span><b>Las visitas y la custodia</b><small>Otra cantidad de visitas y otros días</small></span><span class="fm-pista" aria-hidden="true"><i style="width:10.9%"></i></span><span class="fm-num">78<small>10,9 %</small></span></li>
-        <li><span><b>Solo la cantidad de visitas</b><small>1, 3 o 4 visitas en lugar de 2</small></span><span class="fm-pista" aria-hidden="true"><i style="width:8.7%"></i></span><span class="fm-num">62<small>8,7 %</small></span></li>
-        <li class="resto"><span><b>Otros</b><small>Varias custodias o ciclos particulares</small></span><span class="fm-pista" aria-hidden="true"><i style="width:0.6%"></i></span><span class="fm-num">4<small>0,6 %</small></span></li>
-      </ul>
-      <p class="fm-nota">Por ciclo: Ciclo 1 cambia en 562 contratos (401 solo custodia, 90 con gestión telefónica, 66 visitas y custodia, 2 solo visitas, 3 otros); Ciclo 2 en 75 (62 solo custodia, 12 visitas y custodia, 1 con gestión telefónica); Ciclo 3 en 77 (60 solo visitas: 41 con 3 visitas, 15 con 1 y 4 con 4; 16 con gestión telefónica; 1 otro).</p>
+    <div class="sec-head"><span class="eyebrow">03 · Qué cambia</span><h2 id="fm-cambios-t">Qué le cambia a los 714 si aceptan el sugerido</h2>
+      <p>Agrupados según qué tan fácil es que el cliente lo acepte.</p></div>
+    <div class="cv-grupos">
+      <div class="cv-grupo mas"><strong>334</strong><h3>Recibe más servicio</h3><p>Más días de custodia o una visita más. Por ejemplo, custodia de 3 días → 7 días.</p></div>
+      <div class="cv-grupo conv"><strong>269</strong><h3>A conversar</h3><p>Menos días de custodia o una visita menos. Por ejemplo, custodia de 15 días → 7 días, o 3 visitas → 2.</p></div>
+      <div class="cv-grupo gt"><strong>107</strong><h3>Revisar gestión telefónica</h3><p>Se sugiere estandarizarlos, pero hoy tienen gestión telefónica: hay que revisar qué pasa con ella en DMS, donde el módulo es parte del desarrollo futuro.</p></div>
+      <div class="cv-grupo"><strong>4</strong><h3>Otros</h3><p>Ciclos particulares, con varias custodias o propios de un cliente.</p></div>
     </div>
+    <p class="fm-nota">«A conversar» incluye 10 contratos que ganan días de custodia pero pierden una visita. Por ciclo: Ciclo 1 → 312 más servicio, 157 a conversar, 90 gestión telefónica y 3 otros; Ciclo 2 → 7, 67 y 1; Ciclo 3 → 15, 45, 16 y 1.</p>
   </section>
 
-  <section id="fm-custodia" aria-labelledby="fm-custodia-t">
-    <div class="sec-head"><span class="eyebrow">04 · Custodia</span><h2 id="fm-custodia-t">Cuántos días de custodia tienen hoy los 463 que pasarían a 7</h2></div>
+  <section id="fm-detalle" aria-labelledby="fm-detalle-t">
+    <div class="sec-head"><span class="eyebrow">04 · Antes y después</span><h2 id="fm-detalle-t">El dato que cambia en cada caso</h2>
+      <p>Los cambios más frecuentes: qué tiene hoy el contrato y qué tendría con el ciclo sugerido.</p></div>
     <div class="fm-tabla-caja">
       <table class="fm-tabla">
-        <caption class="sr">Días de custodia actuales de los contratos que solo cambian la custodia</caption>
-        <thead><tr><th scope="col">Días de custodia hoy</th><th scope="col" class="c">A domicilio (Ciclo 1)</th><th scope="col" class="c">En sucursal (Ciclo 2)</th><th scope="col" class="c">Total</th></tr></thead>
+        <caption class="sr">Cambios más frecuentes al pasar al ciclo sugerido</caption>
+        <thead><tr><th scope="col">Hoy → con el sugerido</th><th scope="col">Ciclo sugerido</th><th scope="col">Grupo</th><th scope="col" class="n">Contratos</th></tr></thead>
         <tbody>
-          <tr><th scope="row">1 día</th><td class="c">13</td><td class="c">1</td><td class="c">14</td></tr>
-          <tr><th scope="row">2 días</th><td class="c">23</td><td class="c">—</td><td class="c">23</td></tr>
-          <tr><th scope="row">3 días</th><td class="c">213</td><td class="c">—</td><td class="c">213</td></tr>
-          <tr><th scope="row">4 días</th><td class="c">10</td><td class="c">2</td><td class="c">12</td></tr>
-          <tr><th scope="row">5 días</th><td class="c">46</td><td class="c">4</td><td class="c">50</td></tr>
-          <tr><th scope="row">6 días</th><td class="c">2</td><td class="c">—</td><td class="c">2</td></tr>
-          <tr><th scope="row">8 días</th><td class="c">—</td><td class="c">29</td><td class="c">29</td></tr>
-          <tr><th scope="row">10 días</th><td class="c">8</td><td class="c">9</td><td class="c">17</td></tr>
-          <tr><th scope="row">12 días</th><td class="c">2</td><td class="c">1</td><td class="c">3</td></tr>
-          <tr><th scope="row">14 días</th><td class="c">7</td><td class="c">5</td><td class="c">12</td></tr>
-          <tr><th scope="row">15 días</th><td class="c">49</td><td class="c">7</td><td class="c">56</td></tr>
-          <tr><th scope="row">20 días</th><td class="c">5</td><td class="c">—</td><td class="c">5</td></tr>
-          <tr><th scope="row">30 días</th><td class="c">20</td><td class="c">1</td><td class="c">21</td></tr>
-          <tr><th scope="row">60 días</th><td class="c">2</td><td class="c">3</td><td class="c">5</td></tr>
-          <tr><th scope="row">90 días</th><td class="c">1</td><td class="c">—</td><td class="c">1</td></tr>
-          <tr><th scope="row">Total</th><td class="c"><b>401</b></td><td class="c"><b>62</b></td><td class="c"><b>463</b></td></tr>
+          <tr><td><span class="cv-cambio"><s>Custodia de 3 días</s> → <b>7 días</b></span></td><td>Ciclo 1 · domicilio c/ custodia</td><td><span class="cv-chip mas">Recibe más servicio</span></td><td class="n">213</td></tr>
+          <tr><td><span class="cv-cambio"><s>Custodia de 15 días</s> → <b>7 días</b></span></td><td>Ciclo 1 · domicilio c/ custodia</td><td><span class="cv-chip conv">A conversar</span></td><td class="n">49</td></tr>
+          <tr><td><span class="cv-cambio"><s>Custodia de 5 días</s> → <b>7 días</b></span></td><td>Ciclo 1 · domicilio c/ custodia</td><td><span class="cv-chip mas">Recibe más servicio</span></td><td class="n">46</td></tr>
+          <tr><td><span class="cv-cambio"><s>3 visitas</s> → <b>2 visitas</b></span></td><td>Ciclo 3 · domicilio s/ custodia</td><td><span class="cv-chip conv">A conversar</span></td><td class="n">41</td></tr>
+          <tr><td><span class="cv-cambio"><s>Custodia de 8 días</s> → <b>7 días</b></span></td><td>Ciclo 2 · sucursal</td><td><span class="cv-chip conv">A conversar</span></td><td class="n">29</td></tr>
+          <tr><td><span class="cv-cambio"><s>Custodia de 2 días</s> → <b>7 días</b></span></td><td>Ciclo 1 · domicilio c/ custodia</td><td><span class="cv-chip mas">Recibe más servicio</span></td><td class="n">23</td></tr>
+          <tr><td><span class="cv-cambio"><s>Custodia de 30 días</s> → <b>7 días</b></span></td><td>Ciclo 1 · domicilio c/ custodia</td><td><span class="cv-chip conv">A conversar</span></td><td class="n">20</td></tr>
+          <tr><td><span class="cv-cambio"><s>3 visitas y custodia de 90 días</s> → <b>2 visitas y 7 días</b></span></td><td>Ciclo 1 · domicilio c/ custodia</td><td><span class="cv-chip conv">A conversar</span></td><td class="n">18</td></tr>
+          <tr><td><span class="cv-cambio"><s>1 visita</s> → <b>2 visitas</b></span></td><td>Ciclo 3 · domicilio s/ custodia</td><td><span class="cv-chip mas">Recibe más servicio</span></td><td class="n">15</td></tr>
+          <tr><td><span class="cv-cambio"><s>3 visitas y custodia de 8 días</s> → <b>2 visitas y 7 días</b></span></td><td>Ciclo 1 · domicilio c/ custodia</td><td><span class="cv-chip conv">A conversar</span></td><td class="n">13</td></tr>
+          <tr><td><span class="cv-cambio"><s>Custodia de 1 día</s> → <b>7 días</b></span></td><td>Ciclo 1 · domicilio c/ custodia</td><td><span class="cv-chip mas">Recibe más servicio</span></td><td class="n">13</td></tr>
+          <tr><td><span class="cv-cambio"><s>3 visitas y custodia de 60 días</s> → <b>2 visitas y 7 días</b></span></td><td>Ciclo 1 · domicilio c/ custodia</td><td><span class="cv-chip conv">A conversar</span></td><td class="n">12</td></tr>
+          <tr><td><span class="cv-cambio"><s>2 visitas y custodia de 30 días</s> → <b>Sin visitas y 7 días</b></span></td><td>Ciclo 2 · sucursal</td><td><span class="cv-chip conv">A conversar</span></td><td class="n">12</td></tr>
+          <tr><td><span class="cv-cambio"><s>Custodia de 4 días</s> → <b>7 días</b></span></td><td>Ciclo 1 · domicilio c/ custodia</td><td><span class="cv-chip mas">Recibe más servicio</span></td><td class="n">10</td></tr>
+          <tr><td><span class="cv-cambio"><s>Custodia de 10 días</s> → <b>7 días</b></span></td><td>Ciclo 2 · sucursal</td><td><span class="cv-chip conv">A conversar</span></td><td class="n">9</td></tr>
+          <tr><td><span class="cv-cambio"><s>Con gestión telefónica (varias combinaciones)</s> → <b>el ciclo estándar</b></span></td><td>Los 3 ciclos</td><td><span class="cv-chip gt">Revisar gestión telefónica</span></td><td class="n">107</td></tr>
+          <tr><td>Otros 84 contratos con cambios menos frecuentes</td><td>Los 3 ciclos</td><td>—</td><td class="n">84</td></tr>
+          <tr class="tot"><th scope="row">Total que pasa al estándar</th><td></td><td></td><td class="n">714</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="fm-nota">314 contratos pasarían a tener más días de custodia que hoy (de 1 a 6 días a 7) y 149 menos (de 8 a 90 días a 7). El caso más grande es el de 3 días a domicilio: 213 contratos.</p>
+    <p class="fm-nota">El cambio más grande es la custodia de 3 días a domicilio que pasa a 7: 213 contratos, todos del grupo «Recibe más servicio».</p>
   </section>
 
   <section id="fm-pendientes" aria-labelledby="fm-pendientes-t">
     <div class="sec-head"><span class="eyebrow">05 · Lo que falta</span><h2 id="fm-pendientes-t">Próximos pasos</h2></div>
     <ul class="fm-pend">
       <li>Validar con el negocio la propuesta de 3 ciclos estándar<small>Propuesta del equipo de proyecto; se va a ofrecer en el relevamiento comercial</small></li>
-      <li>Definir qué pasa con los 107 contratos con gestión telefónica<small>Depende del módulo de gestión telefónica de DMS (frente «Eventos y notificaciones»)</small></li>
+      <li>Revisar qué pasa con la gestión telefónica de los 107 contratos que se sugiere estandarizar<small>El módulo de gestión telefónica es parte del desarrollo futuro de DMS</small></li>
     </ul>
     <a class="fm-volver" href="./#f-est-ciclos">← Volver al tablero del proyecto</a>
   </section>
@@ -204,7 +240,7 @@
 
 <footer class="footer">
   <div class="footer-in">
-    <span>Andreani · Proyecto Migración Integra → DMS · Ciclos de vida B2C v0.1 · actualizado el 16/12/2026</span>
+    <span>Andreani · Proyecto Migración Integra → DMS · Ciclos de vida B2C v0.2 · actualizado el 16/12/2026</span>
     <span>Fuente: ticket 684687, ciclos de vida B2C vigentes de los contratos con envíos en 2026 (hoja «resumen»). No incluye los 63 contratos sin ciclo cargado.</span>
   </div>
 </footer>
