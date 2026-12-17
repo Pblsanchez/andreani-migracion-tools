@@ -4,6 +4,6 @@
   "actualizado": "2026-12-17",
   "meses": {
     "2026-11": {"recibidos": 44, "enviados": 32, "cargados": 28, "rechazados": 0, "reenvios": 6, "ignorados": 4, "cds_masivo": {"procesados": 274, "cargados": 272, "errores": 2}},
-    "2026-12": {"recibidos": 66, "enviados": 61, "cargados": 62, "rechazados": 0, "reenvios": 5, "ignorados": 6, "cds_masivo": {"procesados": 133, "cargados": 133, "errores": 0}}
+    "2026-12": {"recibidos": 67, "enviados": 62, "cargados": 65, "rechazados": 0, "reenvios": 5, "ignorados": 6, "cds_masivo": {"procesados": 133, "cargados": 133, "errores": 0}}
   }
 }
