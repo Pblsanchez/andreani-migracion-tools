@@ -7,56 +7,70 @@
 <title>Mapa de soluciones · Portal de soluciones</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../portal.css?v=2.2">
-<link rel="stylesheet" href="mapa.css?v=0.2.1">
-<link rel="stylesheet" href="mapa-e2b.css?v=0.3">
+<link rel="stylesheet" href="mapa-v1.css?v=1.0">
 </head>
 <body>
-<a class="skip-link" href="#mapa-main">Saltar al contenido</a>
+<a class="skip-link" href="#mv-main">Saltar al contenido</a>
 
-<header class="header">
-  <div class="header-in">
-    <a class="logo" href="../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
-    <span class="ruta"><a href="../">Portal de soluciones</a> / <a href="./">Seguimiento de actividades</a> / <strong>Mapa de soluciones</strong></span>
+<header class="header"><div class="header-in">
+  <a class="logo" href="../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
+  <span class="ruta"><a href="../">Portal de soluciones</a> / <a href="./">Seguimiento de actividades</a> / <strong>Mapa de soluciones</strong></span>
+</div></header>
+
+<section class="hero mv-hero" aria-labelledby="mv-titulo"><div class="hero-in">
+  <p class="eyebrow">Portal de soluciones · Transversal</p>
+  <div class="mv-hero-txt">
+    <h1 id="mv-titulo">Cómo se mueve cada pedido</h1>
+    <p class="hero-bajada">Quién pide, por dónde entra, qué lo procesa, dónde queda y qué ves. Elegí un recorrido para seguirlo paso a paso.</p>
   </div>
-</header>
+  <div class="mv-kpis" id="mv-kpis" aria-label="Indicadores del mapa"></div>
+</div></section>
 
-<section class="hero hero--mapa" aria-labelledby="mapa-titulo">
-  <div class="hero-in">
-    <span class="eyebrow">Portal de soluciones · Transversal</span>
-    <h1 id="mapa-titulo">Mapa de soluciones, <em>de un vistazo.</em></h1>
-    <p class="hero-bajada">Qué piezas tenemos, cómo se conectan, qué corre solo y en qué estado está cada una.</p>
-    <div class="hero-cta"><a class="btn btn-secondary btn-claro" href="./">Volver al seguimiento</a></div>
-    <div class="hero-meta" id="mapa-hero-meta" aria-label="Resumen del mapa" hidden></div>
-  </div>
-</section>
+<main class="mv-main" id="mv-main" tabindex="-1">
+  <p id="mv-estado" class="mv-aviso" role="status">Preparando el mapa…<noscript> Esta página necesita JavaScript.</noscript></p>
 
-<main id="mapa-main" class="mapa-main" tabindex="-1">
-  <p id="mapa-estado" class="mapa-aviso" role="status">Preparando el mapa…<noscript> Esta página necesita JavaScript.</noscript></p>
-  <div id="mapa-cuerpo" hidden>
-    <p class="mapa-leido" id="mapa-leido"></p>
-    <div class="mapa-barra">
-      <p class="mapa-ayuda">Pasá el mouse por una pieza o una flecha para resaltarla; tocá una pieza para ver su ficha (Esc la cierra).</p>
-      <div class="mapa-leyenda" id="mapa-leyenda" aria-label="Leyenda"></div>
+  <div id="mv-app" hidden>
+    <div class="mv-barra">
+      <div class="mv-vistas" role="tablist" aria-label="Vista">
+        <button type="button" role="tab" data-vista="mapa" aria-selected="true">Mapa</button>
+        <button type="button" role="tab" data-vista="dia" aria-selected="false">Un día</button>
+      </div>
+      <div class="mv-grupo" role="group" aria-label="Recorridos"><span class="mv-lbl">Recorridos</span><span id="mv-recs" class="mv-grupo"></span></div>
     </div>
-    <div class="mapa-rec" id="mapa-rec" hidden></div>
-    <div class="mapa-lienzo" id="mapa-lienzo"></div>
-    <div class="mapa-lista" id="mapa-lista"></div>
+    <div class="mv-barra">
+      <div class="mv-grupo" role="group" aria-label="Filtrar por proceso"><span class="mv-lbl">Procesos</span><span id="mv-procs" class="mv-grupo"></span></div>
+      <div class="mv-buscar">
+        <label class="mv-sr" for="mv-q">Buscar pieza</label>
+        <input id="mv-q" type="search" placeholder="Buscar pieza…" autocomplete="off"><kbd>Ctrl K</kbd>
+        <span id="mv-q-estado" class="mv-sr" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div id="mv-vista-mapa" class="mv-cuerpo">
+      <div class="mv-escena" id="mv-escena">
+        <svg class="mv-svg" id="mv-svg" aria-hidden="true"></svg>
+        <div class="mv-carriles" id="mv-carriles"></div>
+        <svg class="mv-svg arriba" id="mv-svg-top" aria-hidden="true"></svg>
+      </div>
+      <aside class="mv-panel" id="mv-panel" aria-live="polite" aria-label="Detalle"></aside>
+    </div>
+
+    <section id="mv-vista-dia" class="mv-dia" hidden>
+      <h2 id="mv-dia-tit">Un día de la automatización</h2>
+      <p>Qué corre y a qué hora en un día hábil, de 7 a 19. Los puntos rojos son corridas a hora fija; los grafito, revisiones periódicas.</p>
+      <div id="mv-dia-svg"></div>
+      <div class="mv-dia-ley"><span><i style="background:var(--mv-rojo)"></i>Hora fija</span><span><i style="background:var(--mv-grafito)"></i>Revisión periódica</span><span><i style="background:var(--mv-borde)"></i>Continuo</span><span><i style="background:transparent;border:2px dashed var(--mv-rojo)"></i>Ahora</span></div>
+    </section>
+    <p class="mv-pie-ver" id="mv-version"></p>
   </div>
-  <aside class="mapa-ficha" id="mapa-ficha" aria-labelledby="mapa-ficha-tit" hidden>
-    <button type="button" class="btn btn-ghost btn--chico mapa-ficha-cerrar" id="mapa-ficha-cerrar" aria-label="Cerrar la ficha">✕</button>
-    <div id="mapa-ficha-cuerpo"></div>
-  </aside>
 </main>
 
-<footer class="footer">
-  <div class="footer-in">
-    <span>Andreani · Portal de soluciones · Mapa de soluciones</span>
-    <span>El mapa se lee en tu navegador con tu clave de GitHub y no se guarda acá.</span>
-  </div>
-</footer>
+<footer class="footer"><div class="footer-in">
+  <span>Andreani · Portal de soluciones · Mapa de soluciones v1</span>
+  <span>El mapa se lee en tu navegador con tu clave de GitHub y no se guarda acá.</span>
+</div></footer>
 
 <script src="seguimiento-gh.js?v=1.5"></script>
-<script src="mapa-lib.js?v=0.2"></script>
-<script src="mapa.js?v=0.3"></script>
+<script src="mapa-v1.js?v=1.0"></script>
 </body>
 </html>
