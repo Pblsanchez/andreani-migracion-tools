@@ -8,7 +8,7 @@
   --mv-info: #4e63d7; --mv-info-s: #edeffb;
   --mv-sombra: 0 1px 2px #4e555e40; --mv-sombra-2: 0 2px 2px #4e555e40; --mv-foco: 0 0 0 3px #4e63d766;
 }
-.mv-main { max-width: 1440px; margin: 0 auto; padding: 24px 24px 48px; }
+.mv-main { max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; display: block; }
 .mv-aviso { background: var(--mv-info-s); border-left: 4px solid var(--mv-info); border-radius: 8px; padding: 12px 16px; font-size: 14px; color: var(--mv-grafito); margin: 0 0 16px; }
 
 /* ---------- barra: vistas, recorridos, procesos, buscador ---------- */
@@ -125,14 +125,20 @@
 
 /* ---------- hero grafito con KPIs ---------- */
 .mv-hero { background: var(--mv-grafito); color: #fff; }
-.mv-hero .eyebrow { color: #f3a5a8; }
-.mv-hero h1 { color: #fff; }
-.mv-hero .hero-bajada { color: #dfe1e3; }
-.mv-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 24px; max-width: 920px; }
-.mv-kpi { background: #ffffff14; border: 1px solid #ffffff26; border-radius: 16px; padding: 12px 16px; }
-.mv-kpi b { display: block; font: 500 28px/32px Rubik, "Segoe UI", sans-serif; color: #fff; }
-.mv-kpi span { font-size: 13px; color: #dfe1e3; }
+.mv-hero .hero-in { max-width: 1440px; padding: 28px 24px 24px; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: end; }
+.mv-hero .eyebrow { color: #f3a5a8; grid-column: 1 / -1; }
+.mv-hero h1 { color: #fff; font-size: 40px; line-height: 44px; }
+.mv-hero .hero-bajada { color: #dfe1e3; font-size: 16px; line-height: 24px; }
+.mv-hero-txt { display: grid; gap: 8px; }
+.mv-kpis { display: grid; grid-template-columns: repeat(5, minmax(96px, auto)); gap: 8px; }
+.mv-kpi { background: #ffffff14; border: 1px solid #ffffff26; border-radius: 16px; padding: 8px 14px; }
+.mv-kpi b { display: block; font: 500 24px/28px Rubik, "Segoe UI", sans-serif; color: #fff; }
+.mv-kpi span { font-size: 12px; line-height: 16px; color: #dfe1e3; }
+.mv-hero .ruta-v { color: #dfe1e3; }
+@media (max-width: 1100px) { .mv-hero .hero-in { grid-template-columns: 1fr; } }
 .mv-kpi:first-child { border-left: 4px solid var(--mv-rojo); }
 .mv-pie-ver { font-size: 12px; color: var(--mv-sutil); margin-top: 12px; }
 .mv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 860px) { .mv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .mv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mv-hero h1 { font-size: 30px; line-height: 34px; } }
+.mv-barra + .mv-barra { margin-top: -4px; }
+.mv-aviso { margin-bottom: 12px; padding: 8px 16px; }
