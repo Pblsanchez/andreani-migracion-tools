@@ -1,0 +1,8 @@
+/* T-040 v1.0.2 · ajustes chicos sobre mapa-v1.css */
+.mv-card-nom { padding-right: 12px; }
+@media (max-width: 860px) {
+  .mv-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mv-kpi { padding: 6px 10px; }
+  .mv-kpi b { font-size: 20px; line-height: 24px; }
+  .mv-kpi:last-child { display: none; }
+}
