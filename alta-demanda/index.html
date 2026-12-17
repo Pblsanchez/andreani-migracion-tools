@@ -200,7 +200,8 @@ footer a{color:#fff}
       <li><b>Período:</b> desde el 16/07/2025. Antes de esa fecha los envíos salían desde otra cuenta y no están en esta base.</li>
       <li><b>Fuente:</b> los Excel compartidos en el grupo de alta de contratos. La fecha es la de la última modificación del archivo, no siempre la del envío.</li>
       <li><b>Pedido de alta:</b> cada Excel de alta enviado a configuración DMS. <b>Envío repetido:</b> un contrato que se volvió a mandar después de haberse enviado.</li>
-      <li><b>No incluye:</b> cargas masivas de la migración ni la carga masiva de Cruz del Sur con el normalizador. Cruz del Sur enviado uno a uno por el grupo sí está, y se puede sacar con el filtro.</li>
+      <li><b>No incluye:</b> cargas masivas de la migración. Cruz del Sur enviado uno a uno por el grupo sí está, y se puede sacar con el filtro.</li>
+      <li><b>Carga masiva de Cruz del Sur:</b> cuenta dentro de la automatización desde el 16/11/2026 (primero con la carga masiva del normalizador; desde el 17/12/2026 la hace el agente). En la vista «Automatización» se informa aparte.</li>
       <li><b>Horas:</b> 5 minutos por archivo, sin contar las consultas con el comercial.</li>
       <li><b>Automatización:</b> desde el 21/11/2026; se actualiza sola cada día hábil a las 17 h.</li>
     </ul>
@@ -226,12 +227,12 @@ function $(id){return document.getElementById(id);}
 function v(o,k){return (o&&o[k])||0;}
 function fecha(iso){var p=String(iso).slice(0,10).split("-");return p[2]+"/"+p[1]+"/"+p[0];}
 function manualMes(k,cds){var o=M[k]||{},c=cds===undefined?st.cds:cds;return {ped:v(o,"p")+(c?v(o,"pc"):0),rep:v(o,"r")+(c?v(o,"rc"):0)};}
-function autoMes(k){var o=AUTO.meses[k]||{};return {ped:v(o,"recibidos"),ok:v(o,"cargados"),rech:v(o,"rechazados"),rep:v(o,"reenvios")};}
+function autoMes(k){var o=AUTO.meses[k]||{},c=o.cds_masivo||{};return {ped:v(o,"recibidos")+v(c,"procesados"),ok:v(o,"cargados")+v(c,"cargados"),rech:v(o,"rechazados")+v(c,"errores"),rep:v(o,"reenvios"),cds:v(c,"procesados")};}
 function meses(){var s={};Object.keys(M).forEach(function(k){s[k]=1;});Object.keys(AUTO.meses).forEach(function(k){s[k]=1;});return Object.keys(s).sort();}
-function totales(vista,cds){var t={ped:0,rep:0,a:0,aRep:0,aOk:0,aRech:0};
+function totales(vista,cds){var t={ped:0,rep:0,a:0,aRep:0,aOk:0,aRech:0,aCds:0};
   meses().forEach(function(k){var m=manualMes(k,cds),a=autoMes(k);
     if(vista!=="auto"){t.ped+=m.ped;t.rep+=m.rep;}
-    if(vista!=="manual"){t.a+=a.ped;t.aRep+=a.rep;t.aOk+=a.ok;t.aRech+=a.rech;}});
+    if(vista!=="manual"){t.a+=a.ped;t.aRep+=a.rep;t.aOk+=a.ok;t.aRech+=a.rech;t.aCds+=a.cds;}});
   return t;}
 function hero(){var t=totales("manual",true);
   $("hero-kpis").innerHTML=
@@ -242,13 +243,13 @@ function hero(){var t=totales("manual",true);
 function card(c,b,s,sm){return '<div class="m '+c+'"><b>'+b+'</b><span>'+s+'</span><small>'+sm+'</small></div>';}
 function metricas(){var t=totales(st.vista,st.cds),h="";
   if(st.vista==="auto"){
-    h+=card("",n(t.a),"pedidos recibidos por el agente","desde el "+fecha(AUTO.inicio));
+    h+=card("",n(t.a),"pedidos procesados por la automatización","desde el "+fecha(AUTO.inicio)+(t.aCds?", con "+n(t.aCds)+" de la carga masiva de Cruz del Sur":""));
     h+=card("neu",n(t.aOk),"cargados en DMS","confirmados por la carga del día");
     h+=card("warn",n(t.aRech),"rechazados al cargar","con el motivo informado al comercial");
     h+=card("neu",n(t.aRep),"envíos repetidos","la meta es que tienda a cero");
   }else{
     var conA=st.vista==="todo", ped=t.ped+(conA?t.a:0), rep=t.rep+(conA?t.aRep:0);
-    h+=card("",n(ped),"pedidos de alta",conA&&t.a?n(t.ped)+" del proceso anterior + "+n(t.a)+" de la automatización":"desde el 16/07/2025");
+    h+=card("",n(ped),"pedidos de alta",conA&&t.a?n(t.ped)+" del proceso anterior + "+n(t.a)+" de la automatización"+(t.aCds?" ("+n(t.aCds)+" de la carga masiva de Cruz del Sur)":""):"desde el 16/07/2025");
     h+=card("",n(ped-rep),"contratos distintos","cada contrato una sola vez");
     h+=card("warn",n(rep),"envíos repetidos",(ped?(100*rep/ped).toFixed(1).replace(".",","):0)+" % de los pedidos");
     h+=card("neu",n(ped*MIN/60)+" h","de trabajo","a 5 min por archivo; "+n(rep*MIN/60)+" h fueron repetir");
