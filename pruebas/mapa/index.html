@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de soluciones · maqueta v1 · Andreani</title>
+<link rel="stylesheet" href="../../portal.css?v=2.2">
+<link rel="stylesheet" href="mapa-v1.css?v=1.0">
+</head>
+<body>
+<a class="skip-link" href="#mv-main">Saltar al contenido</a>
+<header class="header"><div class="header-in">
+  <a class="logo" href="../../index.html" aria-label="Portal de soluciones">Andreani</a>
+  <nav class="ruta" aria-label="Ruta"><a href="../../index.html">Portal</a> / <span>Mapa de soluciones · maqueta</span></nav>
+</div></header>
+
+<section class="hero mv-hero"><div class="hero-in">
+  <p class="eyebrow">Mapa de soluciones · T-040</p>
+  <h1>Cómo se mueve cada pedido</h1>
+  <p class="hero-bajada">Quién pide, por dónde entra, qué lo procesa, dónde queda y qué ves. Elegí un recorrido para seguirlo paso a paso.</p>
+  <div class="mv-kpis" id="mv-kpis" aria-label="Indicadores del mapa"></div>
+</div></section>
+
+<main class="mv-main" id="mv-main">
+  <p class="mv-aviso"><b>Maqueta con datos de ejemplo.</b> Las piezas y nombres son genéricos; el mapa real se conecta en la próxima etapa.</p>
+
+  <div class="mv-barra">
+    <div class="mv-vistas" role="tablist" aria-label="Vista">
+      <button type="button" role="tab" data-vista="mapa" aria-selected="true">Mapa</button>
+      <button type="button" role="tab" data-vista="dia" aria-selected="false">Un día</button>
+    </div>
+    <div class="mv-grupo" role="group" aria-label="Recorridos"><span class="mv-lbl">Recorridos</span><span id="mv-recs" class="mv-grupo"></span></div>
+  </div>
+  <div class="mv-barra">
+    <div class="mv-grupo" role="group" aria-label="Filtrar por proceso"><span class="mv-lbl">Procesos</span><span id="mv-procs" class="mv-grupo"></span></div>
+    <div class="mv-buscar">
+      <label class="mv-sr" for="mv-q">Buscar pieza</label>
+      <input id="mv-q" type="search" placeholder="Buscar pieza…" autocomplete="off"><kbd>Ctrl K</kbd>
+      <span id="mv-q-estado" class="mv-sr" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div id="mv-vista-mapa" class="mv-cuerpo">
+    <div class="mv-escena" id="mv-escena">
+      <svg class="mv-svg" id="mv-svg" aria-hidden="true"></svg>
+      <div class="mv-carriles" id="mv-carriles"></div>
+      <svg class="mv-svg arriba" id="mv-svg-top" aria-hidden="true"></svg>
+    </div>
+    <aside class="mv-panel" id="mv-panel" aria-live="polite" aria-label="Detalle"></aside>
+  </div>
+
+  <section id="mv-vista-dia" class="mv-dia" hidden>
+    <h2 id="mv-dia-tit">Un día de la automatización</h2>
+    <p>Qué corre y a qué hora, de 7 a 19. Los puntos rojos son corridas a hora fija; los grises, revisiones periódicas.</p>
+    <div id="mv-dia-svg"></div>
+    <div class="mv-dia-ley"><span><i style="background:var(--mv-rojo)"></i>Hora fija</span><span><i style="background:var(--mv-grafito)"></i>Revisión periódica</span><span><i style="background:var(--mv-borde)"></i>Continuo</span><span><i style="background:transparent;border:2px dashed var(--mv-rojo)"></i>Ahora</span></div>
+  </section>
+  <p class="mv-pie-ver" id="mv-version"></p>
+</main>
+
+<footer class="footer"><div class="footer-in">Andreani · Migración Integra → DMS · Mapa de soluciones v1 (maqueta)</div></footer>
+<script src="datos-demo.js?v=1.0"></script>
+<script src="mapa-v1.js?v=1.0"></script>
+</body>
+</html>
