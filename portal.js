@@ -1,4 +1,4 @@
-/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). «Cómo funciona» v2.9, cortes cada 2 horas y urgentes: T-020 (v2.20). ABM v0.10, tipo de entrega: T-007 (v2.21). ABM v0.11, modo Propuesta / Producción: T-007 (v2.22). Centro de accesos en el catálogo, Seguimiento v1.8 con Mapa y Relevamiento v0.5: T-034 (v2.23). Tablero del proyecto en el catálogo: T-036/T-037 (v2.24). ABM v0.12, producto: T-007 (v2.25). «Cómo funciona» v2.10, razón social con error de tipeo: T-020. «Cómo funciona» v2.11, cambios chicos por chat: T-020 (v2.26). */
+/* Portal de soluciones (T-016, D-076, D-077) · catálogo y comportamiento. Separado de index.html en T-017 E3 (v2.2). Grupos colapsables: T-022 (v2.7). Sin destacado «Lo nuevo»: T-023 (v2.8). Relevamiento comercial: T-024 (v2.9). Seguimiento v1.6 con el estilo del portal: T-019 (v2.11). Alta automática v1.1 con cierre del pedido: T-020 (v2.12). Relevamiento con acceso a «Publicar carteras»: T-024 (v2.13). Alta automática v1.2 con respuestas en texto: T-020 (v2.14). Alta automática v2.0, página para el equipo comercial: T-026 (v2.15). Contactos por equipo, sin nombres propios: T-027 (v2.16). Indicador «La demanda que vinimos a resolver» en la tarjeta del alta automática: T-028 (v2.17). Seguimiento v1.7 y «Cómo funciona» v2.7: T-025 y T-026 (v2.18). «Cómo funciona» v2.8, modelo solo por link: T-029 (v2.19). «Cómo funciona» v2.9, cortes cada 2 horas y urgentes: T-020 (v2.20). ABM v0.10, tipo de entrega: T-007 (v2.21). ABM v0.11, modo Propuesta / Producción: T-007 (v2.22). Centro de accesos en el catálogo, Seguimiento v1.8 con Mapa y Relevamiento v0.5: T-034 (v2.23). Tablero del proyecto en el catálogo: T-036/T-037 (v2.24). ABM v0.12, producto: T-007 (v2.25). «Cómo funciona» v2.10, razón social con error de tipeo: T-020. «Cómo funciona» v2.11, cambios chicos por chat: T-020 (v2.26). Tu día en el catálogo: T-039 (v2.27). */
 /*
  * Catálogo del portal (D-008, T-016). Para sumar una herramienta, agregar un objeto a HERRAMIENTAS.
  *   tipo: "uso" (en uso) | "proto" (prototipo / propuesta) | "archivo" (en pausa)
@@ -99,6 +99,16 @@ var HERRAMIENTAS = [
     ]
   },
   {
+    id: "tu-dia", tipo: "uso", estado: "beta", icono: "dia", proceso: "transversal",
+    nombre: "Tu día · resumen diario",
+    descripcion: "El detalle del resumen que llega todos los días hábiles a las 9 por Teams: los temas a revisar y con quién, la agenda de hoy y del próximo día hábil, los mails directos y los chats de Teams sin responder, los compromisos propios y los que te deben, y cómo vienen las tareas. Cada ítem se marca como resuelto o desestimado (y se puede deshacer); lo marcado no vuelve en la tarjeta del día siguiente. Guarda los últimos 30 días, con filtros por persona, tipo y estado.",
+    para: "Arrancar el día sabiendo qué mirar primero y no perder lo que quedó pendiente. Es personal: se entra con la clave de GitHub del Seguimiento (con permiso de escritura para marcar); sin clave no muestra nada. También se abre desde el botón «Ver detalle» de la tarjeta de Teams.",
+    version: "v1.1", actualizado: "2026-12-17",
+    acciones: [
+      { texto: "Abrir", href: "./resumen-diario/", estilo: "primary" }
+    ]
+  },
+  {
     id: "configurador", tipo: "archivo", estado: "pausa", icono: "configurador", proceso: "contratos",
     nombre: "Configurador de contratos DMS",
     descripcion: "Formulario web que valida en tiempo real y genera el Excel normalizado de contratos para DMS.",
@@ -124,6 +134,7 @@ var PROCESOS = [
 ];
 
 var NOVEDADES = [
+  { fecha: "2026-12-17", titulo: "Tu día · resumen diario", texto: "Nuevo en el catálogo: el detalle del resumen diario que llega a las 9 por Teams, con los temas a revisar y con quién, la agenda, los mails y chats sin responder, los compromisos y las tareas. Lo que marcás como resuelto o desestimado no vuelve al día siguiente." },
   { fecha: "2026-12-15", titulo: "Alta automática de contratos DMS · v2.11", texto: "Los cambios chicos en un contrato que ya existe (un domicilio, habilitar rescate o reenvío, la razón social) se piden escribiendo en el mismo chat, sin Excel. Si el cambio es más grande, te pasamos el modelo y sigue el circuito del alta." },
   { fecha: "2026-12-15", titulo: "ABM Contratos DMS · v0.12", texto: "Producto antes de los niveles de esfuerzo: define qué tipos de operación y de carga se pueden elegir y, en Llega hoy y Logística asegurada, fija el plazo Urgente. Reemplaza a «Tipo de envío». «Lo que necesitamos» suma el producto como dato de DMS." },
   { fecha: "2026-12-15", titulo: "Alta automática de contratos DMS · v2.10", texto: "Si la razón social del Excel tiene un error de tipeo (una letra de más o de menos, la sigla de la sociedad), la corregimos con la del CRM y se lo contamos al comercial en la respuesta." },
@@ -169,6 +180,7 @@ var ICONOS = {
   configurador: '<path fill="currentColor" d="M3 17v4h4l11-11-4-4L3 17Zm17.7-10.3a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0L15.6 5l4 4 1.1-1.3Z"/>',
   accesos: '<path fill="currentColor" d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/>',
   proyecto: '<path fill="currentColor" d="M3 4h5v16H3V4Zm6.5 0h5v11h-5V4ZM16 4h5v7h-5V4Z"/>',
+  dia: '<path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-1-6h2v3h-2V1Zm0 19h2v3h-2v-3ZM1 11h3v2H1v-2Zm19 0h3v2h-3v-2ZM4.2 2.8l2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4Zm13.5 13.5 2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4ZM2.8 19.8l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4ZM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4Z"/>',
   externo: '<path fill="currentColor" d="M14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3h-7ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>',
   beta: '<path fill="currentColor" d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z"/>',
   ok: '<path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/>',
