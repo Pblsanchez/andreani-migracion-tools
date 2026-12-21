@@ -67,6 +67,7 @@
 
   function hhmm(iso) { var t = horaART(iso); return pad(t.getUTCHours()) + ":" + pad(t.getUTCMinutes()); }
   function ddmm(f) { var p = f.split("-"); return p[2] + "/" + p[1]; }
+  function pl(n, s, p) { return n + " " + (n === 1 ? s : p); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   function resumen(autos, ahoraISO) {
@@ -144,8 +145,8 @@
         '<p class="tc-motivo">' + esc(s.motivo) + "</p>" +
         '<dl class="tc-dl"><dt>Última corrida</dt><dd>' + (u.inicio ? hhmm(u.inicio) + " · " + (u.fin ? Math.max(1, minutos(u.inicio, u.fin)) + " min" : "en curso") : "—") + "</dd>" +
         "<dt>Esperado</dt><dd>" + esc(a.esperado_txt) + "</dd>" +
-        "<dt>Hoy</dt><dd>" + a.hoy.corridas + " corridas" + (a.hoy.fallidas ? ' · <b class="tc-txt-rojo">' + a.hoy.fallidas + " fallidas</b>" : "") + "</dd>" +
-        "<dt>30 días</dt><dd>" + a.d30.corridas + " corridas · " + a.d30.fallidas + " fallidas</dd></dl>" +
+        "<dt>Hoy</dt><dd>" + pl(a.hoy.corridas, "corrida", "corridas") + (a.hoy.fallidas ? ' · <b class="tc-txt-rojo">' + pl(a.hoy.fallidas, "fallida", "fallidas") + "</b>" : "") + "</dd>" +
+        "<dt>30 días</dt><dd>" + pl(a.d30.corridas, "corrida", "corridas") + " · " + pl(a.d30.fallidas, "fallida", "fallidas") + "</dd></dl>" +
         (u.nota ? '<p class="tc-nota">' + esc(u.nota) + "</p>" : "") +
         '<div class="tc-card-pie">' + tira(a.id) + '<span class="tc-proc">' + esc(PROC[a.proceso] || a.proceso) + "</span></div></article>";
     }).join("") + "</div>";
@@ -233,7 +234,7 @@
     doc.querySelectorAll(".tc-vistas button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.vista === st.vista)); });
     var v = { hoy: vistaHoy, casos: vistaCasos, prod: vistaProd, hist: vistaHist }[st.vista];
     $("tc-vista").innerHTML = v();
-    $("tc-version").textContent = "Torre de control v0.1 · estado generado " + ddmm(E.generado.slice(0, 10)) + " " + hhmm(E.generado) + " por " + E.por + (raiz.TORRE_FUENTE === "demo" ? " · DATOS DE PRUEBA" : "");
+    $("tc-version").textContent = "Torre de control v0.1.1 · estado generado " + ddmm(E.generado.slice(0, 10)) + " " + hhmm(E.generado) + " por " + E.por + (raiz.TORRE_FUENTE === "demo" ? " · DATOS DE PRUEBA" : "");
   }
 
   function iniciar() {
