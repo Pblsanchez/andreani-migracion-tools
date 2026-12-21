@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Torre de control (prueba) · Portal de soluciones</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../portal.css?v=2.2">
+<link rel="stylesheet" href="torre.css?v=0.1">
+</head>
+<body>
+<a class="skip-link" href="#tc-main">Saltar al contenido</a>
+
+<header class="header"><div class="header-in">
+  <a class="logo" href="../../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
+  <span class="ruta"><a href="../../">Portal de soluciones</a> / <strong>Torre de control</strong></span>
+</div></header>
+
+<section class="hero tc-hero" aria-labelledby="tc-titulo"><div class="hero-in">
+  <p class="eyebrow">Portal de soluciones · Transversal</p>
+  <div class="tc-hero-txt">
+    <h1 id="tc-titulo">¿Está funcionando hoy?</h1>
+    <p class="hero-bajada">El estado de cada automatización, los casos que esperan a alguien y cuánto procesamos. Se actualiza cada 2 horas en horario hábil.</p>
+  </div>
+  <div class="tc-kpis" id="tc-kpis" aria-label="Indicadores"></div>
+</div></section>
+
+<main class="tc-main" id="tc-main" tabindex="-1">
+  <p id="tc-estado" class="tc-aviso" role="status">Leyendo el estado…<noscript> Esta página necesita JavaScript.</noscript></p>
+  <div id="tc-app" hidden>
+    <div id="tc-banner" class="tc-banner" role="status"></div>
+    <div class="tc-barra">
+      <div class="tc-vistas" role="tablist" aria-label="Vista">
+        <button type="button" role="tab" data-vista="hoy" aria-selected="true">Hoy</button>
+        <button type="button" role="tab" data-vista="casos" aria-selected="false">Casos trabados</button>
+        <button type="button" role="tab" data-vista="prod" aria-selected="false">Productividad</button>
+        <button type="button" role="tab" data-vista="hist" aria-selected="false">Historial</button>
+      </div>
+    </div>
+    <div class="tc-barra">
+      <div class="tc-grupo" id="tc-f-proc" role="group" aria-label="Filtrar por proceso"><span class="tc-lbl">Proceso</span><span id="tc-procs" class="tc-grupo"></span></div>
+      <div class="tc-grupo" id="tc-f-estado" role="group" aria-label="Filtrar por estado"><span class="tc-lbl">Estado</span><span id="tc-colores" class="tc-grupo"></span></div>
+    </div>
+    <div id="tc-vista" aria-live="polite"></div>
+    <p class="tc-pie-ver" id="tc-version"></p>
+  </div>
+</main>
+
+<footer class="footer"><div class="footer-in">
+  <span>Andreani · Portal de soluciones · Torre de control</span>
+  <span>Página de prueba con datos inventados. La versión real se lee con tu clave de GitHub y no guarda nada acá.</span>
+</div></footer>
+
+<script>window.TORRE_FUENTE = "demo"; window.TORRE_AHORA = "2026-12-21T14:40:00Z";</script>
+<script src="torre.js?v=0.1"></script>
+</body>
+</html>
