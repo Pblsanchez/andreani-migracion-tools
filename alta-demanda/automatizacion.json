@@ -1,9 +1,9 @@
 {
   "nota": "Totales de la automatizacion del alta de contratos DMS (T-020). Solo cantidades por mes, sin clientes ni contratos. Lo actualiza la corrida de las 17 h (D-142). cds_masivo = carga masiva de Cruz del Sur (D-215).",
   "inicio": "2026-11-21",
-  "actualizado": "2026-12-18",
+  "actualizado": "2026-12-21",
   "meses": {
     "2026-11": {"recibidos": 44, "enviados": 32, "cargados": 28, "rechazados": 0, "reenvios": 6, "ignorados": 4, "cds_masivo": {"procesados": 274, "cargados": 272, "errores": 2}},
-    "2026-12": {"recibidos": 71, "enviados": 66, "cargados": 70, "rechazados": 0, "reenvios": 5, "ignorados": 6, "cds_masivo": {"procesados": 133, "cargados": 133, "errores": 0}}
+    "2026-12": {"recibidos": 78, "enviados": 71, "cargados": 76, "rechazados": 0, "reenvios": 6, "ignorados": 6, "cds_masivo": {"procesados": 133, "cargados": 133, "errores": 0}}
   }
 }
