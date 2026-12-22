@@ -1,13 +1,24 @@
-/* Tu día · resumen diario (T-039, D-212) · v1.1 · sobre portal.css · paleta D-045:
-   rojo = marca y prioridad, verde solo «resuelto», naranja solo «revisar», azul solo info, grises para el resto. */
-.rd-hero .hero-in { padding-top: var(--c-spacing-7); padding-bottom: var(--c-spacing-6); }
-.rd-hero h1 { font-size: 48px; line-height: 52px; }
-.rd-meta { max-width: 860px; gap: var(--c-spacing-5) var(--c-spacing-6); }
-.rd-meta > div { min-width: 96px; }
-.rd-avance { max-width: 860px; display: grid; gap: var(--c-spacing-2); font-size: 14px; line-height: 20px; }
+/* Tu día · resumen diario (T-039, D-212) · v1.2 · sobre portal.css · paleta D-045:
+   rojo = marca y prioridad, verde solo «resuelto», naranja solo «revisar», azul solo info, grises para el resto.
+   v1.2 (T-044, pedido de Pablo 22/12): encabezado delgado, el mismo de la Torre de control y el Mapa (grafito, título a la izquierda, indicadores chicos a la derecha). */
+.rd-hero { background: #272a2f; color: #fff; }
+.rd-hero .hero-in { max-width: 1440px; padding: 28px 24px 24px; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: end; }
+.rd-hero .eyebrow { color: #f3a5a8; grid-column: 1 / -1; }
+.rd-hero h1 { color: #fff; font-size: 40px; line-height: 44px; }
+.rd-hero h1 em { font-style: normal; color: #f3a5a8; }
+.rd-hero .hero-bajada { color: #dfe1e3; font-size: 16px; line-height: 24px; max-width: 720px; }
+.rd-hero-txt { display: grid; gap: 8px; min-width: 0; }
+.rd-hero #rd-meta { display: grid; gap: 8px; min-width: 0; }
+.rd-hero .rd-meta { display: grid; grid-template-columns: repeat(5, minmax(96px, auto)); gap: 8px; max-width: none; margin: 0; padding: 0; border: 0; }
+.rd-hero .rd-meta > div { background: #ffffff14; border: 1px solid #ffffff26; border-radius: 16px; padding: 8px 14px; min-width: 0; font-size: 12px; line-height: 16px; color: #dfe1e3; }
+.rd-hero .rd-meta > div:first-child { border-left: 4px solid #d71920; }
+.rd-hero .rd-meta strong { display: block; font: 500 24px/28px Rubik, "Segoe UI", sans-serif; color: #fff; margin: 0; }
+.rd-hero .rd-avance { max-width: none; display: grid; grid-template-columns: auto minmax(80px, 1fr); align-items: center; gap: 12px; font-size: 12px; line-height: 16px; color: #dfe1e3; }
 .rd-avance b { color: var(--c-gray-000); font-weight: 500; }
-.rd-barra { height: 8px; border-radius: 99px; background: var(--c-gray-800); overflow: hidden; }
+.rd-hero .rd-barra { height: 6px; border-radius: 99px; background: #ffffff26; overflow: hidden; }
 .rd-barra span { display: block; height: 100%; border-radius: 99px; background: #1f7e5a; transition: width .5s ease; }
+.rd-hero .rdd { grid-column: 1 / -1; margin-top: 4px; }
+.rd-hero .rdd .btn { min-height: 40px; padding-top: 0; padding-bottom: 0; }
 
 main#rd-main { gap: var(--c-spacing-7); padding-top: var(--c-spacing-5); }
 .rd-aviso { border-radius: var(--c-border-radius-small); padding: var(--c-spacing-3) var(--c-spacing-4); font-size: 14px; line-height: 20px; }
@@ -91,14 +102,19 @@ main#rd-main { gap: var(--c-spacing-7); padding-top: var(--c-spacing-5); }
 .rd-toast button:hover { background: var(--c-gray-800); }
 .rd-toast button:focus-visible { outline: 2px solid transparent; box-shadow: var(--shadow-focus-regular); }
 
+@media (max-width: 1100px) { .rd-hero .hero-in { grid-template-columns: 1fr; } }
 @media (max-width: 1023px) {
-  .rd-hero h1 { font-size: 34px; line-height: 38px; }
   .rd-cols3 { grid-template-columns: 1fr; }
   .rd-filtros { position: static; }
+}
+@media (max-width: 860px) {
+  .rd-hero h1 { font-size: 30px; line-height: 34px; }
+  .rd-hero .rd-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rd-hero .rd-meta > div { padding: 6px 10px; }
+  .rd-hero .rd-meta strong { font-size: 20px; line-height: 24px; }
 }
 @media (max-width: 760px) {
   .rd-temas, .rd-cols, .rd-dias { grid-template-columns: 1fr; }
   .rd-b { min-height: 44px; }
   .rd-acc { justify-content: flex-start; }
-  .rd-meta strong { font-size: 32px; line-height: 36px; }
 }
