@@ -1,4 +1,4 @@
-/* ==TORRE== Torre de control de las automatizaciones (T-041, D-217) · v0.2
+/* ==TORRE== Torre de control de las automatizaciones (T-041, D-217) · v0.2.1 (E5b: semáforo a la hora del estado)
    Lee torre/estado.json (repo privado, con la clave del Seguimiento) o, en la prueba, estado-demo.json.
    Lógica pura arriba (se prueba con node), interfaz abajo. Sin dependencias. */
 (function (raiz) {
@@ -247,7 +247,7 @@
     doc.querySelectorAll(".tc-vistas button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.vista === st.vista)); });
     var v = { hoy: vistaHoy, casos: vistaCasos, prod: vistaProd, hist: vistaHist }[st.vista];
     $("tc-vista").innerHTML = v();
-    $("tc-version").textContent = "Torre de control v0.2 · estado generado " + ddmm(E.generado.slice(0, 10)) + " " + hhmm(E.generado) + " por " + E.por + (raiz.TORRE_FUENTE === "demo" ? " · DATOS DE PRUEBA" : "") + (E.nota ? " · " + E.nota : "");
+    $("tc-version").textContent = "Torre de control v0.2.1 · semáforo a la hora del estado, generado " + ddmm(E.generado.slice(0, 10)) + " " + hhmm(E.generado) + " por " + E.por + (raiz.TORRE_FUENTE === "demo" ? " · DATOS DE PRUEBA" : "") + (E.nota ? " · " + E.nota : "");
   }
 
   function iniciar() {
@@ -259,7 +259,11 @@
       else if (b.dataset.color) { st.color = b.dataset.color; pintar(); }
     });
     cargar().then(function (j) {
-      E = j; AHORA = raiz.TORRE_AHORA || new Date().toISOString();
+      E = j; AHORA = raiz.TORRE_AHORA || E.generado || new Date().toISOString();
+      E.automatizaciones.forEach(function (a) { // el ciclo que generó el estado es la última corrida de la Torre
+        if (a.id === "t041" && E.generado && (!a.ultima || !a.ultima.inicio || a.ultima.inicio < E.generado))
+          a.ultima = { inicio: E.generado, fin: E.generado, estado_flujo: "Succeeded", resultado_agente: "ok", nota: (a.ultima && a.ultima.nota) || "" };
+      });
       $("tc-estado").hidden = true; $("tc-app").hidden = false; pintar();
     }).catch(function (e) {
       var a = $("tc-estado"); a.className = "tc-aviso tc-aviso--error";
