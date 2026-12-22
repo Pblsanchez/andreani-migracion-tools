@@ -4,6 +4,8 @@
    Lee accesos/accesos.json de la memoria privada con la clave del Seguimiento (SEG_GH). Sin dependencias ni CDN.
    Estado local en UNA sola clave chica: andreani.accesos.v1 = {"f":[fijados],"c":{id:clics},"h":{id:[mañana,mediodía,tarde]}} (D-182). */
 /* v0.4.2 (T-035): los accesos web abren en una pestana nueva (target _blank + noopener; las apps de escritorio siguen en la misma pestana). */
+/* v0.5 (T-043, D-221): enganches para el modo «Ordenar» de ordenar.js (ACC_ORDENAR): cada lista lleva data-lista, los grupos
+   respetan _pos (el orden guardado) y en modo ordenar las teclas 1–8 y / no abren nada. Sin ordenar.js funciona igual que antes. */
 (function (g) {
   "use strict";
   var RUTA = "/contents/accesos/accesos.json?ref=main";
@@ -85,9 +87,13 @@
   }
 
   function lista(d) { return d && Array.isArray(d.accesos) ? d.accesos : []; }
+  /* Dentro de un grupo: el orden guardado (_pos, T-043) si lo hay; si no, por visitas30 */
   function grupoItems(acc, gid) {
     return acc.map(function (a, i) { return [a, i]; }).filter(function (p) { return p[0].grupo === gid && !p[0].diario; })
-      .sort(function (p, q) { return ((q[0].visitas30 || 0) - (p[0].visitas30 || 0)) || (p[1] - q[1]); })
+      .sort(function (p, q) {
+        if (p[0]._pos != null && q[0]._pos != null) return p[0]._pos - q[0]._pos;
+        return ((q[0].visitas30 || 0) - (p[0].visitas30 || 0)) || (p[1] - q[1]);
+      })
       .map(function (p) { return p[0]; });
   }
   /* Arma las 4 zonas: diario, grupos del centro, sistemas (por subgrupo) y «A mano» */
@@ -163,6 +169,7 @@
     (hijos || []).forEach(function (h) { if (h != null) n.appendChild(typeof h === "string" ? doc.createTextNode(h) : h); });
     return n;
   }
+  function ordenando() { return !!(g.ACC_ORDENAR && g.ACC_ORDENAR.activo && g.ACC_ORDENAR.activo()); }
   function ahora() { return g.ACCESOS_DEMO_HORA ? new Date(g.ACCESOS_DEMO_HORA) : new Date(); }
   function anunciar(t) { var a = $("acc-anuncio"); if (a) { a.textContent = ""; setTimeout(function () { a.textContent = t; }, 30); } }
   function guardar() { EST = estadoLimpiar(EST, lista(DATOS).map(function (a) { return a.id; })); estadoGuardar(EST); }
@@ -233,8 +240,9 @@
     if (a.tipo !== "recordatorio" || forma === "mini") c.appendChild(pin(a));
     return el("li", { "data-id": a.id }, [c]);
   }
-  function ul(items, forma, clase, numerar, extra) {
-    return el("ul", { "class": "acc-lista " + clase }, items.map(function (a, i) { return li(a, forma, numerar && i < 8 ? i + 1 : 0, extra ? extra(a) : null); }));
+  /* listaId (T-043): nombre de la lista para el modo ordenar («diario», «fijados» o el id del grupo); sin él la lista no se ordena */
+  function ul(items, forma, clase, numerar, extra, listaId) {
+    return el("ul", { "class": "acc-lista " + clase, "data-lista": listaId || null }, items.map(function (a, i) { return li(a, forma, numerar && i < 8 ? i + 1 : 0, extra ? extra(a) : null); }));
   }
   function panel(id, num, ceja, titulo, n, desc, hijos) {
     var cab = el("div", { "class": "acc-pcab" }, [
@@ -261,28 +269,29 @@
       })));
     } else siempre = el("p", { "class": "acc-siempre acc-siempre-vacio" }, ["«Lo de siempre " + FRANJAS[fr] + "» se arma solo con lo que abrís a cada hora."]);
     var p1 = panel("diario", "01", "Todos los días", "A un clic", m.diario.length, "Teclas 1 a " + Math.min(8, m.diario.length) + " · los que abrís siempre",
-      [siempre, ul(m.diario, "tile", "acc-tiles", true)]);
+      [siempre, ul(m.diario, "tile", "acc-tiles", true, null, "diario")]);
     /* 02 · Grupos */
     var nG = m.grupos.reduce(function (s, x) { return s + x.items.length; }, 0);
     var p2 = panel("grupos", "02", "Por tema", "Grupos", m.grupos.length, nG + " accesos ordenados por uso",
       [el("div", { "class": "acc-gtarjetas" }, m.grupos.map(function (x) {
         return el("section", { "class": "acc-gtar", "aria-labelledby": "acc-g-" + x.id }, [
           el("h3", { id: "acc-g-" + x.id }, [x.nombre, el("span", { "class": "acc-gn" }, [String(x.items.length)])]),
-          ul(x.items, "fila", "acc-filas")]);
+          ul(x.items, "fila", "acc-filas", false, null, x.id)]);
       }))]);
     /* 03 · Sistemas */
     var p3 = panel("sistemas", "03", "Sistemas", "Sistemas", m.nSistemas, "DMS, Andreani, CRM y Power Platform",
-      m.sistemas.reduce(function (r, x) { return r.concat([sub(x.nombre), ul(x.items, "puerta", "acc-puertas")]); }, []));
+      m.sistemas.reduce(function (r, x) { return r.concat([sub(x.nombre), ul(x.items, "puerta", "acc-puertas", false, null, x.id)]); }, []));
     /* 04 · A mano */
     var h4 = [];
     h4.push(sub("Fijados"));
-    h4.push(m.fijados.length ? ul(m.fijados, "mini", "acc-minis acc-fijados") : el("p", { "class": "acc-vacio" }, ["Tocá el pin de cualquier acceso para tenerlo acá."]));
+    h4.push(m.fijados.length ? ul(m.fijados, "mini", "acc-minis acc-fijados", false, null, "fijados") : el("p", { "class": "acc-vacio" }, ["Tocá el pin de cualquier acceso para tenerlo acá."]));
     if (m.usados.length) { h4.push(sub("Más usados en este navegador")); h4.push(ul(m.usados, "mini", "acc-minis", false, function (a) { return EST.c[a.id] || 0; })); }
-    if (m.escritorio.length) { h4.push(sub("Escritorio")); h4.push(ul(m.escritorio, "mini", "acc-minis acc-escr")); }
+    if (m.escritorio.length) { h4.push(sub("Escritorio")); h4.push(ul(m.escritorio, "mini", "acc-minis acc-escr", false, null, "escritorio")); }
     var p4 = panel("amano", "04", "A mano", "A mano", m.nAmano, "Lo que fijaste, lo que más abrís y las apps de escritorio", h4);
     cuerpo.appendChild(el("div", { "class": "acc-col acc-col-amano" }, [p4]));
     cuerpo.appendChild(el("div", { "class": "acc-col acc-col-centro" }, [p1, p2]));
     cuerpo.appendChild(el("div", { "class": "acc-col acc-col-sist" }, [p3]));
+    if (g.ACC_ORDENAR && g.ACC_ORDENAR.decorar) g.ACC_ORDENAR.decorar(cuerpo);
   }
   /* Cabecera: saludo, fecha y barra de la jornada; fondo al bajar */
   function reloj() {
@@ -301,7 +310,7 @@
   /* ---------- ventana de búsqueda ---------- */
   function dlgAbierto() { var d = $("acc-dlg"); return d && !d.hidden; }
   function abrirDlg() {
-    if (!DATOS) return;
+    if (!DATOS || ordenando()) return;
     ABRIO = doc.activeElement;
     var d = $("acc-dlg"), q = $("acc-q");
     d.hidden = false; doc.body.classList.add("acc-sin-scroll");
@@ -355,11 +364,23 @@
   function mostrar(d) {
     DATOS = d;
     EST = estadoLimpiar(estadoLeer(), lista(d).map(function (a) { return a.id; }));
+    /* T-043: si está ordenar.js, aplica el orden guardado (copia del navegador ya, la del repo cuando llegue) */
+    if (g.ACC_ORDENAR && g.ACC_ORDENAR.preparar) {
+      try {
+        DATOS = g.ACC_ORDENAR.preparar(d, {
+          est: function () { return EST; },
+          fijar: function (f) { EST.f = f; guardar(); },
+          poner: function (nd) { DATOS = nd; pintar(); },
+          anunciar: anunciar,
+          aviso: function (t, err) { estado(t, err); }
+        }) || d;
+      } catch (e) { DATOS = d; }
+    }
     estado("");
     $("acc-clave").hidden = true;
     $("acc-cuerpo").hidden = false;
     $("acc-abrir").disabled = false;
-    var m = armar(d, EST);
+    var m = armar(DATOS, EST);
     var pie = $("acc-meta"); if (pie) pie.textContent = m.total + " accesos" + (d.actualizado ? " · actualizado el " + fecha(d.actualizado) : "");
     reloj(); pintar();
   }
@@ -410,6 +431,7 @@
     });
     doc.addEventListener("keydown", function (ev) {
       if (!DATOS) return;
+      if (ordenando()) return; /* T-043: en modo ordenar las teclas las maneja ordenar.js */
       if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && (ev.key === "k" || ev.key === "K")) { ev.preventDefault(); if (dlgAbierto()) cerrarDlg(); else abrirDlg(); return; }
       if (dlgAbierto()) { if (ev.key === "Escape") cerrarDlg(); return; }
       if (ev.ctrlKey || ev.metaKey || ev.altKey || enCampo(ev.target)) return;
