@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Tu día · Resumen diario</title>
-<!-- T-039 · D-211, D-212 · v1.2 (T-044, D-222: actualizar a demanda) · Detalle del resumen diario. Sin datos en este archivo: los lee del repo privado con la clave de cada navegador (D-035). -->
+<!-- T-039 · D-211, D-212 · v1.2.1 (T-044, D-222: actualizar a demanda; encabezado delgado como la Torre y el Mapa) · Detalle del resumen diario. Sin datos en este archivo: los lee del repo privado con la clave de cada navegador (D-035). -->
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../portal.css?v=2.2">
-<link rel="stylesheet" href="rd.css?v=1.1">
+<link rel="stylesheet" href="rd.css?v=1.2">
 </head>
 <body>
 <a class="skip-link" href="#rd-main">Saltar al contenido</a>
@@ -23,19 +23,14 @@
   </div>
 </header>
 
-<section class="hero rd-hero" aria-labelledby="rd-titulo">
-  <svg class="hero-deco" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-    <circle cx="300" cy="300" r="280"/><circle cx="300" cy="300" r="210"/><circle cx="300" cy="300" r="140"/>
-    <circle class="r" cx="300" cy="300" r="175"/>
-    <g class="g"><circle class="p" cx="300" cy="20" r="7"/><circle class="p" cx="510" cy="300" r="5"/><circle class="p" cx="160" cy="300" r="4"/></g>
-  </svg>
-  <div class="hero-in">
-    <span class="eyebrow anim" id="rd-eyebrow">Resumen diario</span>
-    <h1 id="rd-titulo" class="anim">Tu día, <em>qué mirar primero.</em></h1>
-    <p class="hero-bajada anim" id="rd-bajada">Mails, Teams, reuniones, compromisos y proyectos en un solo lugar.</p>
-    <div class="anim" id="rd-meta" aria-live="polite"></div>
+<section class="hero rd-hero" aria-labelledby="rd-titulo"><div class="hero-in">
+  <p class="eyebrow" id="rd-eyebrow">Resumen diario</p>
+  <div class="rd-hero-txt">
+    <h1 id="rd-titulo">Tu día, <em>qué mirar primero.</em></h1>
+    <p class="hero-bajada" id="rd-bajada">Mails, Teams, reuniones, compromisos y proyectos en un solo lugar.</p>
   </div>
-</section>
+  <div id="rd-meta" aria-live="polite"></div>
+</div></section>
 
 <main id="rd-main" tabindex="-1">
   <p id="rd-aviso" class="rd-aviso info" role="status" hidden></p>
@@ -85,7 +80,7 @@
 
 <footer class="footer">
   <div class="footer-in">
-    <span>Andreani · Tu día · v1.2 · <span id="rd-pie"></span></span>
+    <span>Andreani · Tu día · v1.2.1 · <span id="rd-pie"></span></span>
     <span><a href="../seguimiento/">Seguimiento de actividades</a> · <button type="button" id="rd-salir">Desconectar la clave</button></span>
   </div>
 </footer>
