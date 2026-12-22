@@ -24,7 +24,7 @@
       <img src="icono.svg" alt="" width="64" height="64">
       <div><span class="eyebrow">Centro de accesos · guía</span><h1 id="g-titulo">Tenerlo siempre a mano</h1></div>
     </div>
-    <p class="hero-bajada">Cómo abrirlo al iniciar el navegador, con el botón de inicio o desde la barra de tareas, y los atajos de la página.</p>
+    <p class="hero-bajada">Cómo abrirlo al iniciar el navegador, con el botón de inicio o desde la barra de tareas, los atajos de la página y cómo ordenar los accesos a tu gusto.</p>
     <div class="hero-cta"><a class="btn btn-secondary btn-claro" href="./">Abrir el Centro de accesos</a></div>
   </div>
 </section>
@@ -78,9 +78,9 @@
       <thead><tr><th scope="col">Qué</th><th scope="col">Cómo</th></tr></thead>
       <tbody>
         <tr><td>Buscar un acceso</td><td><kbd>Ctrl</kbd> + <kbd>K</kbd> o <kbd>/</kbd> (o el buscador de arriba) abre la ventana de búsqueda. Escribí (por ejemplo «powe» o «dms»), movete con <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> abre y <kbd>Esc</kbd> cierra. Sin escribir nada muestra tus fijados y «Todos los días».</td></tr>
-        <tr><td>Abrir «Todos los días»</td><td>Teclas <kbd>1</kbd> a <kbd>8</kbd>, en el orden de las tarjetas (el número aparece en cada una).</td></tr>
+        <tr><td>Abrir «Todos los días»</td><td>Teclas <kbd>1</kbd> a <kbd>8</kbd>, en el orden de las tarjetas (el número aparece en cada una). Si los reordenás, las teclas siguen el orden nuevo.</td></tr>
         <tr><td>Lo de siempre a esta hora</td><td>Botones arriba de «Todos los días» con lo que más abrís en esta franja (mañana, mediodía o tarde), desde 2 clics. Se arma solo en ese navegador.</td></tr>
-        <tr><td>Fijar un acceso</td><td>Pasá el mouse y tocá el pin; queda en «A mano · Fijados». Otra vez para desfijar.</td></tr>
+        <tr><td>Fijar un acceso</td><td>Pasá el mouse y tocá el pin; queda en «A mano · Fijados». Otra vez para desfijar. Los fijados son de cada navegador.</td></tr>
         <tr><td>Más usados</td><td>En «A mano», con tus clics en ese navegador (desde 3 clics). No se comparte entre Chrome y Edge.</td></tr>
         <tr><td>Ir a una sección</td><td>Diario · Grupos · Sistemas · A mano, en la cabecera (en pantallas anchas).</td></tr>
         <tr><td>Dónde se abren</td><td>Los accesos web se abren en una pestaña nueva, así el Centro de accesos queda abierto. Las apps de escritorio (Teams, VS Code) se abren como siempre.</td></tr>
@@ -89,14 +89,30 @@
     </table>
   </section>
 
+  <section class="g-sec" id="ordenar" aria-labelledby="g-ordenar">
+    <h2 id="g-ordenar">Ordenar los accesos</h2>
+    <p>Tocá <b>⇅ Ordenar</b> en la cabecera (o la tecla <kbd>O</kbd>). Mientras estás en este modo, un clic no abre nada: solo se mueven las tarjetas. Arriba aparece una barra con la ayuda y los botones.</p>
+    <table class="g-tabla">
+      <thead><tr><th scope="col">Qué</th><th scope="col">Cómo</th></tr></thead>
+      <tbody>
+        <tr><td>Mover dentro de un bloque</td><td>Arrastrá la tarjeta (mouse o dedo) y soltala donde querés; un hueco punteado muestra dónde cae. Sirve en «Todos los días», en cada grupo, en Sistemas, en Fijados y en Escritorio.</td></tr>
+        <tr><td>Sumar a «Todos los días»</td><td>Arrastrá un acceso de su grupo a «Todos los días». Tiene 8 lugares: si está lleno, soltalo encima de otro, que vuelve a su grupo.</td></tr>
+        <tr><td>Sacar de «Todos los días»</td><td>Arrastralo a su grupo. Un acceso no se puede pasar a otro grupo distinto del suyo.</td></tr>
+        <tr><td>Con teclado</td><td><kbd>Tab</kbd> hasta la tarjeta, <kbd>Espacio</kbd> la toma, <kbd>↑</kbd> <kbd>↓</kbd> la mueven, <kbd>Espacio</kbd> la suelta, <kbd>T</kbd> la mete o la saca de «Todos los días» y <kbd>Esc</kbd> deshace el movimiento.</td></tr>
+        <tr><td>Guardar</td><td><b>Listo</b> guarda el orden y lo vas a ver igual en todas tus compus (se guarda con tu clave de GitHub). <b>Cancelar</b> o <kbd>Esc</kbd> sale sin guardar. <b>Volver al orden original</b> deja todo como venía.</td></tr>
+        <tr><td>Si no se pudo guardar</td><td>Aparece un aviso arriba. El orden queda en ese navegador y se sube solo la próxima vez que abras la página.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
   <section class="g-sec" aria-labelledby="g-cambios">
     <h2 id="g-cambios">Sumar o cambiar accesos</h2>
-    <p>La lista vive en la memoria privada del agente. Pedíselo al agente («sumá X al Centro de accesos») y aparece la próxima vez que abras la página.</p>
+    <p>La lista vive en la memoria privada del agente. Pedíselo al agente («sumá X al Centro de accesos») y aparece la próxima vez que abras la página. Un acceso nuevo aparece al final de su bloque; después lo podés ordenar.</p>
   </section>
 </main>
 <footer class="footer">
   <div class="footer-in">
-    <span>Andreani · Centro de accesos · Guía v0.4.2</span>
+    <span>Andreani · Centro de accesos · Guía v0.5</span>
     <span>Esta guía no tiene datos privados.</span>
   </div>
 </footer>

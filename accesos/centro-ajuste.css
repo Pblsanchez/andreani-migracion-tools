@@ -14,4 +14,24 @@
 .acc-fila, .acc-mini, .acc-puerta, .acc-tile { min-width: 0; max-width: 100%; }
 .acc-fila .acc-nom, .acc-mini .acc-nom { flex: 1 1 auto; }
 .acc-punto, .acc-ic, .acc-meta, .acc-copiar { flex: none; }
-.acc-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; line-height: 30px; }
+.acc-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; line-height: 30px; }
+
+/* v0.5.1 (T-043, pedido de Pablo): cabecera con fondo grafito, como la Torre, el Mapa y «Tu día» (D-045: grafito + blanco + rojo) */
+.cab, .cab.con-fondo { background: var(--c-gray-800); border-bottom-color: var(--c-gray-800); }
+.cab.con-fondo { box-shadow: 0 6px 16px #1d202340; }
+.cab .logo { color: var(--c-red-400); }
+.cab-hola b { color: var(--c-gray-000); }
+.cab-fecha, .cab-jor span:last-child { color: var(--c-gray-100); }
+.cab-jor-barra { background: var(--c-gray-600); }
+.cab-jor-barra i { background: var(--c-red-400); }
+.cab-nav a, .cab-herr > a, .cab-mas summary { color: var(--c-gray-000); }
+.cab-nav a:hover, .cab-herr > a:hover, .cab-mas summary:hover { background: #ffffff1f; }
+.cab-buscar { border-color: var(--c-gray-000); }
+.cab-buscar:hover { border-color: var(--c-red-400); }
+.cab a:focus-visible, .cab button:focus-visible, .cab-mas summary:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 2px var(--c-gray-800), 0 0 0 4px var(--c-gray-000); }
+.cab .acc-ord-btn { background: transparent; border-color: #ffffff66; color: var(--c-gray-000); }
+.cab .acc-ord-btn:hover { border-color: var(--c-gray-000); }
+.cab .acc-ord-btn[aria-pressed=true] { background: var(--c-red-600); border-color: var(--c-red-600); color: var(--c-gray-000); }
+.acc-ord-barra { top: 76px; }
+@media (max-width: 1439px) { .acc-ord-barra { top: 132px; } }
+@media (max-width: 760px) { .acc-ord-barra { top: 0; } }
