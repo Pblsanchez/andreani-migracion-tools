@@ -14,7 +14,7 @@
 .acc-fila, .acc-mini, .acc-puerta, .acc-tile { min-width: 0; max-width: 100%; }
 .acc-fila .acc-nom, .acc-mini .acc-nom { flex: 1 1 auto; }
 .acc-punto, .acc-ic, .acc-meta, .acc-copiar { flex: none; }
-.acc-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; line-height: 30px; }
+.acc-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; line-height: 30px; }
 
 /* v0.5.1 (T-043, pedido de Pablo): cabecera con fondo grafito, como la Torre, el Mapa y «Tu día» (D-045: grafito + blanco + rojo) */
 .cab, .cab.con-fondo { background: var(--c-gray-800); border-bottom-color: var(--c-gray-800); }
