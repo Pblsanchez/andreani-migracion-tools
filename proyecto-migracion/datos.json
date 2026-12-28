@@ -3,9 +3,9 @@
   "proyecto": {
     "nombre": "Migración Integra → DMS",
     "bajada": "Seguimiento de los frentes del proyecto: qué se logró, qué está en curso, qué sigue y quién lo tiene.",
-    "actualizado": "2026-12-16",
-    "estado_general": "De los 8 frentes de la migración, 1 está finalizado y 7 en curso. Se sumó el frente Migración masiva de contratos y Ciclos de vida volvió a en curso para controlar casos de lo migrado. La reunión del 10/12 repasó los temas para el piloto y las 2 primeras olas: PyME y Encomienda Corporativa. La ola de financiero es la última (se habló de octubre/noviembre 2027). Los próximos pasos con fecha vencen desde la semana del 21/12: equivalencias de eventos, espejo de FC del piloto, estrategia del relevamiento comercial y reunión de seguimiento del piloto el 29/12.",
-    "fuentes": "Presentación de seguimiento del 09/12 (Jesica Sosa), tareas del Planner «Proyecto Migración DMS» (exportado el 10/12) y transcripciones de las reuniones «Migración DMS-Temas pendientes» del 09/12 y «Planeamiento migración DMS - Olas 1 y 2» del 10/12."
+    "actualizado": "2026-12-28",
+    "estado_general": "De los 7 frentes de la migración, 1 está finalizado y 6 en curso. En estandarización en paralelo hay 5 frentes: 4 en curso y 1 pendiente; se sumó el frente SLA y Migración masiva de contratos pasó a estandarización en paralelo (no es bloqueante). La reunión del 10/12 repasó los temas para el piloto y las 2 primeras olas: PyME y Encomienda Corporativa. La ola de financiero es la última (se habló de octubre/noviembre 2027). La reunión del 29/12 hace un repaso rápido de todos los temas (se suman Francisco De Marco y Ernesto Molina) y deja para el final el formulario del relevamiento comercial. Los temas con Sergio Becerra quedan para la primera semana de enero, cuando vuelva de vacaciones.",
+    "fuentes": "Presentación de seguimiento del 09/12 (Jesica Sosa), tareas del Planner «Proyecto Migración DMS» (exportado el 10/12) y transcripciones de las reuniones «Migración DMS-Temas pendientes» del 09/12, «Planeamiento migración DMS - Olas 1 y 2» del 10/12 y «Repaso de temas para reunión del 29-12» del 28/12."
   },
   "personas": {
     "JS": "Jesica Sosa",
@@ -21,7 +21,8 @@
     "SB": "Sergio Becerra",
     "AL": "Abril López",
     "AC": "Ariel Cabezas",
-    "EM": "Ernesto Molina"
+    "EM": "Ernesto Molina",
+    "MC": "María Casal"
   },
   "frentes": [
     {
@@ -32,25 +33,26 @@
       "resumen": "Cliente piloto definido: DEVELOPTIK S.A. – INFINIT, e-commerce de 500 a 1.000 envíos, con todos los servicios. Pedro Lafonte es el responsable de los contratos LDP a migrar; ya los revisó y detectó algunos errores.",
       "acuerdo": "Usar el piloto para revisar el espejo de facturación (LDP) en Integra y DMS. Las actualizaciones de precios por adecuación no impactan solas en los 2 sistemas. Pedro Lafonte trabaja en un modelo de adecuación con espejo B2C/DMS, planificado para el año que viene.",
       "involucrados": ["JS", "PS", "PM", "PL", "GC", "JF", "EM"],
-      "actualizado": "2026-12-14",
+      "actualizado": "2026-12-28",
       "actualizado_por": "JS",
       "pasos": [
         { "id": "piloto-espejo", "que": "Revisar el espejo de FC en ambos sistemas con el lote de contratos del piloto", "quien": ["JS", "PS", "PM"], "vence": "2026-12-22", "estado": "abierto" },
-        { "id": "piloto-errores", "que": "Confirmar con Pedro Lafonte si los contratos con errores quedaron corregidos", "quien": ["PS", "PL"], "vence": "", "estado": "abierto" },
-        { "id": "piloto-adecuaciones", "que": "Controlar a mano en ambos sistemas las adecuaciones de precio de los contratos del piloto", "quien": ["PL", "GC", "JF"], "vence": "", "estado": "abierto" },
-        { "id": "piloto-seguimiento", "que": "Reunión de seguimiento de estos temas el martes 29/12, sumando a Ernesto Molina (migración de libros de precios) porque Pedro Lafonte está de vacaciones", "quien": ["PM", "PS"], "vence": "2026-12-29", "estado": "abierto" }
+        { "id": "piloto-errores", "que": "Samuel confirmó que corrió todos los contratos; confirmar con Ernesto Molina en la reunión del 29/12 que quedaron OK (Pedro Lafonte está de vacaciones hasta el 08/01)", "quien": ["PS", "EM"], "vence": "2026-12-29", "estado": "abierto" },
+        { "id": "piloto-adecuaciones", "que": "Pasarle a Administración Comercial que toda adecuación de precio de los contratos del piloto se cargue en los libros de precios de ambos FISA, hasta que TI haga el impacto automático", "quien": ["PL", "GC", "JF"], "vence": "", "estado": "abierto" },
+        { "id": "piloto-seguimiento", "que": "Reunión de seguimiento de estos temas el martes 29/12, sumando a Ernesto Molina (migración de libros de precios) porque Pedro Lafonte está de vacaciones", "quien": ["PM", "PS"], "vence": "2026-12-29", "estado": "abierto" },
+        { "id": "piloto-libros", "que": "Ver en la reunión del 29/12 la prueba de libros de precios en ambientes bajos que pidió Ernesto Molina: pasarle clientes/contratos de prueba (antes tiene que haber envíos en DMS)", "quien": ["JS", "PS", "EM"], "vence": "2026-12-29", "estado": "abierto" }
       ]
     },
     {
       "id": "masiva",
       "nombre": "Migración masiva de contratos",
-      "tipo": "migracion",
+      "tipo": "estandarizacion",
       "estado": "en-curso",
       "resumen": "Los contratos se van a migrar de forma masiva, encadenando las tareas de DMS (programa de Pablo Lugo) con las de Integra.",
-      "acuerdo": "Responsable: Sergio Becerra.",
+      "acuerdo": "Responsable: Sergio Becerra. No es bloqueante para la migración: es una mejora que propone Sergio Becerra. No se trata el 29/12 porque Sergio está de vacaciones.",
       "involucrados": ["SB", "AL"],
-      "actualizado": "2026-12-11",
-      "actualizado_por": "PS",
+      "actualizado": "2026-12-28",
+      "actualizado_por": "JS",
       "pasos": [
         { "id": "masiva-programa", "que": "Armar el programa de migración masiva encadenando las tareas de DMS (programa de Pablo Lugo) con las de Integra, marcando en Integra los contratos desactivados y guardando el número de contrato de Integra", "quien": ["SB"], "vence": "", "estado": "abierto" },
         { "id": "masiva-numeracion", "que": "Sumar a Abril López para definir cómo se orquesta la numeración", "quien": ["SB"], "vence": "", "estado": "abierto" }
@@ -73,15 +75,16 @@
       "nombre": "Reportes de ACyO + Cobranzas",
       "tipo": "migracion",
       "estado": "en-curso",
-      "resumen": "Se identificaron los reportes que se usan para tareas de facturación y cobranzas. Se informó la migración de Crystal a Power BI para los soportes de FC. Hay 15 a 20 reportes detectados de los más de 200 de Crystal. Lidera Abril López, que espera el análisis de Facundo Galván desde la semana del 14/12.",
+      "resumen": "Se identificaron los reportes que se usan para tareas de facturación y cobranzas. Se informó la migración de Crystal a Power BI para los soportes de FC. Hay 15 a 20 reportes detectados de los más de 200 de Crystal. Lidera Abril López, que espera el análisis de Facundo Galván desde la semana del 14/12. El equipo de Abril López garantiza los reportes ya relevados (facturación y cobranzas); Jezabel releva lo que consumen los procesamientos de operaciones; para el resto, apagar y que levanten la mano. Enero es transición y el apagado de Crystal sería a fines de enero.",
       "acuerdo": "Horizonte informado para Power BI: fines de 2026.",
       "involucrados": ["JS", "PS", "PM", "GC", "JF", "AL"],
-      "actualizado": "2026-12-14",
+      "actualizado": "2026-12-28",
       "actualizado_por": "JS",
       "pasos": [
         { "id": "reportes-pbi", "que": "Monitorear el avance de la migración de Crystal a Power BI", "quien": ["JS", "PS", "PM"], "vence": "2026-12-31", "estado": "abierto" },
         { "id": "reportes-destinatarios", "que": "Identificar con Abril López los destinatarios de la reportería de Crystal (pedido de Facundo Galván)", "quien": ["PS"], "vence": "", "estado": "abierto" },
-        { "id": "reportes-mesa", "que": "Armar con Abril López la mesa de reportería, sumando a Gustavo Cepeda y Jonathan Faragure, cuando llegue ese análisis", "quien": ["PS", "AL"], "vence": "", "estado": "abierto" }
+        { "id": "reportes-mesa", "que": "Armar con Abril López la mesa de reportería, sumando a Gustavo Cepeda y Jonathan Faragure, cuando llegue ese análisis", "quien": ["PS", "AL"], "vence": "", "estado": "abierto" },
+        { "id": "reportes-plazo", "que": "Preguntarle a Abril López cómo viene y si hay que extender el plazo a la primera quincena de enero", "quien": ["PS"], "vence": "2026-12-29", "estado": "abierto" }
       ]
     },
     {
@@ -105,19 +108,20 @@
       "tipo": "migracion",
       "estado": "en-curso",
       "resumen": "Equivalencias de eventos entre Integra y DMS para poder enviar notificaciones. Relevamiento de Luis Brites (16/12) sobre 73 eventos de Integra: 34 tienen el mismo nombre en DMS, 20 tienen una posible equivalencia con otro nombre (falta validarlas con Sergio Becerra; en 16 el evento de DMS junta varios eventos de Integra) y 19 no tienen equivalencia clara: 3 de gestión telefónica y 16 de otros temas (rendición y cobranza, destrucción y marcas, motivos de no entrega, documentación y otros). El módulo de gestión telefónica no está en DMS (desarrollo futuro, se habla de 2027): no afecta la ola 1, poco la ola 2 y frena la ola de financiero.",
-      "acuerdo": "Luis Brites releva los eventos con y sin equivalencia y coordina con Sergio Becerra.",
-      "involucrados": ["LB", "SB", "JS", "PS", "PM", "ALA"],
-      "actualizado": "2026-12-16",
-      "actualizado_por": "PS",
+      "acuerdo": "Luis Brites releva los eventos con y sin equivalencia y coordina con Sergio Becerra. Confirmado el 28/12: la única que falta es gestión telefónica.",
+      "involucrados": ["LB", "SB", "JS", "PS", "PM", "ALA", "MC"],
+      "actualizado": "2026-12-28",
+      "actualizado_por": "JS",
       "enlace": { "texto": "Ver las equivalencias de eventos Integra → DMS", "url": "https://pblsanchez.github.io/andreani-migracion-tools/proyecto-migracion/eventos-notificaciones.html" },
       "pasos": [
         { "id": "eventos-desc", "que": "Aclarar las descripciones de eventos poco claras", "quien": ["LB"], "vence": "2026-12-21", "estado": "abierto" },
         { "id": "eventos-faltantes", "que": "Validar en DMS la asignación a caja: figura con el mismo nombre en «Trazas DMS» en el relevamiento del 16/12", "quien": ["LB"], "vence": "", "estado": "hecho" },
-        { "id": "eventos-validar", "que": "Validar con Sergio Becerra las 20 posibles equivalencias", "quien": ["LB", "SB"], "vence": "", "estado": "abierto" },
+        { "id": "eventos-validar", "que": "Validar con Sergio Becerra las 20 posibles equivalencias (queda para cuando vuelva Sergio Becerra de vacaciones, primera semana de enero)", "quien": ["LB", "SB"], "vence": "", "estado": "abierto" },
         { "id": "eventos-olas", "que": "Identificar en qué ola tiene más o menos presencia cada evento de las notificaciones", "quien": ["LB"], "vence": "", "estado": "abierto" },
         { "id": "eventos-servicios", "que": "Validar la hipótesis de Luis Brites: «Trazas» puede ser de los dos sistemas (Integra y DMS) y «Trazas DMS» es solo de DMS", "quien": ["SB"], "vence": "", "estado": "abierto" },
         { "id": "eventos-piloto", "que": "Sumar el contrato del piloto a las notificaciones y seguir la traza", "quien": ["LB"], "vence": "", "estado": "abierto" },
-        { "id": "eventos-telefonica", "que": "Revisar en la mesa de gobierno el módulo de gestión telefónica como bloqueante para la ola de financiero", "quien": ["ALA", "PM"], "vence": "", "estado": "abierto" }
+        { "id": "eventos-telefonica", "que": "Revisar en la mesa de gobierno el módulo de gestión telefónica como bloqueante para la ola de financiero", "quien": ["ALA", "PM"], "vence": "", "estado": "abierto" },
+        { "id": "eventos-agentes", "que": "Traer a la reunión del 29/12 qué eventos usan los agentes que resuelven casos con datos de Integra (70-80 % de los casos) y su equivalente en DMS, para no volver a resolverlos a mano (pedido de María Casal)", "quien": ["LB"], "vence": "2026-12-29", "estado": "abierto" }
       ]
     },
     {
@@ -128,15 +132,16 @@
       "resumen": "No es bloqueante para la migración, pero hay 532 formularios en B2C contra 13 en B2B, y desde la ola 1 las altas nuevas se hacen en DMS. Después de migrar, Mobile tiene que apuntar al contrato de DMS en lugar del de Integra. Relevamiento del 15/12 sobre 3.475 contratos B2C de los últimos 3 o 4 meses: 6 formularios cubren el 95,9 % (solo el 191 «Escaneo envío + POD» tiene el 80,7 %). Ninguno equivale a un formulario B2B; la propuesta es resolverlos con 4 formularios estándar nuevos para B2C, a revisar con el equipo.",
       "acuerdo": "Con Francisco De Marco: la estandarización de formularios va como proyecto paralelo. Falta elegir entre 3 opciones: migrar todo como está, estandarizar todo ahora o híbrido (lo actual sigue igual y las altas nuevas usan formularios estándar). Definido el 15/12: escanear el DNI o Mi Argentina (uno u otro) completa el POD, la constancia digital con el domicilio y los datos de quien recibe, y cuenta como un solo requisito; «permite agrupar» (una sola conformación para varios envíos al mismo domicilio) es una propiedad de la entrega.",
       "involucrados": ["FDM", "JS", "PS", "AC", "PM", "GC", "JF"],
-      "actualizado": "2026-12-15",
-      "actualizado_por": "PS",
+      "actualizado": "2026-12-28",
+      "actualizado_por": "JS",
       "enlace": { "texto": "Ver el relevamiento de formularios Mobile B2C", "url": "https://pblsanchez.github.io/andreani-migracion-tools/proyecto-migracion/formularios-mobile.html" },
       "pasos": [
         { "id": "mobile-conceptos", "que": "Compartir los conceptos adicionales existentes y necesarios para Integra", "quien": ["FDM"], "vence": "2026-12-30", "estado": "abierto" },
         { "id": "mobile-analisis", "que": "Analizar la información recibida de Ariel Cabezas y Francisco De Marco: relevados los 6 formularios B2C que cubren el 95,9 % de los contratos", "quien": ["PS", "JS"], "vence": "", "estado": "hecho" },
-        { "id": "mobile-unificar", "que": "Revisar con Gustavo Cepeda y Jonathan Faragure (y Francisco De Marco) la propuesta de 4 formularios estándar para B2C", "quien": ["PM", "PS"], "vence": "", "estado": "abierto" },
+        { "id": "mobile-unificar", "que": "Repasar con Francisco De Marco el 29/12 la versión final de los formularios del relevamiento: conformación remota (solo firma de quien recibe), identificación del receptor + firma, foto del DNI (solo contratos con esa condición, por el tema legal), aplicación Flex y «Otro» (el que usa hoy el contrato). Definir si «foto del sello» se reemplaza por «escaneo del DNI» (nadie lo usa, según Gabriel García)", "quien": ["PM", "PS"], "vence": "2026-12-29", "estado": "abierto" },
         { "id": "mobile-modelo", "que": "Elegir el modelo de formularios: como está, todo estándar o híbrido", "quien": ["PM", "PS", "JF", "GC"], "vence": "", "estado": "abierto" },
-        { "id": "mobile-relacion", "que": "Actualizar en Mobile la relación de cada formulario con el contrato de DMS después de migrar", "quien": [], "vence": "", "estado": "abierto" }
+        { "id": "mobile-relacion", "que": "Actualizar en Mobile la relación de cada formulario con el contrato de DMS después de migrar", "quien": [], "vence": "", "estado": "abierto" },
+        { "id": "mobile-condicion", "que": "Profundizar el análisis de formularios según la condición de entrega (por ejemplo, financiero, que queda fuera de los 6 principales)", "quien": ["PS", "JS"], "vence": "", "estado": "abierto" }
       ]
     },
     {
@@ -145,13 +150,15 @@
       "tipo": "migracion",
       "estado": "en-curso",
       "resumen": "Formato avanzado: contratos a migrar, ciclos de vida, condición de entrega, integración, novedades, notificaciones, etiqueta y formulario Mobile. En la sección de ciclos, cada contrato muestra su ciclo actual y el sugerido, y el comercial confirma si pasa al estándar (ver Estandarización de ciclos de vida).",
-      "acuerdo": "Falta definir la estrategia de presentación a la Dirección Comercial.",
+      "acuerdo": "El 29/12 se repasa el relevamiento paso a paso; después se valida con la Dirección Comercial y se planifica el lanzamiento.",
       "involucrados": ["JS", "PS", "PM", "EB"],
-      "actualizado": "2026-12-16",
-      "actualizado_por": "PS",
+      "actualizado": "2026-12-28",
+      "actualizado_por": "JS",
       "enlace": { "texto": "Ver el relevamiento", "url": "https://pblsanchez.github.io/relevamiento-migracion-dms/" },
       "pasos": [
-        { "id": "relev-estrategia", "que": "Definir la estrategia de presentación a la Dirección Comercial", "quien": ["JS", "PS", "PM", "EB"], "vence": "2026-12-23", "estado": "abierto" }
+        { "id": "relev-repaso", "que": "Repasar el relevamiento paso a paso en la reunión del 29/12", "quien": ["JS", "PS", "PM", "EB"], "vence": "2026-12-29", "estado": "abierto" },
+        { "id": "relev-validar", "que": "Validarlo con la Dirección Comercial y planificar el lanzamiento", "quien": ["JS", "PS", "PM", "EB"], "vence": "", "estado": "abierto" },
+        { "id": "relev-pantalla4", "que": "Pantalla 4 pasa a ser Producto y SLA: por cada contrato, primero el tipo de producto (desplegable) y después si el SLA es estándar o custom", "quien": ["PS"], "vence": "", "estado": "abierto" }
       ]
     },
     {
@@ -176,10 +183,10 @@
       "nombre": "Estandarización de adicionales de facturación",
       "tipo": "estandarizacion",
       "estado": "pendiente",
-      "resumen": "Revisar y unificar conceptos facturables y criterios de aplicación, para que contratación y facturación sean consistentes. De los 75 adicionales de Integra, todos están entre los 109 de DMS salvo vía aérea (en DMS es tarifa del libro de precios). Los adicionales se calculan en FISA. Agilidad para dar de alta/baja adicionales: si dependen solo de la creación del envío es simple; si dependen del ciclo de vida o de un cálculo, es más complejo. ACyO además tiene que crear el material en SAP.",
+      "resumen": "Revisar y unificar conceptos facturables y criterios de aplicación, para que contratación y facturación sean consistentes. De los 75 adicionales de Integra, todos están entre los 109 de DMS salvo vía aérea (en DMS es tarifa del libro de precios). Los adicionales se calculan en FISA. Agilidad para dar de alta/baja adicionales: si dependen solo de la creación del envío es simple; si dependen del ciclo de vida o de un cálculo, es más complejo. ACyO además tiene que crear el material en SAP. Confirmado el 28/12: vía aérea es un contrato aparte con un libro de precios propio, no un adicional.",
       "acuerdo": "No condiciona la migración.",
       "involucrados": ["PM", "PL"],
-      "actualizado": "2026-12-14",
+      "actualizado": "2026-12-28",
       "actualizado_por": "JS",
       "pasos": [
         { "id": "est-adic-necesarios", "que": "Definir con Comercial y Producto qué adicionales se necesitan (los que se usan, no solo los que se facturan)", "quien": ["PM", "PL"], "vence": "", "estado": "abierto" },
@@ -198,9 +205,43 @@
       "actualizado_por": "PS",
       "enlace": { "texto": "Ver el relevamiento y la propuesta de 4 formularios", "url": "https://pblsanchez.github.io/andreani-migracion-tools/proyecto-migracion/formularios-mobile.html" },
       "pasos": []
+    },
+    {
+      "id": "sla",
+      "nombre": "SLA",
+      "tipo": "estandarizacion",
+      "estado": "en-curso",
+      "resumen": "Se sigue el SLA que marca el mercado (no el histórico). Producto define el SLA por tipo de producto y se sube directo a DMS; el equipo de Luis Brites mide y monitorea, y no se comunica cumplimiento hasta que dé el OK.",
+      "acuerdo": "Responsable: Luis Brites.",
+      "involucrados": ["LB", "SB"],
+      "actualizado": "2026-12-28",
+      "actualizado_por": "JS",
+      "pasos": [
+        { "id": "sla-definiciones", "que": "Actualizar y compartir las definiciones de SLA en la reunión del 29/12", "quien": ["LB"], "vence": "2026-12-29", "estado": "abierto" },
+        { "id": "sla-productos", "que": "Que Producto cierre y valide con el negocio la lista de productos", "quien": [], "vence": "", "estado": "abierto" },
+        { "id": "sla-dms", "que": "Pedir a Sergio Becerra en DMS un desplegable de tipo de producto y que la condición de entrega pase a desplegable (vuelve en enero)", "quien": [], "vence": "", "estado": "abierto" },
+        { "id": "sla-monitoreo", "que": "Medir y monitorear el SLA antes de comunicar el cumplimiento", "quien": ["LB"], "vence": "", "estado": "abierto" }
+      ]
     }
   ],
   "reuniones": [
+    {
+      "fecha": "2026-12-28",
+      "titulo": "Repaso de temas para reunión del 29-12 (reunión del 28/12)",
+      "fuente": "Transcripción «Repaso de temas para reunión del 29-12»",
+      "por": "JS",
+      "cambios": [
+        { "frente": "sla", "texto": "Frente nuevo en estandarización en paralelo, en curso, a cargo de Luis Brites: se sigue el SLA de mercado, lo define Producto por tipo de producto y se sube directo a DMS. 4 pasos." },
+        { "frente": "masiva", "texto": "Pasa de migración a estandarización en paralelo: no es bloqueante, es una mejora que propone Sergio Becerra." },
+        { "frente": "eventos", "texto": "La validación de las 20 posibles equivalencias queda para la vuelta de Sergio Becerra (primera semana de enero); la única que falta es gestión telefónica." },
+        { "frente": "eventos", "texto": "Paso nuevo (pedido de María Casal): traer el 29/12 qué eventos usan los agentes que resuelven casos con datos de Integra y su equivalente en DMS." },
+        { "frente": "piloto", "texto": "Contratos con errores: Samuel corrió todos; se confirma con Ernesto Molina el 29/12. Adecuaciones de precio: se cargan en los libros de ambos FISA hasta el impacto automático. Paso nuevo: prueba de libros de precios en ambientes bajos." },
+        { "frente": "relevamiento", "texto": "La estrategia de presentación se divide en 2: repaso paso a paso el 29/12 y validación con la Dirección Comercial. Paso nuevo: pantalla 4 pasa a ser Producto y SLA." },
+        { "frente": "mobile", "texto": "La revisión de formularios pasa a repasar con Francisco De Marco el 29/12 la versión final del relevamiento. Paso nuevo: profundizar el análisis según la condición de entrega." },
+        { "frente": "reportes", "texto": "Se suma el plan de apagado de Crystal (fines de enero) y un paso para ver con Abril López si hay que extender el plazo." },
+        { "frente": "est-adicionales", "texto": "Vía aérea es un contrato aparte con libro de precios propio, no un adicional." }
+      ]
+    },
     {
       "fecha": "2026-12-16",
       "titulo": "Análisis de ciclos de vida B2C y equivalencias de eventos",
