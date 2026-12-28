@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prueba · Tu día con respuestas sugeridas</title>
+<!-- T-042 E3b · D-225 · demo v0.1 con DATOS INVENTADOS (personas, chats y mails no existen). Muestra cómo se ven en «Tu día» las sugerencias de Teams y los borradores de mail. Los botones no guardan nada. -->
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../portal.css?v=2.2">
+<link rel="stylesheet" href="../../resumen-diario/rd.css?v=1.2">
+<style>
+.rda{border:1px solid var(--c-color-border-info,#2F6FDE);border-left-width:4px;background:var(--c-color-surface-info-subtle,#E6EEFB);border-radius:var(--c-border-radius-small,8px);padding:8px 12px;display:grid;gap:6px}
+.rda-cab{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;line-height:18px;color:var(--c-color-text-info-strong,#1D4A9E)}
+.rda-cab b{font-weight:500}.rda-mod{font-size:12px;line-height:16px;color:var(--c-color-text-strong,#272a2f);background:#fff;border-radius:99px;padding:2px 8px}
+.rda-uso{font-size:12px;line-height:16px;font-weight:500;color:var(--c-color-text-strong,#272a2f)}
+.rda-txt{margin:0;font-size:14px;line-height:20px;color:var(--c-color-text-strong,#272a2f);white-space:pre-line;overflow-wrap:break-word}
+.rda-acc{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.rda-acc .rd-b{background:#fff}
+.rda.rda-marcada{background:var(--c-color-surface-hover,#f4f5f6);border-color:var(--c-gray-300,#c9ccd1)}.rda.rda-marcada .rda-cab{color:var(--c-color-text,#4b5058)}
+.demo-aviso{background:#fff4e5;border-left:4px solid #b25e09;color:#5c3105;border-radius:8px;padding:12px 16px;font-size:14px;line-height:20px}
+main#demo{display:grid;gap:var(--c-spacing-6,32px);padding-top:var(--c-spacing-5,24px)}
+@media (max-width:760px){.rda-acc{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a class="logo" href="../../" aria-label="Andreani, ir al Portal de soluciones">Andreani</a>
+  <span class="ruta"><a href="../../">Portal de soluciones</a> / <a href="../../resumen-diario/">Tu día</a> / <strong>Prueba de sugerencias</strong></span>
+</div></header>
+
+<section class="hero rd-hero" aria-labelledby="t"><div class="hero-in">
+  <p class="eyebrow">Prueba · T-042 Apéndice</p>
+  <div class="rd-hero-txt">
+    <h1 id="t">Así se ven <em>las respuestas sugeridas.</em></h1>
+    <p class="hero-bajada">Ejemplo con datos inventados. En «Tu día» real aparecen debajo de cada Teams o mail que encaja en una respuesta modelo.</p>
+  </div>
+</div></section>
+
+<main id="demo">
+  <p class="demo-aviso" role="note"><b>Datos inventados.</b> Las personas, chats y mails de esta página no existen. Los botones funcionan para que pruebes, pero no guardan nada ni abren nada real.</p>
+  <section aria-labelledby="b-t">
+    <div class="sec-head"><span class="eyebrow">03 · Bandeja</span><h2 id="b-t">Mails y Teams sin resolver</h2><p>Si encaja en una respuesta modelo, te dejo la sugerida (Teams) o el borrador en Outlook (mail): lo mandás vos.</p></div>
+    <div id="cols" class="rd-cols"></div>
+  </section>
+</main>
+
+<footer class="footer"><div class="footer-in"><span>Andreani · Tu día · prueba de sugerencias v0.1 · datos inventados</span><span><a href="../../resumen-diario/">Ir a Tu día</a></span></div></footer>
+<div class="rd-toast" id="rd-toast" role="status" aria-live="polite"></div>
+
+<script src="../../resumen-diario/rd.js?v=1.1"></script>
+<script src="../../resumen-diario/rd-apendice.js?v=1.0"></script>
+<script>
+(function () {
+  "use strict";
+  var HOY = "2026-12-28";
+  var dia = { fecha: HOY, items: [
+    { id: "teams:demo000001", tipo: "teams", persona: "Comercial Ejemplo Uno", titulo: "«¿Qué pongo en formulario mobile para este cliente?»", detalle: "", cuando: HOY + "T09:12", link: "#",
+      sugerencia: { modelo: "C9", texto: "Poné el 1, que es el estándar." } },
+    { id: "teams:demo000002", tipo: "teams", persona: "Colega Ejemplo Dos", titulo: "Mención: «no puedo abrir el link del relevamiento»", detalle: "Grupo de ejemplo", cuando: HOY + "T09:40", link: "#",
+      sugerencia: { modelo: "C4", texto: "Te dejo el link: https://pblsanchez.github.io/relevamiento-migracion-dms/\nSi no te abre, probá en una ventana de incógnito o avisame y te doy acceso." } },
+    { id: "teams:demo000003", tipo: "teams", persona: "Colega Ejemplo Tres", titulo: "«¿Te sumás a la reunión de las 15?»", detalle: "", cuando: HOY + "T10:05", link: "#" },
+    { id: "mail:demo000004", tipo: "mail", persona: "Operaciones Ejemplo", titulo: "Cambio de configuración de un contrato existente", detalle: "Sin respuesta", cuando: HOY + "T08:55", link: "#",
+      borrador: { modelo: "C5", texto: "Hola Ejemplo, gracias. Sumo a Damián, que lo configura.\nPara hacerlo necesitamos: número de contrato y desde cuándo aplica el cambio.\nSaludos, Pablo", link: "https://example.com/borrador-de-ejemplo" } },
+    { id: "mail:demo000005", tipo: "mail", persona: "Externo Ejemplo", titulo: "Consulta de un cliente externo", detalle: "Sin respuesta", cuando: HOY + "T08:30", link: "#" }
+  ] };
+  var est = { version: 1, items: {} }, reg = RDA.vacio(), mapa = RDA.mapa(dia);
+  function item(i) {
+    var h = RD.itemHtml(i, est, HOY, "bandeja"), s = mapa[i.id];
+    if (!s) return h;
+    var b = RDA.bloqueHtml(i.id, s, RDA.usoDe(reg, HOY, i.id));
+    var k = h.indexOf('<div class="rd-acc">');
+    return k < 0 ? h : h.slice(0, k) + b + h.slice(k);
+  }
+  function col(clase, titulo, sub, l) {
+    return '<div class="rd-col ' + clase + '"><div class="rd-col-cab"><strong>' + l.length + "</strong><span>" + titulo + "</span><small>" + sub + "</small></div>" +
+      '<ul class="rd-lista">' + l.map(item).join("") + "</ul></div>";
+  }
+  function pintar() {
+    var ma = dia.items.filter(function (i) { return i.tipo === "mail"; }), te = dia.items.filter(function (i) { return i.tipo === "teams"; });
+    document.getElementById("cols").innerHTML = col("mail", "📧 Mails directos", "sin resolver", ma) + col("teams", "💬 Teams", "sin responder", te);
+  }
+  var tt;
+  function toast(t) { var e = document.getElementById("rd-toast"); e.textContent = t; e.classList.add("ver"); clearTimeout(tt); tt = setTimeout(function () { e.classList.remove("ver"); }, 3500); }
+  document.getElementById("demo").addEventListener("click", function (ev) {
+    var a = ev.target.closest("a"); if (a && a.closest(".rd-it")) { ev.preventDefault(); toast("En «Tu día» real esto abre el chat o el borrador en Outlook."); return; }
+    var b = ev.target.closest("button"); if (!b) return;
+    var id = b.getAttribute("data-id"), acc = b.getAttribute("data-rda") || b.getAttribute("data-acc");
+    if (acc === "copiar") { var t = mapa[id].texto; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("Respuesta copiada: pegala en el chat y ajustala si hace falta."); }, function () { toast("No pude copiar en esta prueba."); }); return; }
+    if (acc === "usada" || acc === "no_sirve" || acc === "deshacer") {
+      reg = RDA.registrar(reg, HOY, id, mapa[id].modelo, acc === "deshacer" ? "" : acc); pintar();
+      toast(acc === "usada" ? "Anotado: la usaste (en la prueba no se guarda)." : acc === "no_sirve" ? "Anotado: no sirvió (en la prueba no se guarda)." : "Marca borrada."); return;
+    }
+    if (acc === "resuelto" || acc === "desestimado") { toast("En «Tu día» real esto lo marca como " + acc + "."); }
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>
